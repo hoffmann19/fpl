@@ -1402,7 +1402,7 @@
       "total_points": 6,
       "points_per_game": 1.5,
       "form": 0.0,
-      "cost": 4.4,
+      "cost": 4.3,
       "gw_points": {
         "1": 1,
         "2": 0,
@@ -2155,7 +2155,7 @@
       "total_points": 74,
       "points_per_game": 6.2,
       "form": 7.8,
-      "cost": 6.6,
+      "cost": 6.7,
       "gw_points": {
         "1": 4,
         "2": 5,
@@ -6919,7 +6919,7 @@
       "total_points": 26,
       "points_per_game": 5.2,
       "form": 0.0,
-      "cost": 4.5,
+      "cost": 4.4,
       "gw_points": {
         "3": 7,
         "4": 6,
@@ -7466,7 +7466,7 @@
       "total_points": 29,
       "points_per_game": 2.4,
       "form": 2.0,
-      "cost": 5.0,
+      "cost": 4.9,
       "gw_points": {
         "1": 1,
         "2": 1,
@@ -7758,9 +7758,9 @@
       "web_name": "Ajayi",
       "team": "HUL",
       "position": "DEF",
-      "total_points": 49,
-      "points_per_game": 4.1,
-      "form": 3.8,
+      "total_points": 51,
+      "points_per_game": 4.2,
+      "form": 4.2,
       "cost": 4.2,
       "gw_points": {
         "1": 14,
@@ -7774,7 +7774,7 @@
         "9": 2,
         "10": 6,
         "11": 6,
-        "12": 1
+        "12": 3
       }
     },
     "Coyle": {
@@ -8568,7 +8568,7 @@
       "total_points": 22,
       "points_per_game": 1.8,
       "form": 1.0,
-      "cost": 3.9,
+      "cost": 3.8,
       "gw_points": {
         "1": 2,
         "2": 2,
@@ -10671,7 +10671,7 @@
       "total_points": 34,
       "points_per_game": 3.1,
       "form": 2.0,
-      "cost": 6.5,
+      "cost": 6.4,
       "gw_points": {
         "1": 4,
         "2": 6,
@@ -11269,7 +11269,7 @@
       "total_points": 55,
       "points_per_game": 5.5,
       "form": 2.8,
-      "cost": 7.8,
+      "cost": 7.7,
       "gw_points": {
         "1": 8,
         "2": 14,
@@ -12078,7 +12078,7 @@
       "total_points": 48,
       "points_per_game": 4.0,
       "form": 1.2,
-      "cost": 7.8,
+      "cost": 7.7,
       "gw_points": {
         "1": 2,
         "2": 11,
@@ -12366,7 +12366,7 @@
       "total_points": 8,
       "points_per_game": 2.0,
       "form": 0.0,
-      "cost": 6.9,
+      "cost": 6.8,
       "gw_points": {
         "1": 1,
         "2": 1,
@@ -13953,7 +13953,7 @@
       "total_points": 70,
       "points_per_game": 5.8,
       "form": 8.0,
-      "cost": 5.2,
+      "cost": 5.3,
       "gw_points": {
         "1": 1,
         "2": 1,
@@ -15408,7 +15408,7 @@
       "total_points": 23,
       "points_per_game": 2.1,
       "form": 0.5,
-      "cost": 5.0,
+      "cost": 4.9,
       "gw_points": {
         "1": 5,
         "2": 3,
@@ -15569,6 +15569,19 @@
       "cost": 4.5,
       "gw_points": {
         "11": 0,
+        "12": 0
+      }
+    },
+    "Proctor": {
+      "id": 675,
+      "web_name": "Proctor",
+      "team": "SUN",
+      "position": "MID",
+      "total_points": 0,
+      "points_per_game": 0.0,
+      "form": 0.0,
+      "cost": 4.5,
+      "gw_points": {
         "12": 0
       }
     }
@@ -24973,11 +24986,11 @@
               "in_pos": "DEF",
               "in_cost": 4.1,
               "in_points": 5,
-              "in_season_points": 49,
-              "in_points_since": 29,
-              "in_ppg": 2.9,
-              "in_ppg_since": 2.9,
-              "in_season_ppg": 4.1,
+              "in_season_points": 51,
+              "in_points_since": 31,
+              "in_ppg": 3.1,
+              "in_ppg_since": 3.1,
+              "in_season_ppg": 4.2,
               "out_name": "O'Shea",
               "out_club": "IPS",
               "out_pos": "DEF",
@@ -24989,7 +25002,7 @@
               "out_ppg_since": 3.0,
               "out_season_ppg": 2.8,
               "net_points": 2,
-              "net_points_since": -1,
+              "net_points_since": 1,
               "transfer_gw": 3,
               "time": "2026-09-01T17:20:03.645337Z"
             },
@@ -25466,11 +25479,11 @@
               "in_pos": "DEF",
               "in_cost": 4.1,
               "in_points": 5,
-              "in_season_points": 49,
-              "in_points_since": 29,
-              "in_ppg": 2.9,
-              "in_ppg_since": 2.9,
-              "in_season_ppg": 4.1,
+              "in_season_points": 51,
+              "in_points_since": 31,
+              "in_ppg": 3.1,
+              "in_ppg_since": 3.1,
+              "in_season_ppg": 4.2,
               "out_name": "Rodon",
               "out_club": "LEE",
               "out_pos": "DEF",
@@ -25482,7 +25495,7 @@
               "out_ppg_since": 0.2,
               "out_season_ppg": 2.2,
               "net_points": 5,
-              "net_points_since": 27,
+              "net_points_since": 29,
               "transfer_gw": 3,
               "time": "2026-09-04T01:22:22.201792Z"
             },
@@ -26587,7 +26600,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Calafiori",
@@ -26967,7 +26980,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Nedeljkovic",
@@ -30967,13 +30980,13 @@
               "out_pos": "DEF",
               "out_cost": 0.0,
               "out_points": 0,
-              "out_season_points": 49,
-              "out_points_since": 24,
-              "out_ppg": 2.7,
-              "out_ppg_since": 2.7,
-              "out_season_ppg": 4.1,
+              "out_season_points": 51,
+              "out_points_since": 26,
+              "out_ppg": 2.9,
+              "out_ppg_since": 2.9,
+              "out_season_ppg": 4.2,
               "net_points": 0,
-              "net_points_since": -24,
+              "net_points_since": -26,
               "transfer_gw": 4,
               "time": null
             }
@@ -32579,7 +32592,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "E.Le F\u00e9e",
@@ -37701,7 +37714,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Gro\u00df",
@@ -42554,7 +42567,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Gro\u00df",
@@ -46512,13 +46525,13 @@
               "out_pos": "DEF",
               "out_cost": 4.1,
               "out_points": 2,
-              "out_season_points": 49,
-              "out_points_since": 21,
-              "out_ppg": 3.5,
-              "out_ppg_since": 3.5,
-              "out_season_ppg": 4.1,
+              "out_season_points": 51,
+              "out_points_since": 23,
+              "out_ppg": 3.8,
+              "out_ppg_since": 3.8,
+              "out_season_ppg": 4.2,
               "net_points": 3,
-              "net_points_since": 12,
+              "net_points_since": 10,
               "transfer_gw": 7,
               "time": "2026-10-17T04:28:03.407112Z"
             },
@@ -70191,12 +70204,12 @@
               "in_club": "HUL",
               "in_pos": "DEF",
               "in_cost": 4.2,
-              "in_points": 1,
-              "in_season_points": 49,
-              "in_points_since": 1,
-              "in_ppg": 1.0,
-              "in_ppg_since": 1.0,
-              "in_season_ppg": 4.1,
+              "in_points": 3,
+              "in_season_points": 51,
+              "in_points_since": 3,
+              "in_ppg": 3.0,
+              "in_ppg_since": 3.0,
+              "in_season_ppg": 4.2,
               "out_name": "Hall",
               "out_club": "NEW",
               "out_pos": "DEF",
@@ -70207,8 +70220,8 @@
               "out_ppg": 10.0,
               "out_ppg_since": 10.0,
               "out_season_ppg": 4.8,
-              "net_points": -9,
-              "net_points_since": -9,
+              "net_points": -7,
+              "net_points_since": -7,
               "transfer_gw": 12,
               "time": "2026-11-27T06:56:00.223873Z"
             },
@@ -71484,13 +71497,13 @@
             "opponent": "CRY (A)",
             "opponent_name": "Crystal Palace",
             "position": "DEF",
-            "points": 1,
+            "points": 3,
             "captain": false,
             "vice_captain": false,
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -75713,7 +75726,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -78304,7 +78317,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -80895,7 +80908,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -83486,7 +83499,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -86077,7 +86090,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -88668,7 +88681,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -91259,7 +91272,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -93850,7 +93863,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -96441,7 +96454,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -99032,7 +99045,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -101623,7 +101636,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -104214,7 +104227,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -106805,7 +106818,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -109396,7 +109409,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -111987,7 +112000,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -114578,7 +114591,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -117169,7 +117182,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -119760,7 +119773,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -122351,7 +122364,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -124942,7 +124955,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -127533,7 +127546,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -130124,7 +130137,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -132715,7 +132728,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -135306,7 +135319,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -137897,7 +137910,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
@@ -140488,7 +140501,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.8
+            "form": 4.2
           },
           {
             "name": "Thomas",
