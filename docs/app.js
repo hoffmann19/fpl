@@ -19,9 +19,6 @@ let fdrSearchQuery = '';
 let fdrSquadFilterOnly = false;
 let allTransfersExpanded = false;
 
-// Constant for User Manager Identification
-const USER_MANAGER_NAME = "Michael Hoffmann";
-
 // Premier League Club Mapping (Short Code -> Full Display Name)
 const PL_TEAM_NAMES = {
   'ARS': 'Arsenal',
@@ -259,10 +256,7 @@ function bindEventListeners() {
   // FDR Squad Filter Toggle
   if (elBtnFdrSquadOnly) {
     elBtnFdrSquadOnly.addEventListener('click', () => {
-      if (!selectedManager) {
-        // If no manager selected, default to User Manager
-        selectManager(USER_MANAGER_NAME);
-      }
+      if (!selectedManager) return;
       fdrSquadFilterOnly = !fdrSquadFilterOnly;
       elBtnFdrSquadOnly.classList.toggle('active', fdrSquadFilterOnly);
       renderFdrGrid();
@@ -271,25 +265,37 @@ function bindEventListeners() {
 
   // Tooltip tracking
   document.addEventListener('mousemove', (e) => {
-    if (elTooltip && !elTooltip.classList.contains('hidden')) {
-      const xOffset = 15;
-      const yOffset = 15;
-      const ttWidth = elTooltip.offsetWidth || 240;
-      const ttHeight = elTooltip.offsetHeight || 80;
-      let left = e.clientX + xOffset;
-      let top = e.clientY + yOffset;
-
-      if (left + ttWidth + 12 > window.innerWidth) {
-        left = Math.max(8, e.clientX - ttWidth - xOffset);
-      }
-      if (top + ttHeight + 12 > window.innerHeight) {
-        top = Math.max(8, e.clientY - ttHeight - yOffset);
-      }
-
-      elTooltip.style.left = `${left}px`;
-      elTooltip.style.top = `${top}px`;
-    }
+    positionFdrTooltip(e);
   });
+}
+
+function positionFdrTooltip(e) {
+  if (!elTooltip || elTooltip.classList.contains('hidden')) return;
+  const xOffset = 15;
+  const yOffset = 15;
+  const ttWidth = elTooltip.offsetWidth || 240;
+  const ttHeight = elTooltip.offsetHeight || 80;
+  let left = e.clientX + xOffset;
+  let top = e.clientY + yOffset;
+
+  if (left + ttWidth + 12 > window.innerWidth) {
+    left = Math.max(8, e.clientX - ttWidth - xOffset);
+  }
+  if (top + ttHeight + 12 > window.innerHeight) {
+    top = Math.max(8, e.clientY - ttHeight - yOffset);
+  }
+
+  elTooltip.style.left = `${left}px`;
+  elTooltip.style.top = `${top}px`;
+}
+
+function escapeHtmlAttr(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
 }
 
 /**
@@ -443,9 +449,17 @@ function updateSelectionBar() {
     elSelectedMgrName.innerText = selectedManager;
     elSelectedTeamName.innerText = appData.managers[selectedManager].team || '—';
     if (elLblFdrSquadBtn) elLblFdrSquadBtn.innerText = `Filter to ${selectedManager}'s Clubs`;
+    if (elBtnFdrSquadOnly) {
+      elBtnFdrSquadOnly.disabled = false;
+      elBtnFdrSquadOnly.title = `Filter to Premier League teams in ${selectedManager}'s squad`;
+    }
   } else {
     elSelectionBar.classList.add('hidden');
     if (elLblFdrSquadBtn) elLblFdrSquadBtn.innerText = 'Filter to Squad Clubs';
+    if (elBtnFdrSquadOnly) {
+      elBtnFdrSquadOnly.disabled = true;
+      elBtnFdrSquadOnly.title = 'Select a manager in the standings table to filter to their clubs';
+    }
   }
 }
 
@@ -814,7 +828,6 @@ function renderGameweekTotals() {
 
   standings.forEach((mgr, idx) => {
     const isSelected = selectedManager === mgr.manager;
-    const isUser = mgr.manager === USER_MANAGER_NAME;
     const rankNum = idx + 1;
     const mgrMeta = appData.managers[mgr.manager] || { team: mgr.team, color: '#38bdf8' };
 
@@ -905,7 +918,6 @@ function renderGameweekTotals() {
           <div class="mgr-details">
             <span class="mgr-name">
               ${mgr.manager}
-              ${isUser ? '<span class="badge-you">YOU</span>' : ''}
             </span>
             <span class="mgr-team">${mgr.team || mgrMeta.team}</span>
           </div>
@@ -1567,13 +1579,14 @@ function renderFdrGrid() {
     return { rank, label, detail, tag, fdrClass };
   }
 
-  // Identify Selected Manager's Squad Clubs
-  const squadClubsCount = {};
+  // Identify Selected Manager's Squad Clubs & Players
+  const squadClubsPlayers = {};
   if (selectedManager && appData.gameweeks && appData.gameweeks[currentGW.toString()]) {
     const lineup = appData.gameweeks[currentGW.toString()].lineups?.[selectedManager] || [];
     lineup.forEach(p => {
       if (p.club) {
-        squadClubsCount[p.club] = (squadClubsCount[p.club] || 0) + 1;
+        if (!squadClubsPlayers[p.club]) squadClubsPlayers[p.club] = [];
+        squadClubsPlayers[p.club].push(p);
       }
     });
   }
@@ -1631,7 +1644,8 @@ function renderFdrGrid() {
     }
 
     const fullName = PL_TEAM_NAMES[teamCode] || teamCode;
-    const squadCount = squadClubsCount[teamCode] || 0;
+    const squadPlayers = squadClubsPlayers[teamCode] || [];
+    const squadCount = squadPlayers.length;
     const clubMetric = getClubOwnMetric(teamCode);
 
     teamRows.push({
@@ -1640,6 +1654,7 @@ function renderFdrGrid() {
       avgDiff,
       runStatSummary,
       runMatchupLines,
+      squadPlayers,
       squadCount,
       clubMetric,
       fixtures
@@ -1703,10 +1718,27 @@ function renderFdrGrid() {
     else if (t.avgDiff >= 6.5) avgColorClass = 'fdr-4';
     else avgColorClass = 'fdr-5';
 
-    // Squad badge html
-    const squadBadgeHtml = t.squadCount > 0 
-      ? `<span class="squad-count-badge" title="${selectedManager} owns ${t.squadCount} players from ${t.fullName}"><i class="fa-solid fa-user"></i> ${t.squadCount}</span>`
-      : '';
+    // Squad badge & inline player names html
+    let squadBadgeHtml = '';
+    let squadNamesHtml = '';
+    if (t.squadCount > 0) {
+      const playerWord = t.squadCount === 1 ? 'player' : 'players';
+      const squadInlineNames = t.squadPlayers.map(p => {
+        const roleTag = p.captain ? ' (C)' : (p.vice_captain ? ' (VC)' : '');
+        return `${p.name || ''}${roleTag}`;
+      }).join(', ');
+      const squadTooltipData = t.squadPlayers.map(p => ({
+        name: p.name || '',
+        pos: p.position || '',
+        role: p.captain ? 'C' : (p.vice_captain ? 'VC' : ''),
+        bench: p.starting === false
+      }));
+      const squadAriaLabel = `${selectedManager} owns ${t.squadCount} ${playerWord} from ${t.fullName}: ${squadInlineNames}`;
+      const squadDataAttrs = `data-manager="${escapeHtmlAttr(selectedManager)}" data-club-name="${escapeHtmlAttr(t.fullName)}" data-player-count="${t.squadCount}" data-players="${escapeHtmlAttr(JSON.stringify(squadTooltipData))}"`;
+
+      squadBadgeHtml = `<span class="squad-count-badge fdr-squad-trigger" ${squadDataAttrs} aria-label="${escapeHtmlAttr(squadAriaLabel)}"><i class="fa-solid fa-user"></i> ${t.squadCount}</span>`;
+      squadNamesHtml = `<div class="fdr-squad-players fdr-squad-trigger" ${squadDataAttrs}>${escapeHtmlAttr(squadInlineNames)}</div>`;
+    }
 
     const cm = t.clubMetric;
     const clubBadgeHtml = `
@@ -1724,9 +1756,12 @@ function renderFdrGrid() {
     let rowHtml = `
       <td class="sticky-col">
         <div class="fdr-team-cell">
-          <div class="fdr-team-title">
-            <span class="fdr-team-code">${t.teamCode}</span>
-            <span class="fdr-team-fullname">${t.fullName}</span>
+          <div class="fdr-team-info">
+            <div class="fdr-team-title">
+              <span class="fdr-team-code">${t.teamCode}</span>
+              <span class="fdr-team-fullname">${t.fullName}</span>
+            </div>
+            ${squadNamesHtml}
           </div>
           <div class="fdr-team-badges">
             ${squadBadgeHtml}
@@ -1777,18 +1812,57 @@ function renderFdrGrid() {
     elFdrMatrixBody.appendChild(tr);
   });
 
-  // Attach Tooltip Listeners to Club Badges and Matchup Cells
+  // Attach Tooltip Listeners to Squad Badges, Club Badges, Run Avg Pills, and Matchup Cells
   attachFdrTooltipListeners();
 }
 
 /**
- * Attach Hover Tooltip Listeners for Club FDR Badges and Matchup FDR Cells
+ * Attach Hover Tooltip Listeners for Squad Badges, Club FDR Badges, Run Avg Pills, and Matchup FDR Cells
  */
 function attachFdrTooltipListeners() {
+  // 0. Squad Owned Players Badge & Names Tooltips
+  const squadTriggers = elFdrMatrixBody.querySelectorAll('.fdr-squad-trigger');
+  squadTriggers.forEach(trigger => {
+    trigger.addEventListener('mouseenter', (e) => {
+      if (!elTooltip) return;
+      const manager = trigger.dataset.manager || '';
+      const clubName = trigger.dataset.clubName || '';
+      const count = parseInt(trigger.dataset.playerCount || '0', 10);
+      const playerWord = count === 1 ? 'player' : 'players';
+      let players = [];
+      try {
+        players = JSON.parse(trigger.dataset.players || '[]');
+      } catch (_) {
+        players = [];
+      }
+
+      const listHtml = players.length > 0
+        ? `<div class="tooltip-player-list">${players.map(p => {
+            const posTag = p.pos ? `<span class="tooltip-pos-tag">${escapeHtmlAttr(p.pos)}</span>` : '';
+            const roleTag = p.role ? ` <span class="tooltip-role-tag">(${escapeHtmlAttr(p.role)})</span>` : '';
+            const benchTag = p.bench ? `<span class="tooltip-bench-tag">Bench</span>` : '';
+            return `<div class="tooltip-player-item${p.bench ? ' is-bench' : ''}">${posTag}<span>${escapeHtmlAttr(p.name)}${roleTag}</span>${benchTag}</div>`;
+          }).join('')}</div>`
+        : '';
+
+      elTooltip.innerHTML = `
+        <strong>${escapeHtmlAttr(manager)} · ${escapeHtmlAttr(clubName)}</strong><br>
+        <span style="font-size: 0.72rem; color: var(--accent-blue); font-weight: 700;">${count} ${playerWord} in GW ${currentGW} squad</span>
+        ${listHtml}
+      `;
+      elTooltip.classList.remove('hidden');
+      positionFdrTooltip(e);
+    });
+
+    trigger.addEventListener('mouseleave', () => {
+      if (elTooltip) elTooltip.classList.add('hidden');
+    });
+  });
+
   // 1. Club's Own Rating Badge Tooltips
   const clubBadges = elFdrMatrixBody.querySelectorAll('.club-fdr-badge');
   clubBadges.forEach(badge => {
-    badge.addEventListener('mouseenter', () => {
+    badge.addEventListener('mouseenter', (e) => {
       if (!elTooltip) return;
       const clubName = badge.dataset.clubName;
       const modeTitle = badge.dataset.modeTitle;
@@ -1811,6 +1885,7 @@ function attachFdrTooltipListeners() {
         ${crossHtml}
       `;
       elTooltip.classList.remove('hidden');
+      positionFdrTooltip(e);
     });
 
     badge.addEventListener('mouseleave', () => {
@@ -1821,7 +1896,7 @@ function attachFdrTooltipListeners() {
   // 2. Run Avg Pill Tooltips (Stats summary across selected horizon GWs)
   const avgPills = elFdrMatrixBody.querySelectorAll('.fdr-avg-pill[data-gw-range]');
   avgPills.forEach(pill => {
-    pill.addEventListener('mouseenter', () => {
+    pill.addEventListener('mouseenter', (e) => {
       if (!elTooltip) return;
       const clubName = pill.dataset.clubName;
       const gwRange = pill.dataset.gwRange;
@@ -1848,6 +1923,7 @@ function attachFdrTooltipListeners() {
         ${linesHtml}
       `;
       elTooltip.classList.remove('hidden');
+      positionFdrTooltip(e);
     });
 
     pill.addEventListener('mouseleave', () => {
@@ -1858,7 +1934,7 @@ function attachFdrTooltipListeners() {
   // 3. Fixture Matchup Cell Tooltips
   const cells = elFdrMatrixBody.querySelectorAll('.fdr-cell[data-gw]');
   cells.forEach(cell => {
-    cell.addEventListener('mouseenter', () => {
+    cell.addEventListener('mouseenter', (e) => {
       if (!elTooltip) return;
       const gw = cell.dataset.gw;
       const team = cell.dataset.team;
@@ -1888,6 +1964,7 @@ function attachFdrTooltipListeners() {
         ${detailHtml}
       `;
       elTooltip.classList.remove('hidden');
+      positionFdrTooltip(e);
     });
 
     cell.addEventListener('mouseleave', () => {
