@@ -56,6 +56,7 @@
       --fdr-5-text: #ffffff;
 
       /* Pillar colors */
+      --pillar-total: #f472b6;
       --pillar-season: #38bdf8;
       --pillar-recent: #00ff87;
       --pillar-mins: #f59e0b;
@@ -694,8 +695,8 @@
 
     .sliders-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
     }
 
     .slider-card {
@@ -761,11 +762,11 @@
     .pr-table thead th {
       background: rgba(15, 23, 42, 0.9);
       color: var(--text-secondary);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
-      padding: 9px 7px;
+      letter-spacing: 0.35px;
+      padding: 9px 5px;
       text-align: left;
       border-bottom: 1px solid var(--border-subtle);
       white-space: nowrap;
@@ -794,12 +795,12 @@
     }
 
     .pr-table thead tr.group-row th {
-      font-size: 0.65rem;
-      padding: 5px 7px;
+      font-size: 0.64rem;
+      padding: 5px 5px;
       background: rgba(10, 14, 23, 0.85);
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       cursor: default;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.55px;
       color: var(--text-muted);
     }
 
@@ -822,7 +823,7 @@
     }
 
     .pr-table tbody td {
-      padding: 8px 7px;
+      padding: 8px 5px;
       vertical-align: middle;
       white-space: nowrap;
     }
@@ -838,7 +839,7 @@
       border-radius: 6px;
       font-family: var(--font-mono);
       font-weight: 800;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       background: var(--bg-surface);
       color: var(--text-secondary);
     }
@@ -850,19 +851,19 @@
     .player-cell {
       display: flex;
       align-items: center;
-      gap: 7px;
-      min-width: 148px;
+      gap: 6px;
+      min-width: 132px;
     }
 
     .club-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 34px;
-      height: 21px;
+      width: 32px;
+      height: 20px;
       border-radius: 5px;
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 800;
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
@@ -882,14 +883,14 @@
       gap: 5px;
       font-weight: 700;
       color: var(--text-primary);
-      font-size: 0.83rem;
+      font-size: 0.82rem;
     }
 
     .player-sub-line {
       display: flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.67rem;
+      font-size: 0.66rem;
       color: var(--text-muted);
       font-family: var(--font-mono);
     }
@@ -911,9 +912,9 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      padding: 1px 5px;
+      padding: 1px 4px;
       border-radius: 4px;
-      font-size: 0.63rem;
+      font-size: 0.62rem;
       font-weight: 700;
       font-family: var(--font-mono);
     }
@@ -924,7 +925,7 @@
     .mono-strong {
       font-family: var(--font-mono);
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .metric-cell {
@@ -937,12 +938,12 @@
     .metric-main {
       font-family: var(--font-mono);
       font-weight: 700;
-      font-size: 0.81rem;
+      font-size: 0.8rem;
     }
 
     .metric-sub {
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       color: var(--text-muted);
     }
 
@@ -957,7 +958,7 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
-      min-width: 72px;
+      min-width: 68px;
     }
 
     .power-score-row {
@@ -970,7 +971,7 @@
     .power-num {
       font-family: var(--font-mono);
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .power-bar {
@@ -983,6 +984,7 @@
     }
 
     .pb-seg { height: 100%; }
+    .pb-total { background: var(--pillar-total); }
     .pb-season { background: var(--pillar-season); }
     .pb-recent { background: var(--pillar-recent); }
     .pb-mins { background: var(--pillar-mins); }
@@ -992,8 +994,8 @@
     .mins-cell {
       display: flex;
       align-items: center;
-      gap: 7px;
-      min-width: 134px;
+      gap: 6px;
+      min-width: 122px;
     }
 
     .mins-bars {
@@ -1027,12 +1029,12 @@
     .mins-total {
       font-family: var(--font-mono);
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
 
     .mins-sub {
       font-family: var(--font-mono);
-      font-size: 0.65rem;
+      font-size: 0.63rem;
       color: var(--text-muted);
     }
 
@@ -1041,12 +1043,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 38px;
-      padding: 2px 6px;
+      min-width: 36px;
+      padding: 2px 5px;
       border-radius: 6px;
       font-family: var(--font-mono);
       font-weight: 800;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
     }
 
     /* Club Overall & Club Power Rank Pills */
@@ -1054,12 +1056,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 32px;
-      padding: 2px 6px;
+      min-width: 28px;
+      padding: 2px 5px;
       border-radius: 6px;
       font-family: var(--font-mono);
       font-weight: 800;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
     }
     .cr-top4  { background: rgba(0, 255, 135, 0.14); color: #00ff87; border: 1px solid rgba(0, 255, 135, 0.3); }
     .cr-top10 { background: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.28); }
@@ -1069,20 +1071,20 @@
     .fx-strip {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
     }
 
     .fx-chip {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 3px 4px;
+      padding: 3px 3px;
       border-radius: 5px;
       font-family: var(--font-mono);
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 800;
-      letter-spacing: 0.1px;
-      min-width: 42px;
+      letter-spacing: 0.05px;
+      min-width: 40px;
       text-align: center;
     }
 
@@ -1273,8 +1275,8 @@
 
     .method-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
       padding: 16px 18px;
     }
 
@@ -1475,14 +1477,14 @@
         <div class="presets-row">
           <div class="preset-pills" id="preset-pills">
             <span class="preset-label">Model:</span>
-            <button class="preset-btn active" data-preset="balanced">Balanced Power (20/35/20/25)</button>
-            <button class="preset-btn" data-preset="form">Hot Form &amp; Fixtures (10/45/15/30)</button>
-            <button class="preset-btn" data-preset="value">Value Kings (40/30/15/15)</button>
-            <button class="preset-btn" data-preset="fixtures">Fixture Target (15/20/20/45)</button>
-            <button class="preset-btn" data-preset="nailed">Nailed Starters (20/25/35/20)</button>
+            <button class="preset-btn active" data-preset="balanced">Balanced Power (35/10/25/15/15)</button>
+            <button class="preset-btn" data-preset="points">Points Monsters (45/5/25/15/10)</button>
+            <button class="preset-btn" data-preset="form">Hot Form &amp; Fixtures (20/10/35/15/20)</button>
+            <button class="preset-btn" data-preset="value">Budget Value Kings (10/35/30/15/10)</button>
+            <button class="preset-btn" data-preset="fixtures">Fixture Target (25/10/15/15/35)</button>
           </div>
           <div style="font-size:0.74rem; color:var(--text-muted);" id="active-formula-hint">
-            Scores normalized 0–100 within each position · Click any player row for GW breakdown
+            5 pillars normalized 0–100 within each position · Click any player row for GW breakdown
           </div>
         </div>
 
@@ -1491,37 +1493,46 @@
           <div class="sliders-grid">
             <div class="slider-card">
               <div class="slider-top">
-                <span style="color:var(--pillar-season)"><i class="fa-solid fa-coins"></i> Season Pts / £m</span>
-                <span class="slider-pct" id="lbl-w-season" style="color:var(--pillar-season)">20%</span>
+                <span style="color:var(--pillar-total)"><i class="fa-solid fa-trophy"></i> Total Points</span>
+                <span class="slider-pct" id="lbl-w-total" style="color:var(--pillar-total)">35%</span>
               </div>
-              <input type="range" id="w-season" class="slider-input" min="0" max="100" value="20">
+              <input type="range" id="w-total" class="slider-input" min="0" max="100" value="35">
+              <div class="slider-desc">Raw season total points normalized within position</div>
+            </div>
+
+            <div class="slider-card">
+              <div class="slider-top">
+                <span style="color:var(--pillar-season)"><i class="fa-solid fa-coins"></i> Season Pts / £m</span>
+                <span class="slider-pct" id="lbl-w-season" style="color:var(--pillar-season)">10%</span>
+              </div>
+              <input type="range" id="w-season" class="slider-input" min="0" max="100" value="10">
               <div class="slider-desc">Full-season points per million (£m) normalized within position</div>
             </div>
 
             <div class="slider-card">
               <div class="slider-top">
-                <span style="color:var(--pillar-recent)"><i class="fa-solid fa-fire"></i> Recent Pts / £m (1/3/5W)</span>
-                <span class="slider-pct" id="lbl-w-recent" style="color:var(--pillar-recent)">35%</span>
+                <span style="color:var(--pillar-recent)"><i class="fa-solid fa-fire"></i> Recent Form (1/3/5W)</span>
+                <span class="slider-pct" id="lbl-w-recent" style="color:var(--pillar-recent)">25%</span>
               </div>
-              <input type="range" id="w-recent" class="slider-input" min="0" max="100" value="35">
-              <div class="slider-desc">Blended 1W, 3W, and 5W points per cost normalized within position</div>
+              <input type="range" id="w-recent" class="slider-input" min="0" max="100" value="25">
+              <div class="slider-desc">1W/3W/5W scoring blend (60% raw pts + 40% pts/£m) within position</div>
             </div>
 
             <div class="slider-card">
               <div class="slider-top">
                 <span style="color:var(--pillar-mins)"><i class="fa-regular fa-clock"></i> Recent Minutes</span>
-                <span class="slider-pct" id="lbl-w-mins" style="color:var(--pillar-mins)">20%</span>
+                <span class="slider-pct" id="lbl-w-mins" style="color:var(--pillar-mins)">15%</span>
               </div>
-              <input type="range" id="w-mins" class="slider-input" min="0" max="100" value="20">
+              <input type="range" id="w-mins" class="slider-input" min="0" max="100" value="15">
               <div class="slider-desc">Share of available minutes played across L5 &amp; L3 games</div>
             </div>
 
             <div class="slider-card">
               <div class="slider-top">
-                <span style="color:var(--pillar-fdr)"><i class="fa-solid fa-calendar-check"></i> Position-Based FDR</span>
-                <span class="slider-pct" id="lbl-w-fdr" style="color:var(--pillar-fdr)">25%</span>
+                <span style="color:var(--pillar-fdr)"><i class="fa-solid fa-calendar-check"></i> Position FDR</span>
+                <span class="slider-pct" id="lbl-w-fdr" style="color:var(--pillar-fdr)">15%</span>
               </div>
-              <input type="range" id="w-fdr" class="slider-input" min="0" max="100" value="25">
+              <input type="range" id="w-fdr" class="slider-input" min="0" max="100" value="15">
               <div class="slider-desc">Opp Attack Rank for GKP/DEF · Opp Defense Rank for MID/FWD</div>
             </div>
           </div>
@@ -1576,25 +1587,29 @@
             <i class="fa-solid fa-circle-info" style="color:var(--accent-blue)"></i>
             How Player Power Rankings Work
           </h2>
-          <span class="panel-subtitle">All scoring pillars are normalized 0–100 within each position (GKP, DEF, MID, FWD) so players are judged strictly against positional peers</span>
+          <span class="panel-subtitle">All 5 scoring pillars are normalized 0–100 within each position (GKP, DEF, MID, FWD) so players are judged strictly against positional peers</span>
         </div>
       </div>
       <div class="method-grid">
         <div class="method-card">
-          <h4 style="color:var(--pillar-season)"><i class="fa-solid fa-coins"></i> 1. Season Pts / £m</h4>
+          <h4 style="color:var(--pillar-total)"><i class="fa-solid fa-trophy"></i> 1. Total Points</h4>
+          <p>Cumulative points scored through the selected Gameweek, scaled 0–100 against the highest-scoring player at that position so elite point producers lead the rankings.</p>
+        </div>
+        <div class="method-card">
+          <h4 style="color:var(--pillar-season)"><i class="fa-solid fa-coins"></i> 2. Season Pts / £m</h4>
           <p>Total points scored through the selected Gameweek divided by current price (£m), scaled 0–100 against the top value performer at that position.</p>
         </div>
         <div class="method-card">
-          <h4 style="color:var(--pillar-recent)"><i class="fa-solid fa-fire"></i> 2. Recent Pts / £m (1W · 3W · 5W)</h4>
-          <p>Separately computes points per £m over the last <strong>1 week</strong>, <strong>3 weeks</strong>, and <strong>5 weeks</strong>. Each window is normalized 0–100 within position before blending so 1W/3W surges and 5W consistency both count.</p>
+          <h4 style="color:var(--pillar-recent)"><i class="fa-solid fa-fire"></i> 3. Recent Form (1/3/5W)</h4>
+          <p>Blends <strong>1W, 3W, and 5W</strong> scoring (60% raw recent points + 40% recent points per £m) so both hot premium hauls and cheap breakouts are rewarded fairly.</p>
         </div>
         <div class="method-card">
-          <h4 style="color:var(--pillar-mins)"><i class="fa-regular fa-clock"></i> 3. Recent Minutes Security</h4>
-          <p>Measures the exact share of available minutes played across recent matches (75% Last 5 GWs + 25% Last 3 GWs), displayed alongside a 5-game visual minutes strip.</p>
+          <h4 style="color:var(--pillar-mins)"><i class="fa-regular fa-clock"></i> 4. Recent Minutes</h4>
+          <p>Measures the exact share of available minutes played across recent matches (75% Last 5 GWs + 25% Last 3 GWs), shown alongside a 5-game visual minutes strip.</p>
         </div>
         <div class="method-card">
-          <h4 style="color:var(--pillar-fdr)"><i class="fa-solid fa-calendar-check"></i> 4. Position-Based Upcoming FDR</h4>
-          <p><strong>GKP &amp; DEF</strong> are graded against upcoming opponents' <strong>Attacking Rank</strong> (higher = weaker attack = better clean-sheet odds). <strong>MID &amp; FWD</strong> are graded against opponents' <strong>Defensive Rank</strong> (higher = leakier defense = better attacking upside).</p>
+          <h4 style="color:var(--pillar-fdr)"><i class="fa-solid fa-calendar-check"></i> 5. Position-Based FDR</h4>
+          <p><strong>GKP &amp; DEF</strong> are graded against upcoming opponents' <strong>Attacking Rank</strong> (weaker attack = easier CS). <strong>MID &amp; FWD</strong> are graded against opponents' <strong>Defensive Rank</strong> (leakier defense = easier returns).</p>
         </div>
       </div>
     </section>
@@ -1639,11 +1654,11 @@
     };
 
     const PRESETS = {
-      balanced: { season: 20, recent: 35, mins: 20, fdr: 25 },
-      form:     { season: 10, recent: 45, mins: 15, fdr: 30 },
-      value:    { season: 40, recent: 30, mins: 15, fdr: 15 },
-      fixtures: { season: 15, recent: 20, mins: 20, fdr: 45 },
-      nailed:   { season: 20, recent: 25, mins: 35, fdr: 20 }
+      balanced: { total: 35, season: 10, recent: 25, mins: 15, fdr: 15 },
+      points:   { total: 45, season: 5,  recent: 25, mins: 15, fdr: 10 },
+      form:     { total: 20, season: 10, recent: 35, mins: 15, fdr: 20 },
+      value:    { total: 10, season: 35, recent: 30, mins: 15, fdr: 10 },
+      fixtures: { total: 25, season: 10, recent: 15, mins: 15, fdr: 35 }
     };
 
     const RECENT_MIXES = {
@@ -2000,14 +2015,19 @@
 
         let seasonPts = 0;
         let seasonMins = 0;
+        let seasonApps = 0;
         for (let g = 1; g <= gw; g++) {
-          seasonPts += Number(gwp[String(g)] || 0);
-          seasonMins += Number(gwm[String(g)] || 0);
+          const gp = Number(gwp[String(g)] || 0);
+          const gm = Number(gwm[String(g)] || 0);
+          seasonPts += gp;
+          seasonMins += gm;
+          if (gm > 0) seasonApps++;
         }
         // Fallback if gw_minutes absent (older snapshot)
         if (seasonMins === 0 && Number(p.minutes || 0) > 0 && isLatestGw) {
           seasonMins = Number(p.minutes || 0);
         }
+        const seasonPpg = seasonApps > 0 ? (seasonPts / seasonApps) : (isLatestGw ? Number(p.points_per_game || 0) : 0);
 
         const pts1w = Number(gwp[String(gw)] || 0);
         const pts3w = recentGws3.reduce((s, g) => s + Number(gwp[String(g)] || 0), 0);
@@ -2080,6 +2100,7 @@
           pos,
           cost,
           seasonPts,
+          seasonPpg,
           seasonMins,
           pts1w,
           pts3w,
@@ -2118,10 +2139,11 @@
         });
       });
 
-      // Normalize Season Pts/£m and Recent 1W/3W/5W Pts/£m strictly within each position
+      // Normalize Total Points, Season Pts/£m, and Recent 1W/3W/5W Pts/£m strictly within each position
       const mix = RECENT_MIXES[state.recentMix] || RECENT_MIXES.balanced;
-      const wSum = (state.weights.season + state.weights.recent + state.weights.mins + state.weights.fdr) || 1;
+      const wSum = (state.weights.total + state.weights.season + state.weights.recent + state.weights.mins + state.weights.fdr) || 1;
       const nw = {
+        total:  state.weights.total / wSum,
         season: state.weights.season / wSum,
         recent: state.weights.recent / wSum,
         mins:   state.weights.mins / wSum,
@@ -2139,33 +2161,46 @@
         const pool = list.filter(p => p.mins5w >= 90 || p.seasonMins >= 180);
         const ref = pool.length >= 5 ? pool : list;
 
+        const maxSeasonPts = Math.max(1, ...ref.map(p => Math.max(0, p.seasonPts)));
         const maxSeasonPpm = Math.max(0.1, ...ref.map(p => Math.max(0, p.ppmSeason)));
+        const max1wPts     = Math.max(1, ...ref.map(p => Math.max(0, p.pts1w)));
+        const max3wPts     = Math.max(1, ...ref.map(p => Math.max(0, p.pts3w)));
+        const max5wPts     = Math.max(1, ...ref.map(p => Math.max(0, p.pts5w)));
         const max1wPpm     = Math.max(0.1, ...ref.map(p => Math.max(0, p.ppm1w)));
         const max3wPpm     = Math.max(0.1, ...ref.map(p => Math.max(0, p.ppm3w)));
         const max5wPpm     = Math.max(0.1, ...ref.map(p => Math.max(0, p.ppm5w)));
 
-        posMaxStats[pos] = { maxSeasonPpm, max1wPpm, max3wPpm, max5wPpm };
+        posMaxStats[pos] = { maxSeasonPts, maxSeasonPpm, max1wPpm, max3wPpm, max5wPpm };
 
         list.forEach(p => {
+          const sTotal  = clamp((Math.max(0, p.seasonPts) / maxSeasonPts) * 100, 0, 100);
           const sSeason = clamp((Math.max(0, p.ppmSeason) / maxSeasonPpm) * 100, 0, 100);
-          const s1w = clamp((Math.max(0, p.ppm1w) / max1wPpm) * 100, 0, 100);
-          const s3w = clamp((Math.max(0, p.ppm3w) / max3wPpm) * 100, 0, 100);
-          const s5w = clamp((Math.max(0, p.ppm5w) / max5wPpm) * 100, 0, 100);
-          const sRecent = clamp(mix.w1 * s1w + mix.w3 * s3w + mix.w5 * s5w, 0, 100);
+          const s1wVal  = clamp((Math.max(0, p.ppm1w) / max1wPpm) * 100, 0, 100);
+          const s3wVal  = clamp((Math.max(0, p.ppm3w) / max3wPpm) * 100, 0, 100);
+          const s5wVal  = clamp((Math.max(0, p.ppm5w) / max5wPpm) * 100, 0, 100);
+          const s1wRaw  = clamp((Math.max(0, p.pts1w) / max1wPts) * 100, 0, 100);
+          const s3wRaw  = clamp((Math.max(0, p.pts3w) / max3wPts) * 100, 0, 100);
+          const s5wRaw  = clamp((Math.max(0, p.pts5w) / max5wPts) * 100, 0, 100);
+          const sRecentVal = mix.w1 * s1wVal + mix.w3 * s3wVal + mix.w5 * s5wVal;
+          const sRecentRaw = mix.w1 * s1wRaw + mix.w3 * s3wRaw + mix.w5 * s5wRaw;
+          const sRecent = clamp(0.60 * sRecentRaw + 0.40 * sRecentVal, 0, 100);
 
           const powerScore =
+            nw.total  * sTotal +
             nw.season * sSeason +
             nw.recent * sRecent +
             nw.mins   * p.minsScore +
             nw.fdr    * p.fdrScore;
 
+          p.totalScore = sTotal;
           p.seasonScore = sSeason;
           p.recentScore = sRecent;
-          p.s1w = s1w;
-          p.s3w = s3w;
-          p.s5w = s5w;
+          p.s1w = 0.60 * s1wRaw + 0.40 * s1wVal;
+          p.s3w = 0.60 * s3wRaw + 0.40 * s3wVal;
+          p.s5w = 0.60 * s5wRaw + 0.40 * s5wVal;
           p.powerScore = powerScore;
           p.contrib = {
+            total:  nw.total  * sTotal,
             season: nw.season * sSeason,
             recent: nw.recent * sRecent,
             mins:   nw.mins   * p.minsScore,
@@ -2277,10 +2312,10 @@
                   <div class="leader-name-block">
                     <div class="leader-player-name">
                       <span>${esc(p.name)}</span>
-                      <span style="font-size:0.66rem; color:var(--text-muted); font-family:var(--font-mono);">${esc(p.team)} (PL#${p.clubTableRank}/PR#${p.clubPowerRank}) · £${p.cost.toFixed(1)}m</span>
+                      <span style="font-size:0.65rem; color:var(--text-muted); font-family:var(--font-mono);">${esc(p.team)} #${p.clubTableRank} · £${p.cost.toFixed(1)}m</span>
                     </div>
                     <div class="leader-player-sub">
-                      3W: ${p.ppm3w.toFixed(2)}/£ · L5: ${p.mins5w}m · ${fdrTxt}
+                      <strong style="color:var(--pillar-total);">${p.seasonPts}pt</strong> · 3W:${p.ppm3w.toFixed(1)}/£ · ${p.mins5w}m · ${fdrTxt}
                     </div>
                   </div>
                   <div class="leader-score-pill">${p.powerScore.toFixed(1)}</div>
@@ -2370,6 +2405,7 @@
       }).join('');
 
       const pillars = [
+        { label: `Total Points (${p.seasonPts} pts · ${p.seasonPpg.toFixed(1)} ppg)`, score: p.totalScore, color: 'var(--pillar-total)', w: state.weights.total },
         { label: `Season Pts/£m (${p.ppmSeason.toFixed(2)})`, score: p.seasonScore, color: 'var(--pillar-season)', w: state.weights.season },
         { label: `Recent Pts/£m (1W ${p.ppm1w.toFixed(2)} · 3W ${p.ppm3w.toFixed(2)} · 5W ${p.ppm5w.toFixed(2)})`, score: p.recentScore, color: 'var(--pillar-recent)', w: state.weights.recent },
         { label: `Minutes Security (${Math.round(p.minsPctL5)}% L5 · ${Math.round(p.minsPctL3)}% L3)`, score: p.minsScore, color: 'var(--pillar-mins)', w: state.weights.mins },
@@ -2479,7 +2515,7 @@
     }
 
     function renderTableBlock({ id, title, subtitle, posCode, rows, totalCount, showPosCol, limit }) {
-      const colSpan = showPosCol ? 15 : 14;
+      const colSpan = showPosCol ? 16 : 15;
       const sliced = limit && rows.length > limit ? rows.slice(0, limit) : rows;
       const meta = posCode ? POS_META[posCode] : null;
       const fdrColLabel = state.fdrMode === 'official'
@@ -2517,7 +2553,7 @@
               ? `1W:${p.fplFdrAvg != null ? (p.next5[0] && !p.next5[0].blank ? p.next5[0].fplDiff : '—') : '—'}`
               : `1W:${p.posFdr1 != null ? p.posFdr1.toFixed(0) : '—'} · 3W:${p.posFdr3 != null ? p.posFdr3.toFixed(1) : '—'}`;
 
-            const posMax = p.posMax || { maxSeasonPpm: 15, max1wPpm: 2, max3wPpm: 5, max5wPpm: 7 };
+            const posMax = p.posMax || { maxSeasonPts: 100, maxSeasonPpm: 15, max1wPpm: 2, max3wPpm: 5, max5wPpm: 7 };
             const clubTip = `${p.clubName} · PL Overall: #${p.clubTableRank}${p.clubPts != null ? ` (${p.clubPts} pts)` : ''} · Club Power Rank: #${p.clubPowerRank} (${p.clubPowerScore.toFixed(1)}/100)`;
 
             const mainRow = `
@@ -2546,13 +2582,20 @@
                   <span class="club-rank-pill ${clubRankTierClass(p.clubPowerRank)}">#${p.clubPowerRank}</span>
                 </td>
                 <td class="num mono-strong">£${p.cost.toFixed(1)}m</td>
+                <td class="num">
+                  <div class="metric-cell">
+                    <span class="metric-main" style="color:${p.totalScore >= 75 ? 'var(--pillar-total)' : 'var(--text-primary)'}">${p.seasonPts}</span>
+                    <span class="metric-sub">${p.seasonPpg.toFixed(1)} ppg</span>
+                  </div>
+                </td>
                 <td>
-                  <div class="power-cell" title="Season: ${p.seasonScore.toFixed(0)} | Recent: ${p.recentScore.toFixed(0)} | Mins: ${p.minsScore.toFixed(0)} | FDR: ${p.fdrScore.toFixed(0)}">
+                  <div class="power-cell" title="Total Pts: ${p.totalScore.toFixed(0)} | Season/£: ${p.seasonScore.toFixed(0)} | Recent/£: ${p.recentScore.toFixed(0)} | Mins: ${p.minsScore.toFixed(0)} | FDR: ${p.fdrScore.toFixed(0)}">
                     <div class="power-score-row">
                       <span class="power-num" style="color:${powerColor(p.powerScore)}">${p.powerScore.toFixed(1)}</span>
-                      <span style="font-size:0.65rem; color:var(--text-muted); font-family:var(--font-mono);">/100</span>
+                      <span style="font-size:0.63rem; color:var(--text-muted); font-family:var(--font-mono);">/100</span>
                     </div>
                     <div class="power-bar">
+                      <div class="pb-seg pb-total"  style="width:${p.contrib.total.toFixed(1)}%"></div>
                       <div class="pb-seg pb-season" style="width:${p.contrib.season.toFixed(1)}%"></div>
                       <div class="pb-seg pb-recent" style="width:${p.contrib.recent.toFixed(1)}%"></div>
                       <div class="pb-seg pb-mins"   style="width:${p.contrib.mins.toFixed(1)}%"></div>
@@ -2631,7 +2674,7 @@
             <table class="pr-table">
               <thead>
                 <tr class="group-row">
-                  <th colspan="${showPosCol ? 7 : 6}">Player, Club Ranks &amp; Composite Power</th>
+                  <th colspan="${showPosCol ? 8 : 7}">Player, Club Ranks, Total Pts &amp; Power</th>
                   <th colspan="4" class="center grp-val">Points Per Cost (Pts / £m)</th>
                   <th class="grp-mins">Recent Pitch Time</th>
                   <th colspan="3" class="grp-fdr">Upcoming Position-Based Fixtures (GW ${state.startUpcomingGw}–${Math.min(38, state.startUpcomingGw + 4)})</th>
@@ -2643,6 +2686,7 @@
                   ${th('clubTableRank', 'PL #', 'center')}
                   ${th('clubPowerRank', 'Club PR', 'center')}
                   ${th('cost', 'Price', 'num')}
+                  ${th('seasonPts', 'Tot Pts', 'num')}
                   ${th('powerScore', 'Power')}
                   ${th('ppmSeason', 'Season/£', 'num')}
                   ${th('ppm1w', '1W/£', 'num')}
@@ -2761,8 +2805,8 @@
     }
 
     function syncWeightLabels() {
-      const wSum = (state.weights.season + state.weights.recent + state.weights.mins + state.weights.fdr) || 1;
-      ['season', 'recent', 'mins', 'fdr'].forEach(k => {
+      const wSum = (state.weights.total + state.weights.season + state.weights.recent + state.weights.mins + state.weights.fdr) || 1;
+      ['total', 'season', 'recent', 'mins', 'fdr'].forEach(k => {
         document.getElementById('w-' + k).value = String(state.weights[k]);
         const pct = Math.round((state.weights[k] / wSum) * 100);
         document.getElementById('lbl-w-' + k).textContent = `${pct}%`;
@@ -2961,7 +3005,7 @@
         });
       });
 
-      ['season', 'recent', 'mins', 'fdr'].forEach(k => {
+      ['total', 'season', 'recent', 'mins', 'fdr'].forEach(k => {
         document.getElementById('w-' + k).addEventListener('input', e => {
           state.weights[k] = Number(e.target.value);
           document.querySelectorAll('#preset-pills .preset-btn').forEach(b => b.classList.remove('active'));
