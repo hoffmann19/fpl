@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- Custom Modern Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261217_power_rankings">
+  <link rel="stylesheet" href="style.css?v=20261217_squad_matchups">
 </head>
 <body>
 
@@ -313,12 +313,115 @@
       </section>
     </div>
 
+    <!-- 4th Panel: Manager Squad Matchups Grid (Good vs Poor Matchups per Manager) -->
+    <div class="dashboard-bottom-row">
+      <section class="card-panel panel-squad-matchups">
+        <div class="panel-header fdr-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title">
+              <i class="fa-solid fa-users-viewfinder icon-mint"></i>
+              Manager Squad Matchups Grid
+            </h2>
+            <span class="panel-subtitle" id="squad-matchups-subtitle">Position-weighted player matchups per manager · MID/FWD vs Opp Defense · GKP/DEF vs Opp Attack</span>
+          </div>
+
+          <div class="fdr-toolbar">
+            <!-- Horizon Picker -->
+            <div class="toolbar-item">
+              <span class="toolbar-label">Horizon:</span>
+              <div class="toggle-group" id="matchups-horizon-group">
+                <button class="toggle-btn active" data-horizon="1" title="Next/Selected single Gameweek matchups">1 GW</button>
+                <button class="toggle-btn" data-horizon="3" title="Upcoming 3-Gameweek average matchups">3 GWs</button>
+                <button class="toggle-btn" data-horizon="5" title="Upcoming 5-Gameweek average matchups">5 GWs</button>
+              </div>
+            </div>
+
+            <!-- Squad Scope -->
+            <div class="toolbar-item">
+              <span class="toolbar-label">Squad:</span>
+              <div class="toggle-group" id="matchups-scope-group">
+                <button class="toggle-btn active" data-scope="all" title="Show all 15 squad players (bench pills have dashed outline)">All 15</button>
+                <button class="toggle-btn" data-scope="xi" title="Show only Starting XI players">Starting XI</button>
+              </div>
+            </div>
+
+            <!-- Position Filter -->
+            <div class="toolbar-item">
+              <span class="toolbar-label">Pos:</span>
+              <div class="toggle-group" id="matchups-pos-group">
+                <button class="toggle-btn active" data-pos="all" title="All positions">All</button>
+                <button class="toggle-btn" data-pos="att" title="Midfielders & Forwards (ranked vs Opp Defense)">MID/FWD</button>
+                <button class="toggle-btn" data-pos="def" title="Goalkeepers & Defenders (ranked vs Opp Attack)">GKP/DEF</button>
+              </div>
+            </div>
+
+            <!-- Sort By -->
+            <div class="toolbar-item">
+              <span class="toolbar-label">Sort:</span>
+              <select id="select-matchups-sort" class="select-pill-sm">
+                <option value="easiest">Easiest Squad Avg First</option>
+                <option value="hardest">Toughest Squad Avg First</option>
+                <option value="most_good">Most Good Matchups</option>
+                <option value="most_poor">Most Poor Matchups</option>
+                <option value="rank">League Rank Order</option>
+              </select>
+            </div>
+
+            <!-- Search Filter -->
+            <div class="toolbar-item search-wrap">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="input-matchups-search" class="search-input" placeholder="Search manager or player...">
+            </div>
+          </div>
+        </div>
+
+        <!-- Matchups Legend Bar -->
+        <div class="fdr-legend-bar" id="matchups-legend-bar">
+          <div class="legend-scale-title" id="matchups-legend-title">Position-Matched Rank (Higher = Easier):</div>
+          <div class="legend-scale-items" id="matchups-legend-items">
+            <span class="legend-chip fdr-2">#17–20 Easiest</span>
+            <span class="legend-chip fdr-1">#12–16 Favorable</span>
+            <span class="legend-chip fdr-3">#7–11 Moderate</span>
+            <span class="legend-chip fdr-4">#4–6 Tough</span>
+            <span class="legend-chip fdr-5">#1–3 Hardest</span>
+          </div>
+          <div class="legend-tip">
+            <span><i class="fa-solid fa-circle-info"></i> Dashed pill = Bench. Hover any player for fixture &amp; opponent stats. Click row to cross-filter.</span>
+          </div>
+        </div>
+
+        <!-- Manager Squad Matchups Grid Table -->
+        <div class="squad-matchups-container" id="squad-matchups-wrapper">
+          <table class="squad-matchups-table" id="squad-matchups-table">
+            <thead>
+              <tr>
+                <th class="col-sm-mgr sticky-col">Manager</th>
+                <th class="col-sm-avg sticky-col-2 text-center" title="Manager's position-weighted average opponent rank for this view">Avg</th>
+                <th class="col-sm-good">
+                  <span class="sm-col-head sm-head-good"><i class="fa-solid fa-arrow-trend-up"></i> Good Matchups</span>
+                </th>
+                <th class="col-sm-mod">
+                  <span class="sm-col-head sm-head-mod"><i class="fa-solid fa-minus"></i> Moderate</span>
+                </th>
+                <th class="col-sm-poor">
+                  <span class="sm-col-head sm-head-poor"><i class="fa-solid fa-triangle-exclamation"></i> Poor Matchups</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="squad-matchups-body">
+              <!-- Dynamically populated manager matchup rows -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
   </main>
 
   <!-- Interactive Tooltip Overlay -->
   <div id="fdr-tooltip" class="floating-tooltip hidden"></div>
 
   <!-- Core Visualizer Application Script -->
-  <script src="app.js?v=20261217_pos_fdr"></script>
+  <script src="app.js?v=20261217_squad_matchups"></script>
 </body>
 </html>
