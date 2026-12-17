@@ -159,6 +159,28 @@ html, body {
   color: var(--text-primary);
 }
 
+.nav-report-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgba(0, 255, 135, 0.1);
+  border: 1px solid rgba(0, 255, 135, 0.3);
+  color: var(--accent-mint);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.nav-report-link:hover {
+  background: rgba(0, 255, 135, 0.18);
+  border-color: var(--accent-mint);
+  color: #ffffff;
+}
+
 /* Center Gameweek Stepper */
 .nav-center {
   display: flex;

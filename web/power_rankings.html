@@ -1,0 +1,2725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FPL: Blue Square · Club Power Rankings</title>
+
+  <!-- Fonts matching main FPL: Blue Square dashboard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-body: #0a0e17;
+      --bg-panel: #111827;
+      --bg-panel-header: #151d30;
+      --bg-surface: #1a233a;
+      --bg-surface-hover: #222d4a;
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-active: #00ff87;
+
+      --accent-mint: #00ff87;
+      --accent-blue: #38bdf8;
+      --accent-purple: #a78bfa;
+      --accent-gold: #f59e0b;
+      --accent-red: #f43f5e;
+      --accent-green: #10b981;
+      --accent-emerald: #34d399;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'Space Grotesk', -apple-system, monospace;
+
+      /* Official FPL & Standing Difficulty Colors */
+      --fdr-1: #15803d;
+      --fdr-1-text: #ffffff;
+      --fdr-2: #00ff87;
+      --fdr-2-text: #06281b;
+      --fdr-3: #64748b;
+      --fdr-3-text: #f8fafc;
+      --fdr-4: #f43f5e;
+      --fdr-4-text: #ffffff;
+      --fdr-5: #881337;
+      --fdr-5-text: #ffffff;
+
+      /* Ensemble Pillar Colors */
+      --pillar-table: #38bdf8;
+      --pillar-form: #00ff87;
+      --pillar-top: #f59e0b;
+      --pillar-fix: #a78bfa;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== TOP NAVIGATION ===== */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      min-height: 60px;
+      padding: 10px 22px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-mint) 0%, #0284c7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0b0f19;
+      font-size: 1rem;
+      box-shadow: 0 0 14px rgba(0, 255, 135, 0.28);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-family: var(--font-mono);
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--accent-mint);
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .nav-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .nav-link-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-blue);
+      background: var(--bg-surface-hover);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .gw-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 4px 10px;
+    }
+
+    .gw-control label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .select-dark {
+      background: transparent;
+      color: var(--text-primary);
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .select-dark option {
+      background: var(--bg-panel);
+      color: var(--text-primary);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(0, 255, 135, 0.1);
+      border: 1px solid rgba(0, 255, 135, 0.25);
+      color: var(--accent-mint);
+      font-family: var(--font-mono);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+      box-shadow: 0 0 8px var(--accent-mint);
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .page-container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 18px 22px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* ===== HERO KPI CARDS ===== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--kpi-accent, var(--accent-mint));
+      opacity: 0.85;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-secondary);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-club {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.2px;
+    }
+
+    .kpi-metric {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--kpi-accent, var(--accent-mint));
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* ===== CARD PANELS ===== */
+    .card-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-panel-header);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .panel-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .panel-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .panel-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== CONTROLS / ENSEMBLE TUNER ===== */
+    .tuner-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .presets-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .preset-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: var(--bg-surface-hover);
+    }
+
+    .preset-btn.active {
+      background: rgba(0, 255, 135, 0.14);
+      border-color: var(--accent-mint);
+      color: var(--accent-mint);
+    }
+
+    .options-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .opt-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+    }
+
+    .opt-group span {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .opt-select {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .opt-select option {
+      background: var(--bg-panel);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .slider-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pillar-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 5px;
+    }
+
+    .slider-pct {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .slider-input {
+      width: 100%;
+      cursor: pointer;
+      accent-color: var(--slider-color, var(--accent-mint));
+    }
+
+    .slider-desc {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    /* ===== TOOLBAR INSIDE TABLE PANEL ===== */
+    .search-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 6px 11px 6px 30px;
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      font-size: 0.8rem;
+      outline: none;
+      width: 190px;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .search-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .search-wrap i {
+      position: absolute;
+      left: 10px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-action:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-mint);
+      background: var(--bg-surface-hover);
+    }
+
+    /* ===== MAIN POWER RANKINGS TABLE ===== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .pr-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1060px;
+    }
+
+    .pr-table thead th {
+      padding: 11px 12px;
+      text-align: left;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: #0e1424;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s ease;
+    }
+
+    .pr-table thead th:hover {
+      color: var(--text-primary);
+    }
+
+    .pr-table thead th.sorted {
+      color: var(--accent-mint);
+    }
+
+    .pr-table thead th .sort-ind {
+      margin-left: 4px;
+      font-size: 0.68rem;
+      opacity: 0.7;
+    }
+
+    .pr-table tbody tr.club-row {
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.14s ease;
+      cursor: pointer;
+    }
+
+    .pr-table tbody tr.club-row:hover {
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .pr-table tbody tr.club-row.expanded {
+      background: rgba(0, 255, 135, 0.05);
+    }
+
+    .pr-table td {
+      padding: 11px 12px;
+      vertical-align: middle;
+    }
+
+    /* Rank cell */
+    .rank-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rank-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.88rem;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .rank-num.top-1 {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(245, 158, 11, 0.6);
+      color: #fbbf24;
+    }
+
+    .rank-num.top-2 {
+      background: rgba(148, 163, 184, 0.2);
+      border-color: rgba(148, 163, 184, 0.55);
+      color: #e2e8f0;
+    }
+
+    .rank-num.top-3 {
+      background: rgba(217, 119, 6, 0.2);
+      border-color: rgba(217, 119, 6, 0.55);
+      color: #f59e0b;
+    }
+
+    .rank-num.top-4 {
+      background: rgba(0, 255, 135, 0.12);
+      border-color: rgba(0, 255, 135, 0.35);
+      color: var(--accent-mint);
+    }
+
+    .rank-num.bottom-3 {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #fb7185;
+    }
+
+    .delta-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      min-width: 38px;
+      text-align: center;
+    }
+
+    .delta-up {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+
+    .delta-down {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fb7185;
+    }
+
+    .delta-flat {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-muted);
+    }
+
+    /* Club cell */
+    .club-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .club-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 6px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-blue);
+      min-width: 40px;
+      text-align: center;
+    }
+
+    .club-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .club-record {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    /* Combined Power Score Cell */
+    .power-score-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 170px;
+    }
+
+    .power-score-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .power-val {
+      font-family: var(--font-mono);
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .tier-badge {
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .tier-s { background: rgba(0, 255, 135, 0.16); color: #00ff87; }
+    .tier-a { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+    .tier-b { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+    .tier-c { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+    .tier-d { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
+
+    .stacked-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .seg-table { background: var(--pillar-table); }
+    .seg-form { background: var(--pillar-form); }
+    .seg-top { background: var(--pillar-top); }
+    .seg-fix { background: var(--pillar-fix); }
+
+    /* Metric Sub-Cells */
+    .metric-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .metric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .metric-primary {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .subscore-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+    }
+
+    .subscore-chip.high {
+      background: rgba(0, 255, 135, 0.14);
+      color: var(--accent-mint);
+    }
+
+    .subscore-chip.low {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fb7185;
+    }
+
+    .metric-meta {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    /* Form pills (W / D / L) */
+    .wdl-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .wdl-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 20px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .wdl-W { background: rgba(16, 185, 129, 0.22); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .wdl-D { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+    .wdl-L { background: rgba(244, 63, 94, 0.22); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .wdl-B { background: rgba(255, 255, 255, 0.06); color: var(--text-muted); }
+
+    /* Fixture Chips */
+    .fixture-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .fx-chip {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .fx-1 { background: var(--fdr-1); color: var(--fdr-1-text); }
+    .fx-2 { background: var(--fdr-2); color: var(--fdr-2-text); }
+    .fx-3 { background: var(--fdr-3); color: var(--fdr-3-text); }
+    .fx-4 { background: var(--fdr-4); color: var(--fdr-4-text); }
+    .fx-5 { background: var(--fdr-5); color: var(--fdr-5-text); }
+
+    /* Expandable Detail Row */
+    .detail-row td {
+      padding: 0;
+      background: #0d1322;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .detail-drawer {
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1.1fr 1.2fr;
+      gap: 16px;
+    }
+
+    .detail-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .detail-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .match-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      font-size: 0.78rem;
+    }
+
+    .match-gw {
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      min-width: 34px;
+    }
+
+    .match-opp {
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .match-score {
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .breakdown-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .breakdown-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+    }
+
+    .breakdown-track {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .breakdown-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* ===== BOTTOM VISUALS GRID ===== */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+    }
+
+    .chart-wrap {
+      padding: 16px 18px;
+      overflow-x: auto;
+    }
+
+    .legend-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .method-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .method-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .method-card h4 {
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .formula-box {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: #0b101d;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--accent-mint);
+      overflow-x: auto;
+    }
+
+    .chevron-cell {
+      color: var(--text-muted);
+      text-align: center;
+      width: 28px;
+      transition: transform 0.15s ease;
+    }
+
+    .expanded .chevron-cell i {
+      transform: rotate(180deg);
+      color: var(--accent-mint);
+    }
+
+    /* ===== GAMEWEEK FDR MATRIX & HISTORY PANEL ===== */
+    .tab-strip {
+      display: inline-flex;
+      background: var(--bg-body);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-surface-hover);
+      color: var(--accent-mint);
+      box-shadow: inset 0 0 0 1px rgba(0, 255, 135, 0.28);
+    }
+
+    .fdr-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 18px;
+      background: #0e1424;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+    }
+
+    .fdr-legend-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .fdr-matrix-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .fdr-matrix {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .fdr-matrix thead th {
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: #0e1424;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .fdr-matrix thead th:hover {
+      color: var(--text-primary);
+    }
+
+    .fdr-matrix thead th.sorted-gw {
+      color: var(--accent-mint);
+      background: rgba(0, 255, 135, 0.08);
+    }
+
+    .fdr-matrix th.sticky-c1,
+    .fdr-matrix td.sticky-c1 {
+      position: sticky;
+      left: 0;
+      z-index: 5;
+      background: var(--bg-panel);
+      text-align: left;
+      padding-left: 14px;
+      min-width: 162px;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .fdr-matrix thead th.sticky-c1,
+    .fdr-matrix thead th.sticky-c2 {
+      z-index: 8;
+      background: #0e1424;
+    }
+
+    .fdr-matrix th.sticky-c2,
+    .fdr-matrix td.sticky-c2 {
+      position: sticky;
+      left: 162px;
+      z-index: 5;
+      background: var(--bg-panel);
+      min-width: 82px;
+      text-align: center;
+      border-right: 1px solid var(--border-strong);
+    }
+
+    .fdr-matrix tbody tr td {
+      padding: 6px 5px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    .fdr-matrix tbody tr:hover td.sticky-c1,
+    .fdr-matrix tbody tr:hover td.sticky-c2 {
+      background: #162036;
+    }
+
+    .gw-cell-box {
+      border-radius: 7px;
+      padding: 6px 6px;
+      min-width: 78px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: var(--font-mono);
+      transition: transform 0.12s ease;
+    }
+
+    .gw-cell-box:hover {
+      transform: scale(1.04);
+    }
+
+    .gw-cell-opp {
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .gw-cell-sub {
+      font-size: 0.66rem;
+      font-weight: 700;
+      opacity: 0.88;
+      line-height: 1.1;
+    }
+
+    .run-avg-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.8rem;
+      line-height: 1.15;
+    }
+
+    .run-avg-sub {
+      font-size: 0.64rem;
+      font-weight: 600;
+      opacity: 0.82;
+    }
+
+    .hist-cell {
+      border-radius: 6px;
+      padding: 6px 4px;
+      min-width: 46px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .hist-top4 { background: rgba(0, 255, 135, 0.18); color: #00ff87; border: 1px solid rgba(0, 255, 135, 0.35); }
+    .hist-top8 { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.32); }
+    .hist-mid  { background: rgba(148, 163, 184, 0.12); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.2); }
+    .hist-low  { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.28); }
+    .hist-bot  { background: rgba(244, 63, 94, 0.18); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.35); }
+
+    .tuner-body.collapsed {
+      display: none;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sliders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .detail-drawer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-container { padding: 12px 12px 36px; gap: 12px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-card { padding: 11px 12px; }
+      .kpi-club { font-size: 1.02rem; }
+      .kpi-metric { font-size: 1.02rem; }
+      .sliders-grid { grid-template-columns: 1fr; }
+      .detail-drawer { grid-template-columns: 1fr; }
+      .top-nav { padding: 10px 14px; }
+      .search-input { width: 145px; }
+      .fdr-matrix th.sticky-c1,
+      .fdr-matrix td.sticky-c1 { min-width: 126px; }
+      .fdr-matrix th.sticky-c2,
+      .fdr-matrix td.sticky-c2 { position: static; min-width: 68px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="top-nav">
+    <div class="nav-left">
+      <a class="brand" href="index.html">
+        <div class="brand-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div>
+          <div class="brand-title">FPL: Blue Square</div>
+          <div class="brand-sub">Club Power Rankings</div>
+        </div>
+      </a>
+      <a class="nav-link-pill" href="index.html">
+        <i class="fa-solid fa-arrow-left"></i> Main Dashboard
+      </a>
+    </div>
+
+    <div class="nav-right">
+      <div class="gw-control">
+        <label for="select-gw">Snapshot</label>
+        <select id="select-gw" class="select-dark"></select>
+      </div>
+      <div class="status-badge" id="data-status-badge">
+        <span class="status-dot"></span>
+        <span id="data-status-text">Loading…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+
+    <!-- Executive KPI Strip -->
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <!-- Ensemble Weighting & Metric Configuration -->
+    <section class="card-panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <h2 class="panel-title">
+            <i class="fa-solid fa-sliders" style="color: var(--accent-mint)"></i>
+            Ensemble Model Weights &amp; Metric Settings
+          </h2>
+          <span class="panel-subtitle">Adjust pillar weights or metric definitions to recalculate club power rankings live</span>
+        </div>
+        <div class="panel-actions">
+          <button id="btn-toggle-tuner" class="btn-action" title="Show or hide weight sliders">
+            <i class="fa-solid fa-chevron-up"></i> <span>Hide Controls</span>
+          </button>
+          <button id="btn-reset-weights" class="btn-action">
+            <i class="fa-solid fa-rotate-left"></i> Reset Defaults
+          </button>
+        </div>
+      </div>
+
+      <div class="tuner-body" id="tuner-body">
+        <div class="presets-row">
+          <div class="preset-pills" id="preset-pills">
+            <button class="preset-btn active" data-preset="equal">Equal Ensemble (25/25/25/25)</button>
+            <button class="preset-btn" data-preset="fpl">FPL Target (20/30/15/35)</button>
+            <button class="preset-btn" data-preset="strength">True Strength (35/25/30/10)</button>
+            <button class="preset-btn" data-preset="momentum">Form &amp; Fixtures (10/40/10/40)</button>
+          </div>
+
+          <div class="options-strip">
+            <div class="opt-group">
+              <span>Top Teams:</span>
+              <select id="opt-top-n" class="opt-select">
+                <option value="5">Top 5</option>
+                <option value="6" selected>Top 6</option>
+                <option value="8">Top 8</option>
+              </select>
+            </div>
+            <div class="opt-group">
+              <span>vs Top Metric:</span>
+              <select id="opt-top-mode" class="opt-select">
+                <option value="ppg" selected>Pts / Game (PPG)</option>
+                <option value="total">Total Points</option>
+              </select>
+            </div>
+            <div class="opt-group">
+              <span>Next Fixtures:</span>
+              <select id="opt-horizon" class="opt-select">
+                <option value="3">Next 3 GW</option>
+                <option value="5" selected>Next 5 GW</option>
+                <option value="8">Next 8 GW</option>
+              </select>
+            </div>
+            <div class="opt-group">
+              <span>Ease Basis:</span>
+              <select id="opt-ease-mode" class="opt-select">
+                <option value="rank" selected>Opp Table Rank</option>
+                <option value="fdr">Official FPL FDR</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="sliders-grid">
+          <div class="slider-card">
+            <div class="slider-head">
+              <span><span class="pillar-dot" style="background: var(--pillar-table)"></span>Place in Table</span>
+              <span class="slider-pct" id="pct-table">25%</span>
+            </div>
+            <input type="range" id="w-table" class="slider-input" min="0" max="100" value="25" style="--slider-color: var(--pillar-table)">
+            <span class="slider-desc">Current Premier League standing (#1–#20)</span>
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-head">
+              <span><span class="pillar-dot" style="background: var(--pillar-form)"></span>Form (Last 3W)</span>
+              <span class="slider-pct" id="pct-form">25%</span>
+            </div>
+            <input type="range" id="w-form" class="slider-input" min="0" max="100" value="25" style="--slider-color: var(--pillar-form)">
+            <span class="slider-desc">Points earned across the last 3 gameweeks</span>
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-head">
+              <span><span class="pillar-dot" style="background: var(--pillar-top)"></span>Pts vs Top Teams</span>
+              <span class="slider-pct" id="pct-top">25%</span>
+            </div>
+            <input type="range" id="w-top" class="slider-input" min="0" max="100" value="25" style="--slider-color: var(--pillar-top)">
+            <span class="slider-desc">Results against current Top <span id="lbl-top-n-desc">6</span> clubs</span>
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-head">
+              <span><span class="pillar-dot" style="background: var(--pillar-fix)"></span>Ease of Next Fixtures</span>
+              <span class="slider-pct" id="pct-fix">25%</span>
+            </div>
+            <input type="range" id="w-fix" class="slider-input" min="0" max="100" value="25" style="--slider-color: var(--pillar-fix)">
+            <span class="slider-desc">Upcoming <span id="lbl-horizon-desc">5</span>-GW schedule difficulty</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Ensemble Power Rankings Table -->
+    <section class="card-panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <h2 class="panel-title">
+            <i class="fa-solid fa-ranking-star" style="color: var(--accent-gold)"></i>
+            Premier League Club Power Rankings
+          </h2>
+          <span class="panel-subtitle" id="table-subtitle">Click any column header to sort · Click any club row to inspect full match &amp; fixture breakdown</span>
+        </div>
+
+        <div class="panel-actions">
+          <div class="legend-bar" style="margin-right: 6px;">
+            <span class="legend-item"><span class="pillar-dot" style="background: var(--pillar-table)"></span>Table</span>
+            <span class="legend-item"><span class="pillar-dot" style="background: var(--pillar-form)"></span>L3 Form</span>
+            <span class="legend-item"><span class="pillar-dot" style="background: var(--pillar-top)"></span>vs Top</span>
+            <span class="legend-item"><span class="pillar-dot" style="background: var(--pillar-fix)"></span>Fixtures</span>
+          </div>
+          <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="input-search" class="search-input" placeholder="Filter club...">
+          </div>
+          <button id="btn-export-csv" class="btn-action" title="Download current power rankings as CSV">
+            <i class="fa-solid fa-download"></i> CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="pr-table">
+          <thead>
+            <tr>
+              <th data-sort="powerRank" class="sorted">Power Rank <span class="sort-ind">▲</span></th>
+              <th data-sort="name">Club <span class="sort-ind"></span></th>
+              <th data-sort="powerScore">Power Score (0–100) <span class="sort-ind"></span></th>
+              <th data-sort="tablePos">Place in Table <span class="sort-ind"></span></th>
+              <th data-sort="l3Ppg">Form (Last 3W) <span class="sort-ind"></span></th>
+              <th data-sort="topMetric" id="th-top-metric">Pts vs Top 6 <span class="sort-ind"></span></th>
+              <th data-sort="fixEaseRaw" id="th-fix-ease">Ease of Next 5 <span class="sort-ind"></span></th>
+              <th style="cursor: default;"></th>
+            </tr>
+          </thead>
+          <tbody id="pr-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Gameweek-by-Gameweek FDR Matrix & Power Rank History -->
+    <section class="card-panel" id="gw-fdr-section">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <h2 class="panel-title">
+            <i class="fa-solid fa-table-cells" style="color: var(--accent-mint)"></i>
+            FDR Ranking by Gameweek
+          </h2>
+          <span class="panel-subtitle" id="gw-fdr-subtitle">Upcoming fixtures graded by Opponent Power Rank · Click any GW header to sort by easiest matchup that week</span>
+        </div>
+
+        <div class="panel-actions">
+          <div class="tab-strip" id="gw-fdr-tabs">
+            <button class="tab-btn active" data-tab="upcoming">
+              <i class="fa-solid fa-calendar-days"></i> Upcoming FDR Grid
+            </button>
+            <button class="tab-btn" data-tab="history">
+              <i class="fa-solid fa-clock-rotate-left"></i> Power Rank History (GW 1–<span id="lbl-hist-max-gw">15</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Controls & Legend Bar -->
+      <div class="fdr-subbar" id="gw-fdr-upcoming-bar">
+        <div class="options-strip">
+          <div class="opt-group">
+            <span>Grade By:</span>
+            <select id="fdr-grade-mode" class="opt-select">
+              <option value="power" selected>Opponent Power Rank (#1–20)</option>
+              <option value="table">Opponent Table Rank (#1–20)</option>
+              <option value="fdr">Official FPL FDR (1–5)</option>
+            </select>
+          </div>
+          <div class="opt-group">
+            <span>Horizon:</span>
+            <select id="fdr-grid-horizon" class="opt-select">
+              <option value="5" selected>Next 5 GWs</option>
+              <option value="8">Next 8 GWs</option>
+              <option value="10">Next 10 GWs</option>
+              <option value="38">Rest of Season</option>
+            </select>
+          </div>
+          <div class="opt-group">
+            <span>Sort:</span>
+            <select id="fdr-grid-sort" class="opt-select">
+              <option value="easiest" selected>Easiest Run First</option>
+              <option value="hardest">Hardest Run First</option>
+              <option value="power">By Club Power Rank (#1–20)</option>
+              <option value="table">By Club Table Rank (#1–20)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fdr-legend-chips" id="fdr-grid-legend"></div>
+      </div>
+
+      <!-- History Legend Bar -->
+      <div class="fdr-subbar" id="gw-fdr-history-bar" style="display:none;">
+        <div style="color: var(--text-secondary);">
+          <i class="fa-solid fa-circle-info" style="color: var(--accent-blue); margin-right: 4px;"></i>
+          Weekly Ensemble Power Rank (#1 = strongest, #20 = weakest) using your current weights. Click any GW column header to sort by that week's ranking.
+        </div>
+        <div class="fdr-legend-chips">
+          <span class="hist-cell hist-top4" style="padding:2px 7px;font-size:0.7rem;">#1–4 Elite</span>
+          <span class="hist-cell hist-top8" style="padding:2px 7px;font-size:0.7rem;">#5–8 Strong</span>
+          <span class="hist-cell hist-mid"  style="padding:2px 7px;font-size:0.7rem;">#9–13 Mid</span>
+          <span class="hist-cell hist-low"  style="padding:2px 7px;font-size:0.7rem;">#14–16 Low</span>
+          <span class="hist-cell hist-bot"  style="padding:2px 7px;font-size:0.7rem;">#17–20 Bottom</span>
+        </div>
+      </div>
+
+      <div class="fdr-matrix-wrap">
+        <table class="fdr-matrix" id="gw-fdr-table">
+          <thead id="gw-fdr-thead"></thead>
+          <tbody id="gw-fdr-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bottom Row: Visual Power Rank vs Table Rank Chart + Methodology -->
+    <section class="bottom-grid">
+      <div class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title">
+              <i class="fa-solid fa-chart-bar" style="color: var(--accent-blue)"></i>
+              Power Score Composition &amp; Table Rank Shift
+            </h2>
+            <span class="panel-subtitle">Stacked contribution of all 4 metrics plus movement vs Premier League table position</span>
+          </div>
+        </div>
+        <div class="chart-wrap" id="visual-chart-container"></div>
+      </div>
+
+      <div class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title">
+              <i class="fa-solid fa-flask" style="color: var(--accent-purple)"></i>
+              Ensemble Methodology
+            </h2>
+            <span class="panel-subtitle">Transparent 0–100 min-max normalization across all 20 clubs</span>
+          </div>
+        </div>
+        <div class="method-body">
+          <div class="formula-box" id="formula-display">
+            Power Score = 0.25·Table + 0.25·Form(3W) + 0.25·vsTop6 + 0.25·FixtureEase
+          </div>
+
+          <div class="method-card">
+            <h4><span class="pillar-dot" style="background: var(--pillar-table)"></span>1. Place in Table</h4>
+            <p>Derived directly from Premier League standing at the selected gameweek: 1st = 100.0, 20th = 0.0 via <code>(20 - rank) / 19 × 100</code>.</p>
+          </div>
+
+          <div class="method-card">
+            <h4><span class="pillar-dot" style="background: var(--pillar-form)"></span>2. Form in the Last 3 Weeks</h4>
+            <p>Points per match earned across the last 3 completed gameweeks (standard 3 matches = up to 9 pts), min-max scaled 0–100 across the league. Hover W/D/L badges for exact opponents &amp; scorelines.</p>
+          </div>
+
+          <div class="method-card">
+            <h4><span class="pillar-dot" style="background: var(--pillar-top)"></span>3. Points vs Top Teams</h4>
+            <p>Performance in all completed fixtures against clubs currently in the Top N (default Top 6). Uses Points Per Game (PPG) by default so teams aren't penalized for having played fewer Top-6 fixtures so far; switchable to Total Points above.</p>
+          </div>
+
+          <div class="method-card">
+            <h4><span class="pillar-dot" style="background: var(--pillar-fix)"></span>4. Ease of Next Fixtures</h4>
+            <p>Measures schedule softness over the next N gameweeks using either average <strong>Opponent Table Rank</strong> (higher = weaker opponents, matching the main dashboard) or inverted <strong>Official FPL FDR</strong> (1–5), min-max scaled 0–100.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Embedded offline fallback snapshot (used only if live fetch of visualizer_data.json fails on file://) -->
+  <script id="embedded-snapshot" type="application/json">{"season":"2026/27","current_gw":15,"current_gw_finished":true,"upcoming_gw":16,"teams":{"ARS":"Arsenal","MCI":"Man City","BHA":"Brighton","LIV":"Liverpool","BRE":"Brentford","HUL":"Hull City","LEE":"Leeds","CHE":"Chelsea","AVL":"Aston Villa","NEW":"Newcastle","BOU":"Bournemouth","TOT":"Spurs","EVE":"Everton","NFO":"Nott'm Forest","COV":"Coventry City","FUL":"Fulham","SUN":"Sunderland","IPS":"Ipswich Town","MUN":"Man Utd","CRY":"Crystal Palace"},"by_gw":{"1":[["BHA",1,1,1,0,0,4,0,3],["BRE",2,1,1,0,0,3,0,3],["ARS",3,1,1,0,0,3,0,3],["HUL",4,1,1,0,0,2,0,3],["EVE",5,1,1,0,0,2,0,3],["CHE",6,1,1,0,0,3,2,3],["MCI",7,1,1,0,0,2,1,3],["IPS",8,1,1,0,0,2,1,3],["LEE",9,1,1,0,0,1,0,3],["NEW",10,1,0,1,0,2,2,1],["LIV",11,1,0,1,0,2,2,1],["FUL",12,1,0,0,1,2,3,0],["SUN",13,1,0,0,1,1,2,0],["BOU",14,1,0,0,1,1,2,0],["NFO",15,1,0,0,1,0,1,0],["MUN",16,1,0,0,1,0,2,0],["CRY",17,1,0,0,1,0,2,0],["TOT",18,1,0,0,1,0,3,0],["COV",19,1,0,0,1,0,3,0],["AVL",20,1,0,0,1,0,4,0]],"2":[["MCI",1,2,2,0,0,6,2,6],["ARS",2,2,2,0,0,4,0,6],["HUL",3,2,2,0,0,3,0,6],["CHE",4,2,2,0,0,7,5,6],["BRE",5,2,1,1,0,4,1,4],["NEW",6,2,1,1,0,4,2,4],["EVE",7,2,1,1,0,3,1,4],["LEE",8,2,1,1,0,2,1,4],["BHA",9,2,1,0,1,7,4,3],["MUN",10,2,1,0,1,5,4,3],["SUN",11,2,1,0,1,2,2,3],["IPS",12,2,1,0,1,4,6,3],["LIV",13,2,0,2,0,4,4,2],["NFO",14,2,0,1,1,2,3,1],["BOU",15,2,0,1,1,2,3,1],["FUL",16,2,0,0,2,2,4,0],["COV",17,2,0,0,2,0,4,0],["CRY",18,2,0,0,2,1,6,0],["TOT",19,2,0,0,2,0,5,0],["AVL",20,2,0,0,2,0,5,0]],"3":[["MCI",1,3,3,0,0,7,2,9],["ARS",2,3,3,0,0,6,1,9],["HUL",3,3,2,1,0,3,0,7],["CHE",4,3,2,0,1,8,7,6],["BRE",5,3,1,2,0,5,2,5],["NEW",6,3,1,2,0,6,4,5],["LIV",7,3,1,2,0,6,4,5],["EVE",8,3,1,2,0,5,3,5],["LEE",9,3,1,2,0,3,2,5],["BHA",10,3,1,1,1,8,5,4],["MUN",11,3,1,1,1,7,6,4],["SUN",12,3,1,1,1,3,3,4],["IPS",13,3,1,0,2,4,8,3],["CRY",14,3,1,0,2,4,8,3],["BOU",15,3,0,2,1,4,5,2],["NFO",16,3,0,2,1,2,3,2],["TOT",17,3,0,1,2,0,5,1],["AVL",18,3,0,1,2,0,5,1],["FUL",19,3,0,0,3,4,7,0],["COV",20,3,0,0,3,0,5,0]],"4":[["ARS",1,4,4,0,0,8,1,12],["MCI",2,4,4,0,0,8,2,12],["LEE",3,4,2,2,0,7,3,8],["HUL",4,4,2,2,0,5,2,8],["BHA",5,4,2,1,1,13,5,7],["CHE",6,4,2,1,1,10,9,7],["BRE",7,4,1,3,0,7,4,6],["LIV",8,4,1,3,0,6,4,6],["EVE",9,4,1,3,0,5,3,6],["IPS",10,4,2,0,2,7,10,6],["NFO",11,4,1,2,1,4,4,5],["NEW",12,4,1,2,1,7,8,5],["MUN",13,4,1,1,2,7,7,4],["SUN",14,4,1,1,2,3,5,4],["BOU",15,4,0,3,1,6,7,3],["CRY",16,4,1,0,3,6,11,3],["TOT",17,4,0,2,2,0,5,2],["FUL",18,4,0,1,3,4,7,1],["AVL",19,4,0,1,3,1,7,1],["COV",20,4,0,0,4,0,10,0]],"5":[["MCI",1,5,5,0,0,13,5,15],["ARS",2,5,4,0,1,8,4,12],["BHA",3,5,3,1,1,16,5,10],["BRE",4,5,2,3,0,10,4,9],["LEE",5,5,2,3,0,7,3,9],["LIV",6,5,2,3,0,7,4,9],["EVE",7,5,2,3,0,6,3,9],["HUL",8,5,2,2,1,6,4,8],["NEW",9,5,2,2,1,9,9,8],["CHE",10,5,2,1,2,10,12,7],["IPS",11,5,2,0,3,7,11,6],["MUN",12,5,1,2,2,8,8,5],["NFO",13,5,1,2,2,4,5,5],["SUN",14,5,1,1,3,6,10,4],["CRY",15,5,1,1,3,6,11,4],["AVL",16,5,1,1,3,4,9,4],["BOU",17,5,0,3,2,6,8,3],["COV",18,5,1,0,4,1,10,3],["FUL",19,5,0,2,3,5,8,2],["TOT",20,5,0,2,3,2,8,2]],"6":[["MCI",1,6,6,0,0,16,5,18],["ARS",2,6,5,0,1,10,5,15],["BHA",3,6,4,1,1,18,5,13],["BRE",4,6,2,4,0,12,6,10],["EVE",5,6,2,4,0,8,5,10],["CHE",6,6,3,1,2,15,13,10],["LEE",7,6,2,3,1,8,5,9],["HUL",8,6,2,3,1,8,6,9],["LIV",9,6,2,3,1,7,7,9],["IPS",10,6,3,0,3,9,12,9],["NEW",11,6,2,2,2,10,13,8],["CRY",12,6,2,1,3,9,12,7],["MUN",13,6,1,3,2,9,9,6],["COV",14,6,2,0,4,5,11,6],["NFO",15,6,1,2,3,5,8,5],["AVL",16,6,1,2,3,6,11,5],["SUN",17,6,1,1,4,6,12,4],["BOU",18,6,0,3,3,7,13,3],["TOT",19,6,0,3,3,3,9,3],["FUL",20,6,0,2,4,6,10,2]],"7":[["MCI",1,7,7,0,0,19,7,21],["ARS",2,7,6,0,1,11,5,18],["BHA",3,7,5,1,1,23,5,16],["CHE",4,7,4,1,2,17,13,13],["LIV",5,7,3,3,1,9,8,12],["BRE",6,7,2,4,1,13,8,10],["LEE",7,7,2,4,1,9,6,10],["EVE",8,7,2,4,1,8,7,10],["HUL",9,7,2,3,2,8,7,9],["IPS",10,7,3,0,4,11,15,9],["NEW",11,7,2,2,3,10,14,8],["AVL",12,7,2,2,3,7,11,8],["MUN",13,7,1,4,2,10,10,7],["CRY",14,7,2,1,4,9,17,7],["BOU",15,7,1,3,3,9,13,6],["TOT",16,7,1,3,3,6,10,6],["COV",17,7,2,0,5,6,14,6],["FUL",18,7,1,2,4,7,10,5],["NFO",19,7,1,2,4,5,9,5],["SUN",20,7,1,1,5,6,14,4]],"8":[["MCI",1,8,7,0,1,20,9,21],["ARS",2,8,7,0,1,13,5,21],["BHA",3,8,5,1,2,23,7,16],["LIV",4,8,4,3,1,11,8,15],["CHE",5,8,4,1,3,17,15,13],["BRE",6,8,2,5,1,14,9,11],["LEE",7,8,2,5,1,9,6,11],["NEW",8,8,3,2,3,12,14,11],["AVL",9,8,3,2,3,9,12,11],["HUL",10,8,2,4,2,9,8,10],["EVE",11,8,2,4,2,8,9,10],["IPS",12,8,3,1,4,12,16,10],["BOU",13,8,2,3,3,12,13,9],["TOT",14,8,2,3,3,8,10,9],["FUL",15,8,2,2,4,8,10,8],["MUN",16,8,1,4,3,10,13,7],["CRY",17,8,2,1,5,9,19,7],["NFO",18,8,1,3,4,6,10,6],["COV",19,8,2,0,6,6,15,6],["SUN",20,8,1,2,5,6,14,5]],"9":[["ARS",1,9,8,0,1,14,5,24],["MCI",2,9,7,0,2,20,10,21],["BHA",3,9,6,1,2,24,7,19],["CHE",4,9,5,1,3,19,15,16],["LIV",5,9,4,3,2,11,9,15],["BRE",6,9,3,5,1,16,9,14],["EVE",7,9,3,4,2,9,9,13],["BOU",8,9,3,3,3,14,13,12],["TOT",9,9,3,3,3,10,10,12],["AVL",10,9,3,3,3,10,13,12],["HUL",11,9,2,5,2,11,10,11],["LEE",12,9,2,5,2,9,8,11],["NEW",13,9,3,2,4,12,15,11],["IPS",14,9,3,2,4,14,18,11],["FUL",15,9,2,3,4,9,11,9],["COV",16,9,3,0,6,9,16,9],["MUN",17,9,1,4,4,10,15,7],["CRY",18,9,2,1,6,9,21,7],["NFO",19,9,1,3,5,6,12,6],["SUN",20,9,1,2,6,7,17,5]],"10":[["ARS",1,10,9,0,1,15,5,27],["BHA",2,10,7,1,2,26,7,22],["MCI",3,10,7,0,3,21,13,21],["LIV",4,10,5,3,2,14,10,18],["CHE",5,10,5,1,4,19,16,16],["EVE",6,10,4,4,2,12,10,16],["BOU",7,10,4,3,3,16,14,15],["BRE",8,10,3,5,2,16,11,14],["LEE",9,10,3,5,2,10,8,14],["AVL",10,10,3,4,3,14,17,13],["TOT",11,10,3,3,4,10,11,12],["NEW",12,10,3,3,4,13,16,12],["HUL",13,10,2,5,3,11,11,11],["IPS",14,10,3,2,5,15,20,11],["FUL",15,10,2,4,4,10,12,10],["NFO",16,10,2,3,5,9,13,9],["COV",17,10,3,0,7,10,19,9],["MUN",18,10,1,5,4,14,19,8],["SUN",19,10,2,2,6,8,17,8],["CRY",20,10,2,1,7,10,24,7]],"11":[["ARS",1,11,9,1,1,17,7,28],["BHA",2,11,7,1,3,26,9,22],["MCI",3,11,7,1,3,22,14,22],["LIV",4,11,6,3,2,18,10,21],["BOU",5,11,5,3,3,18,14,18],["BRE",6,11,4,5,2,20,11,17],["LEE",7,11,4,5,2,14,9,17],["CHE",8,11,5,1,5,20,20,16],["EVE",9,11,4,4,3,12,14,16],["TOT",10,11,4,3,4,12,11,15],["HUL",11,11,3,5,3,13,11,14],["AVL",12,11,3,5,3,14,17,14],["NEW",13,11,3,4,4,15,18,13],["COV",14,11,4,0,7,13,21,12],["FUL",15,11,2,5,4,11,13,11],["IPS",16,11,3,2,6,15,22,11],["NFO",17,11,2,3,6,9,15,9],["SUN",18,11,2,3,6,8,17,9],["MUN",19,11,1,5,5,14,23,8],["CRY",20,11,2,1,8,12,27,7]],"12":[["ARS",1,12,9,2,1,19,9,29],["MCI",2,12,7,2,3,24,16,23],["BHA",3,12,7,1,4,26,10,22],["LIV",4,12,6,4,2,19,11,22],["BOU",5,12,6,3,3,20,15,21],["BRE",6,12,5,5,2,24,11,20],["LEE",7,12,5,5,2,17,9,20],["TOT",8,12,5,3,4,14,11,18],["HUL",9,12,4,5,3,16,13,17],["EVE",10,12,4,5,3,13,15,17],["CHE",11,12,5,1,6,22,23,16],["NEW",12,12,4,4,4,16,18,16],["AVL",13,12,3,6,3,16,19,15],["NFO",14,12,3,3,6,12,17,12],["IPS",15,12,3,3,6,17,24,12],["COV",16,12,4,0,8,13,24,12],["FUL",17,12,2,5,5,12,15,11],["SUN",18,12,2,3,7,8,19,9],["MUN",19,12,1,5,6,14,27,8],["CRY",20,12,2,1,9,14,30,7]],"13":[["ARS",1,13,9,3,1,20,10,30],["MCI",2,13,8,2,3,26,16,26],["LIV",3,13,7,4,2,21,12,25],["BHA",4,13,7,2,4,26,10,23],["BOU",5,13,6,4,3,20,15,22],["BRE",6,13,5,6,2,25,12,21],["LEE",7,13,5,5,3,17,11,20],["TOT",8,13,5,4,4,15,12,19],["CHE",9,13,6,1,6,24,24,19],["NEW",10,13,5,4,4,18,19,19],["HUL",11,13,4,6,3,17,14,18],["AVL",12,13,4,6,3,18,20,18],["EVE",13,13,4,5,4,14,17,17],["COV",14,13,5,0,8,15,24,15],["NFO",15,13,3,4,6,13,18,13],["FUL",16,13,2,6,5,13,16,12],["IPS",17,13,3,3,7,17,26,12],["SUN",18,13,2,3,8,9,21,9],["MUN",19,13,1,5,7,15,29,8],["CRY",20,13,2,1,10,15,32,7]],"14":[["ARS",1,14,9,4,1,21,11,31],["MCI",2,14,8,3,3,27,17,27],["LIV",3,14,7,4,3,21,15,25],["BHA",4,14,7,3,4,26,10,24],["LEE",5,14,6,5,3,19,12,23],["BRE",6,14,5,7,2,26,13,22],["CHE",7,14,7,1,6,27,24,22],["BOU",8,14,6,4,4,20,17,22],["HUL",9,14,5,6,3,19,14,21],["TOT",10,14,5,5,4,16,13,20],["AVL",11,14,4,7,3,21,23,19],["NEW",12,14,5,4,5,18,20,19],["EVE",13,14,4,6,4,16,19,18],["COV",14,14,5,0,9,16,27,15],["NFO",15,14,3,5,6,13,18,14],["FUL",16,14,2,7,5,15,18,13],["IPS",17,14,3,3,8,18,28,12],["SUN",18,14,3,3,8,10,21,12],["MUN",19,14,2,5,7,18,30,11],["CRY",20,14,2,2,10,18,35,8]],"15":[["ARS",1,15,10,4,1,25,12,34],["MCI",2,15,8,4,3,30,20,28],["BHA",3,15,8,3,4,28,11,27],["LIV",4,15,7,5,3,21,15,26],["BRE",5,15,6,7,2,28,13,25],["HUL",6,15,6,6,3,21,14,24],["LEE",7,15,6,6,3,19,12,24],["CHE",8,15,7,2,6,30,27,23],["AVL",9,15,5,7,3,27,23,22],["NEW",10,15,6,4,5,21,20,22],["BOU",11,15,6,4,5,21,21,22],["TOT",12,15,5,5,5,16,15,20],["EVE",13,15,4,6,5,17,21,18],["NFO",14,15,3,6,6,15,20,15],["COV",15,15,5,0,10,16,33,15],["FUL",16,15,2,7,6,15,20,13],["SUN",17,15,3,4,8,12,23,13],["IPS",18,15,3,3,9,18,31,12],["MUN",19,15,2,5,8,19,32,11],["CRY",20,15,3,2,10,20,36,11]]},"fixtures":{"ARS":{"1":["COV","H",2],"2":["AVL","A",3],"3":["CHE","H",3],"4":["SUN","A",3],"5":["BHA","A",4],"6":["LEE","H",3],"7":["NFO","A",3],"8":["EVE","H",3],"9":["LIV","A",4],"10":["HUL","H",3],"11":["NEW","A",3],"12":["MCI","H",4],"13":["BRE","A",4],"14":["TOT","A",3],"15":["BOU","H",3],"16":["MUN","H",2],"17":["CRY","A",2],"18":["FUL","A",2],"19":["IPS","H",2],"20":["BRE","H",3],"21":["HUL","A",3],"22":["NEW","H",3],"23":["MCI","A",5],"24":["LIV","H",4],"25":["IPS","A",2],"26":["FUL","H",2],"27":["MUN","A",3],"28":["CRY","H",2],"29":["CHE","A",4],"30":["SUN","H",2],"31":["COV","A",2],"32":["AVL","H",3],"33":["BOU","A",3],"34":["TOT","H",3],"35":["LEE","A",4],"36":["NFO","H",2],"37":["EVE","A",3],"38":["BHA","H",4]},"COV":{"1":["ARS","A",5],"2":["HUL","H",3],"3":["MCI","A",5],"4":["BHA","H",4],"5":["NFO","A",3],"6":["NEW","H",3],"7":["TOT","A",3],"8":["FUL","H",2],"9":["SUN","H",2],"10":["EVE","A",3],"11":["CRY","H",2],"12":["LEE","A",4],"13":["IPS","H",2],"14":["MUN","A",3],"15":["AVL","H",3],"16":["BOU","A",3],"17":["CHE","H",3],"18":["BRE","H",3],"19":["LIV","A",4],"20":["IPS","A",2],"21":["EVE","H",3],"22":["SUN","A",3],"23":["LEE","H",3],"24":["CRY","A",2],"25":["LIV","H",4],"26":["BRE","A",4],"27":["BOU","H",3],"28":["CHE","A",4],"29":["MCI","H",4],"30":["BHA","A",4],"31":["ARS","H",4],"32":["HUL","A",3],"33":["AVL","A",3],"34":["MUN","H",2],"35":["NEW","A",3],"36":["TOT","H",3],"37":["FUL","A",2],"38":["NFO","H",2]},"HUL":{"1":["MUN","H",2],"2":["COV","A",2],"3":["AVL","H",3],"4":["CHE","A",4],"5":["NEW","A",3],"6":["EVE","H",3],"7":["FUL","A",2],"8":["BRE","H",3],"9":["IPS","H",2],"10":["ARS","A",5],"11":["BHA","H",4],"12":["CRY","A",2],"13":["NFO","H",2],"14":["BOU","A",3],"15":["TOT","H",3],"16":["MCI","A",5],"17":["LIV","H",4],"18":["LEE","H",3],"19":["SUN","A",3],"20":["NFO","A",3],"21":["ARS","H",4],"22":["IPS","A",2],"23":["CRY","H",2],"24":["BHA","A",4],"25":["SUN","H",2],"26":["LIV","A",4],"27":["MCI","H",4],"28":["LEE","A",4],"29":["AVL","A",3],"30":["CHE","H",3],"31":["MUN","A",3],"32":["COV","H",2],"33":["TOT","A",3],"34":["BOU","H",3],"35":["EVE","A",3],"36":["FUL","H",2],"37":["BRE","A",4],"38":["NEW","H",3]},"MUN":{"1":["HUL","A",3],"2":["IPS","H",2],"3":["EVE","A",3],"4":["MCI","H",4],"5":["FUL","A",2],"6":["TOT","H",3],"7":["LEE","A",4],"8":["BOU","H",3],"9":["CHE","A",4],"10":["AVL","H",3],"11":["LIV","A",4],"12":["BRE","H",3],"13":["NEW","A",3],"14":["COV","H",2],"15":["CRY","A",2],"16":["ARS","A",5],"17":["NFO","H",2],"18":["SUN","H",2],"19":["BHA","A",4],"20":["NEW","H",3],"21":["AVL","A",3],"22":["LIV","H",4],"23":["BRE","A",4],"24":["CHE","H",3],"25":["BHA","H",4],"26":["NFO","A",3],"27":["ARS","H",4],"28":["SUN","A",3],"29":["EVE","H",3],"30":["MCI","A",5],"31":["HUL","H",3],"32":["IPS","A",2],"33":["CRY","H",2],"34":["COV","A",2],"35":["BOU","A",3],"36":["LEE","H",3],"37":["TOT","A",3],"38":["FUL","H",2]},"EVE":{"1":["CRY","H",2],"2":["BOU","A",3],"3":["MUN","H",2],"4":["TOT","A",3],"5":["IPS","H",2],"6":["HUL","A",3],"7":["CHE","H",3],"8":["ARS","A",5],"9":["NEW","A",3],"10":["COV","H",2],"11":["BRE","A",4],"12":["LIV","H",4],"13":["AVL","A",3],"14":["FUL","H",2],"15":["BHA","A",4],"16":["NFO","A",3],"17":["SUN","H",2],"18":["MCI","H",4],"19":["LEE","A",4],"20":["AVL","H",3],"21":["COV","A",2],"22":["BRE","H",3],"23":["LIV","A",4],"24":["NEW","H",3],"25":["LEE","H",3],"26":["SUN","A",3],"27":["NFO","H",2],"28":["MCI","A",5],"29":["MUN","A",3],"30":["TOT","H",3],"31":["CRY","A",2],"32":["BOU","H",3],"33":["BHA","H",4],"34":["FUL","A",2],"35":["HUL","H",3],"36":["CHE","A",4],"37":["ARS","H",4],"38":["IPS","A",2]},"CRY":{"1":["EVE","A",3],"2":["MCI","H",4],"3":["FUL","A",2],"4":["IPS","H",2],"5":["LEE","A",4],"6":["NFO","H",2],"7":["BHA","A",4],"8":["NEW","H",3],"9":["TOT","A",3],"10":["LIV","H",4],"11":["COV","A",2],"12":["HUL","H",3],"13":["CHE","A",4],"14":["AVL","A",3],"15":["MUN","H",2],"16":["SUN","A",3],"17":["ARS","H",4],"18":["BOU","H",3],"19":["BRE","A",4],"20":["CHE","H",3],"21":["LIV","A",4],"22":["TOT","H",3],"23":["HUL","A",3],"24":["COV","H",2],"25":["BRE","H",3],"26":["BOU","A",3],"27":["SUN","H",2],"28":["ARS","A",5],"29":["FUL","H",2],"30":["IPS","A",2],"31":["EVE","H",3],"32":["MCI","A",5],"33":["MUN","A",3],"34":["AVL","H",3],"35":["NFO","A",3],"36":["BHA","H",4],"37":["NEW","A",3],"38":["LEE","H",3]},"IPS":{"1":["SUN","H",2],"2":["MUN","A",3],"3":["LIV","H",4],"4":["CRY","A",2],"5":["EVE","A",3],"6":["FUL","H",2],"7":["MCI","A",5],"8":["NFO","H",2],"9":["HUL","A",3],"10":["BOU","H",3],"11":["TOT","A",3],"12":["AVL","H",3],"13":["COV","A",2],"14":["LEE","A",4],"15":["NEW","H",3],"16":["BHA","A",4],"17":["BRE","H",3],"18":["CHE","H",3],"19":["ARS","A",5],"20":["COV","H",2],"21":["BOU","A",3],"22":["HUL","H",3],"23":["AVL","A",3],"24":["TOT","H",3],"25":["ARS","H",4],"26":["CHE","A",4],"27":["BHA","H",4],"28":["BRE","A",4],"29":["LIV","A",4],"30":["CRY","H",2],"31":["SUN","A",3],"32":["MUN","H",2],"33":["NEW","A",3],"34":["LEE","H",3],"35":["FUL","A",2],"36":["MCI","H",4],"37":["NFO","A",3],"38":["EVE","H",3]},"SUN":{"1":["IPS","A",2],"2":["FUL","H",2],"3":["BRE","A",4],"4":["ARS","H",4],"5":["MCI","A",5],"6":["BHA","H",4],"7":["BOU","A",3],"8":["LEE","H",3],"9":["COV","A",2],"10":["CHE","H",3],"11":["AVL","A",3],"12":["TOT","H",3],"13":["LIV","A",4],"14":["NEW","A",3],"15":["NFO","H",2],"16":["CRY","H",2],"17":["EVE","A",3],"18":["MUN","A",3],"19":["HUL","H",3],"20":["LIV","H",4],"21":["CHE","A",4],"22":["COV","H",2],"23":["TOT","A",3],"24":["AVL","H",3],"25":["HUL","A",3],"26":["EVE","H",3],"27":["CRY","A",2],"28":["MUN","H",2],"29":["BRE","H",3],"30":["ARS","A",5],"31":["IPS","H",2],"32":["FUL","A",2],"33":["NFO","A",3],"34":["NEW","H",3],"35":["BHA","A",4],"36":["BOU","H",3],"37":["LEE","A",4],"38":["MCI","H",4]},"NFO":{"1":["LEE","H",3],"2":["LIV","A",4],"3":["TOT","H",3],"4":["AVL","A",3],"5":["COV","H",2],"6":["CRY","A",2],"7":["ARS","H",4],"8":["IPS","A",2],"9":["BRE","A",4],"10":["MCI","H",4],"11":["BOU","A",3],"12":["CHE","H",3],"13":["HUL","A",3],"14":["BHA","H",4],"15":["SUN","A",3],"16":["EVE","H",3],"17":["MUN","A",3],"18":["NEW","A",3],"19":["FUL","H",2],"20":["HUL","H",3],"21":["MCI","A",5],"22":["BOU","H",3],"23":["CHE","A",4],"24":["BRE","H",3],"25":["FUL","A",2],"26":["MUN","H",2],"27":["EVE","A",3],"28":["NEW","H",3],"29":["TOT","A",3],"30":["AVL","H",3],"31":["LEE","A",4],"32":["LIV","H",4],"33":["SUN","H",2],"34":["BHA","A",4],"35":["CRY","H",2],"36":["ARS","A",5],"37":["IPS","H",2],"38":["COV","A",2]},"LEE":{"1":["NFO","A",3],"2":["BRE","H",3],"3":["BHA","A",4],"4":["NEW","H",3],"5":["CRY","H",2],"6":["ARS","A",5],"7":["MUN","H",2],"8":["SUN","A",3],"9":["BOU","A",3],"10":["TOT","H",3],"11":["CHE","A",4],"12":["COV","H",2],"13":["MCI","A",5],"14":["IPS","H",2],"15":["LIV","A",4],"16":["FUL","H",2],"17":["AVL","A",3],"18":["HUL","A",3],"19":["EVE","H",3],"20":["MCI","H",4],"21":["TOT","A",3],"22":["CHE","H",3],"23":["COV","A",2],"24":["BOU","H",3],"25":["EVE","A",3],"26":["AVL","H",3],"27":["FUL","A",2],"28":["HUL","H",3],"29":["BHA","H",4],"30":["NEW","A",3],"31":["NFO","H",2],"32":["BRE","A",4],"33":["LIV","H",4],"34":["IPS","A",2],"35":["ARS","H",4],"36":["MUN","A",3],"37":["SUN","H",2],"38":["CRY","A",2]},"BRE":{"1":["TOT","H",3],"2":["LEE","A",4],"3":["SUN","H",2],"4":["BOU","A",3],"5":["CHE","H",3],"6":["AVL","A",3],"7":["LIV","H",4],"8":["HUL","A",3],"9":["NFO","H",2],"10":["BHA","A",4],"11":["EVE","H",3],"12":["MUN","A",3],"13":["ARS","H",4],"14":["MCI","H",4],"15":["FUL","A",2],"16":["NEW","H",3],"17":["IPS","A",2],"18":["COV","A",2],"19":["CRY","H",2],"20":["ARS","A",5],"21":["BHA","H",4],"22":["EVE","A",3],"23":["MUN","H",2],"24":["NFO","A",3],"25":["CRY","A",2],"26":["COV","H",2],"27":["NEW","A",3],"28":["IPS","H",2],"29":["SUN","A",3],"30":["BOU","H",3],"31":["TOT","A",3],"32":["LEE","H",3],"33":["FUL","H",2],"34":["MCI","A",5],"35":["AVL","H",3],"36":["LIV","A",4],"37":["HUL","H",3],"38":["CHE","A",4]},"TOT":{"1":["BRE","A",4],"2":["NEW","H",3],"3":["NFO","A",3],"4":["EVE","H",3],"5":["AVL","H",3],"6":["MUN","A",3],"7":["COV","H",2],"8":["CHE","A",4],"9":["CRY","H",2],"10":["LEE","A",4],"11":["IPS","H",2],"12":["SUN","A",3],"13":["FUL","H",2],"14":["ARS","H",4],"15":["HUL","A",3],"16":["LIV","A",4],"17":["BOU","H",3],"18":["BHA","H",4],"19":["MCI","A",5],"20":["FUL","A",2],"21":["LEE","H",3],"22":["CRY","A",2],"23":["SUN","H",2],"24":["IPS","A",2],"25":["MCI","H",4],"26":["BHA","A",4],"27":["LIV","H",4],"28":["BOU","A",3],"29":["NFO","H",2],"30":["EVE","A",3],"31":["BRE","H",3],"32":["NEW","A",3],"33":["HUL","H",3],"34":["ARS","A",5],"35":["CHE","H",3],"36":["COV","A",2],"37":["MUN","H",2],"38":["AVL","A",3]},"BHA":{"1":["AVL","H",3],"2":["CHE","A",4],"3":["LEE","H",3],"4":["COV","A",2],"5":["ARS","H",4],"6":["SUN","A",3],"7":["CRY","H",2],"8":["LIV","A",4],"9":["MCI","A",5],"10":["BRE","H",3],"11":["HUL","A",3],"12":["NEW","H",3],"13":["BOU","A",3],"14":["NFO","A",3],"15":["EVE","H",3],"16":["IPS","H",2],"17":["FUL","A",2],"18":["TOT","A",3],"19":["MUN","H",2],"20":["BOU","H",3],"21":["BRE","A",4],"22":["MCI","H",4],"23":["NEW","A",3],"24":["HUL","H",3],"25":["MUN","A",3],"26":["TOT","H",3],"27":["IPS","A",2],"28":["FUL","H",2],"29":["LEE","A",4],"30":["COV","H",2],"31":["AVL","A",3],"32":["CHE","H",3],"33":["EVE","A",3],"34":["NFO","H",2],"35":["SUN","H",2],"36":["CRY","A",2],"37":["LIV","H",4],"38":["ARS","A",5]},"AVL":{"1":["BHA","A",4],"2":["ARS","H",4],"3":["HUL","A",3],"4":["NFO","H",2],"5":["TOT","A",3],"6":["BRE","H",3],"7":["NEW","A",3],"8":["MCI","H",4],"9":["FUL","H",2],"10":["MUN","A",3],"11":["SUN","H",2],"12":["IPS","A",2],"13":["EVE","H",3],"14":["CRY","H",2],"15":["COV","A",2],"16":["CHE","A",4],"17":["LEE","H",3],"18":["LIV","H",4],"19":["BOU","A",3],"20":["EVE","A",3],"21":["MUN","H",2],"22":["FUL","A",2],"23":["IPS","H",2],"24":["SUN","A",3],"25":["BOU","H",3],"26":["LEE","A",4],"27":["CHE","H",3],"28":["LIV","A",4],"29":["HUL","H",3],"30":["NFO","A",3],"31":["BHA","H",4],"32":["ARS","A",5],"33":["COV","H",2],"34":["CRY","A",2],"35":["BRE","A",4],"36":["NEW","H",3],"37":["MCI","A",5],"38":["TOT","H",3]},"MCI":{"1":["BOU","H",3],"2":["CRY","A",2],"3":["COV","H",2],"4":["MUN","A",3],"5":["SUN","H",2],"6":["LIV","A",4],"7":["IPS","H",2],"8":["AVL","A",3],"9":["BHA","H",4],"10":["NFO","A",3],"11":["FUL","H",2],"12":["ARS","A",5],"13":["LEE","H",3],"14":["BRE","A",4],"15":["CHE","H",3],"16":["HUL","H",3],"17":["NEW","A",3],"18":["EVE","A",3],"19":["TOT","H",3],"20":["LEE","A",4],"21":["NFO","H",2],"22":["BHA","A",4],"23":["ARS","H",4],"24":["FUL","A",2],"25":["TOT","A",3],"26":["NEW","H",3],"27":["HUL","A",3],"28":["EVE","H",3],"29":["COV","A",2],"30":["MUN","H",2],"31":["BOU","A",3],"32":["CRY","H",2],"33":["CHE","A",4],"34":["BRE","H",3],"35":["LIV","H",4],"36":["IPS","A",2],"37":["AVL","H",3],"38":["SUN","A",3]},"BOU":{"1":["MCI","A",5],"2":["EVE","H",3],"3":["NEW","A",3],"4":["BRE","H",3],"5":["LIV","H",4],"6":["CHE","A",4],"7":["SUN","H",2],"8":["MUN","A",3],"9":["LEE","H",3],"10":["IPS","A",2],"11":["NFO","H",2],"12":["FUL","A",2],"13":["BHA","H",4],"14":["HUL","H",3],"15":["ARS","A",5],"16":["COV","H",2],"17":["TOT","A",3],"18":["CRY","A",2],"19":["AVL","H",3],"20":["BHA","A",4],"21":["IPS","H",2],"22":["NFO","A",3],"23":["FUL","H",2],"24":["LEE","A",4],"25":["AVL","A",3],"26":["CRY","H",2],"27":["COV","A",2],"28":["TOT","H",3],"29":["NEW","H",3],"30":["BRE","A",4],"31":["MCI","H",4],"32":["EVE","A",3],"33":["ARS","H",4],"34":["HUL","A",3],"35":["MUN","H",2],"36":["SUN","A",3],"37":["CHE","H",3],"38":["LIV","A",4]},"NEW":{"1":["LIV","H",4],"2":["TOT","A",3],"3":["BOU","H",3],"4":["LEE","A",4],"5":["HUL","H",3],"6":["COV","A",2],"7":["AVL","H",3],"8":["CRY","A",2],"9":["EVE","H",3],"10":["FUL","A",2],"11":["ARS","H",4],"12":["BHA","A",4],"13":["MUN","H",2],"14":["SUN","H",2],"15":["IPS","A",2],"16":["BRE","A",4],"17":["MCI","H",4],"18":["NFO","H",2],"19":["CHE","A",4],"20":["MUN","A",3],"21":["FUL","H",2],"22":["ARS","A",5],"23":["BHA","H",4],"24":["EVE","A",3],"25":["CHE","H",3],"26":["MCI","A",5],"27":["BRE","H",3],"28":["NFO","A",3],"29":["BOU","A",3],"30":["LEE","H",3],"31":["LIV","A",4],"32":["TOT","H",3],"33":["IPS","H",2],"34":["SUN","A",3],"35":["COV","H",2],"36":["AVL","A",3],"37":["CRY","H",2],"38":["HUL","A",3]},"LIV":{"1":["NEW","A",3],"2":["NFO","H",2],"3":["IPS","A",2],"4":["FUL","H",2],"5":["BOU","A",3],"6":["MCI","H",4],"7":["BRE","A",4],"8":["BHA","H",4],"9":["ARS","H",4],"10":["CRY","A",2],"11":["MUN","H",2],"12":["EVE","A",3],"13":["SUN","H",2],"14":["CHE","A",4],"15":["LEE","H",3],"16":["TOT","H",3],"17":["HUL","A",3],"18":["AVL","A",3],"19":["COV","H",2],"20":["SUN","A",3],"21":["CRY","H",2],"22":["MUN","A",3],"23":["EVE","H",3],"24":["ARS","A",5],"25":["COV","A",2],"26":["HUL","H",3],"27":["TOT","A",3],"28":["AVL","H",3],"29":["IPS","H",2],"30":["FUL","A",2],"31":["NEW","H",3],"32":["NFO","A",3],"33":["LEE","A",4],"34":["CHE","H",3],"35":["MCI","A",5],"36":["BRE","H",3],"37":["BHA","A",4],"38":["BOU","H",3]},"FUL":{"1":["CHE","H",3],"2":["SUN","A",3],"3":["CRY","H",2],"4":["LIV","A",4],"5":["MUN","H",2],"6":["IPS","A",2],"7":["HUL","H",3],"8":["COV","A",2],"9":["AVL","A",3],"10":["NEW","H",3],"11":["MCI","A",5],"12":["BOU","H",3],"13":["TOT","A",3],"14":["EVE","A",3],"15":["BRE","H",3],"16":["LEE","A",4],"17":["BHA","H",4],"18":["ARS","H",4],"19":["NFO","A",3],"20":["TOT","H",3],"21":["NEW","A",3],"22":["AVL","H",3],"23":["BOU","A",3],"24":["MCI","H",4],"25":["NFO","H",2],"26":["ARS","A",5],"27":["LEE","H",3],"28":["BHA","A",4],"29":["CRY","A",2],"30":["LIV","H",4],"31":["CHE","A",4],"32":["SUN","H",2],"33":["BRE","A",4],"34":["EVE","H",3],"35":["IPS","H",2],"36":["HUL","A",3],"37":["COV","H",2],"38":["MUN","A",3]},"CHE":{"1":["FUL","A",2],"2":["BHA","H",4],"3":["ARS","A",5],"4":["HUL","H",3],"5":["BRE","A",4],"6":["BOU","H",3],"7":["EVE","A",3],"8":["TOT","H",3],"9":["MUN","H",2],"10":["SUN","A",3],"11":["LEE","H",3],"12":["NFO","A",3],"13":["CRY","H",2],"14":["LIV","H",4],"15":["MCI","A",5],"16":["AVL","H",3],"17":["COV","A",2],"18":["IPS","A",2],"19":["NEW","H",3],"20":["CRY","A",2],"21":["SUN","H",2],"22":["LEE","A",4],"23":["NFO","H",2],"24":["MUN","A",3],"25":["NEW","A",3],"26":["IPS","H",2],"27":["AVL","A",3],"28":["COV","H",2],"29":["ARS","H",4],"30":["HUL","A",3],"31":["FUL","H",2],"32":["BHA","A",4],"33":["MCI","H",4],"34":["LIV","A",4],"35":["TOT","A",3],"36":["EVE","H",3],"37":["BOU","A",3],"38":["BRE","H",3]}},"recs":{"ARS":[2,6,"Good Defense","Average Attack"],"MCI":[8,1,"Average Defense","Strong Attack"],"BHA":[1,3,"Good Defense","Strong Attack"],"LIV":[6,7,"Good Defense","Average Attack"],"BRE":[4,4,"Good Defense","Strong Attack"],"HUL":[5,8,"Good Defense","Average Attack"],"LEE":[3,12,"Good Defense","Average Attack"],"CHE":[16,2,"Bad Defense","Strong Attack"],"AVL":[14,5,"Average Defense","Strong Attack"],"NEW":[9,9,"Average Defense","Average Attack"],"BOU":[12,10,"Average Defense","Average Attack"],"TOT":[7,16,"Average Defense","Weak Attack"],"EVE":[13,15,"Average Defense","Average Attack"],"NFO":[10,18,"Average Defense","Weak Attack"],"COV":[19,17,"Bad Defense","Weak Attack"],"FUL":[11,19,"Average Defense","Weak Attack"],"SUN":[15,20,"Bad Defense","Weak Attack"],"IPS":[17,14,"Bad Defense","Average Attack"],"MUN":[18,13,"Bad Defense","Average Attack"],"CRY":[20,11,"Bad Defense","Average Attack"]}}</script>
+
+  <script>
+    const PRESETS = {
+      equal:    { table: 25, form: 25, top: 25, fix: 25 },
+      fpl:      { table: 20, form: 30, top: 15, fix: 35 },
+      strength: { table: 35, form: 25, top: 30, fix: 10 },
+      momentum: { table: 10, form: 40, top: 10, fix: 40 }
+    };
+
+    const state = {
+      data: null,
+      sourceLabel: 'Live JSON',
+      selectedGw: 15,
+      weights: { table: 25, form: 25, top: 25, fix: 25 },
+      topN: 6,
+      topMode: 'ppg',       // 'ppg' | 'total'
+      horizon: 5,
+      easeMode: 'rank',     // 'rank' | 'fdr'
+      search: '',
+      sortKey: 'powerRank',
+      sortAsc: true,
+      expandedTeam: null,
+      lastComputed: [],
+      fdrTab: 'upcoming',    // 'upcoming' | 'history'
+      fdrGradeMode: 'power', // 'power' | 'table' | 'fdr'
+      fdrGridHorizon: 5,     // 5 | 8 | 10 | 38
+      fdrGridSort: 'easiest',// 'easiest' | 'hardest' | 'power' | 'table'
+      fdrSortGw: null,       // specific GW number clicked in header
+      fdrSortGwAsc: false,   // false = easiest first (highest opp rank / lowest fdr)
+      histSortGw: null       // specific GW clicked in history header
+    };
+
+    function normalizeFromFullJson(raw) {
+      const pls = raw.premier_league_standings || {};
+      const byGwRaw = pls.by_gw || {};
+      const gws = Object.keys(byGwRaw).map(Number).sort((a, b) => a - b);
+      const maxGw = raw.current_gw || (gws.length ? gws[gws.length - 1] : 1);
+
+      const teams = {};
+      const latestRows = byGwRaw[String(maxGw)] || [];
+      latestRows.forEach(r => { teams[r.team_short] = r.team_name; });
+
+      const by_gw = {};
+      gws.forEach(g => {
+        by_gw[String(g)] = (byGwRaw[String(g)] || []).map(r => [
+          r.team_short, r.position, r.played, r.won, r.drawn, r.lost, r.goals_for, r.goals_against, r.points
+        ]);
+      });
+
+      const fixtures = {};
+      const fdrRaw = raw.team_fixtures_fdr || {};
+      Object.keys(fdrRaw).forEach(t => {
+        fixtures[t] = {};
+        Object.keys(fdrRaw[t]).forEach(g => {
+          const fx = fdrRaw[t][g];
+          fixtures[t][g] = [fx.opponent_short, fx.venue, fx.difficulty];
+        });
+      });
+
+      const recs = {};
+      const lr = pls.latest_records || {};
+      Object.keys(lr).forEach(t => {
+        recs[t] = [lr[t].def_rank, lr[t].att_rank, lr[t].def_label, lr[t].att_label];
+      });
+
+      return {
+        season: raw.season || '2026/27',
+        current_gw: maxGw,
+        current_gw_finished: !!raw.current_gw_finished,
+        upcoming_gw: raw.upcoming_gw || Math.min(38, maxGw + 1),
+        teams,
+        by_gw,
+        fixtures,
+        recs
+      };
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch('visualizer_data.json?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const raw = await res.json();
+        state.data = normalizeFromFullJson(raw);
+        state.sourceLabel = 'Live Data';
+      } catch (err) {
+        const el = document.getElementById('embedded-snapshot');
+        const txt = el ? el.textContent.trim() : '';
+        if (txt && txt.startsWith('{')) {
+          state.data = JSON.parse(txt);
+          state.sourceLabel = 'Offline Snapshot';
+        } else {
+          document.getElementById('data-status-text').textContent = 'Failed to load data';
+          return;
+        }
+      }
+
+      initGwSelector();
+      state.selectedGw = state.data.current_gw;
+      document.getElementById('select-gw').value = String(state.selectedGw);
+      bindEvents();
+      renderAll();
+    }
+
+    function initGwSelector() {
+      const sel = document.getElementById('select-gw');
+      const gws = Object.keys(state.data.by_gw).map(Number).sort((a, b) => b - a);
+      sel.innerHTML = gws.map(g =>
+        `<option value="${g}">GW ${g}${g === state.data.current_gw ? ' (Latest)' : ''}</option>`
+      ).join('');
+    }
+
+    function bindEvents() {
+      document.getElementById('select-gw').addEventListener('change', e => {
+        state.selectedGw = Number(e.target.value);
+        renderAll();
+      });
+
+      ['table', 'form', 'top', 'fix'].forEach(key => {
+        document.getElementById('w-' + key).addEventListener('input', e => {
+          state.weights[key] = Number(e.target.value);
+          clearActivePreset();
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('#preset-pills .preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          state.weights = { ...p };
+          syncSlidersFromState();
+          document.querySelectorAll('#preset-pills .preset-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderAll();
+        });
+      });
+
+      document.getElementById('btn-reset-weights').addEventListener('click', () => {
+        state.weights = { ...PRESETS.equal };
+        state.topN = 6;
+        state.topMode = 'ppg';
+        state.horizon = 5;
+        state.easeMode = 'rank';
+        state.search = '';
+        state.sortKey = 'powerRank';
+        state.sortAsc = true;
+        document.getElementById('opt-top-n').value = '6';
+        document.getElementById('opt-top-mode').value = 'ppg';
+        document.getElementById('opt-horizon').value = '5';
+        document.getElementById('opt-ease-mode').value = 'rank';
+        document.getElementById('input-search').value = '';
+        syncSlidersFromState();
+        document.querySelectorAll('#preset-pills .preset-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.preset === 'equal');
+        });
+        renderAll();
+      });
+
+      document.getElementById('opt-top-n').addEventListener('change', e => {
+        state.topN = Number(e.target.value);
+        renderAll();
+      });
+      document.getElementById('opt-top-mode').addEventListener('change', e => {
+        state.topMode = e.target.value;
+        renderAll();
+      });
+      document.getElementById('opt-horizon').addEventListener('change', e => {
+        state.horizon = Number(e.target.value);
+        renderAll();
+      });
+      document.getElementById('opt-ease-mode').addEventListener('change', e => {
+        state.easeMode = e.target.value;
+        renderAll();
+      });
+      document.getElementById('input-search').addEventListener('input', e => {
+        state.search = e.target.value.trim().toLowerCase();
+        renderTableOnly();
+        renderGwFdrPanel();
+      });
+
+      document.querySelectorAll('.pr-table thead th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.sort;
+          if (state.sortKey === key) {
+            state.sortAsc = !state.sortAsc;
+          } else {
+            state.sortKey = key;
+            state.sortAsc = (key === 'powerRank' || key === 'tablePos' || key === 'name');
+          }
+          renderTableOnly();
+        });
+      });
+
+      document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
+
+      document.querySelectorAll('#gw-fdr-tabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.fdrTab = btn.dataset.tab;
+          document.querySelectorAll('#gw-fdr-tabs .tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderGwFdrPanel();
+        });
+      });
+
+      document.getElementById('fdr-grade-mode').addEventListener('change', e => {
+        state.fdrGradeMode = e.target.value;
+        state.fdrSortGw = null;
+        renderGwFdrPanel();
+      });
+
+      document.getElementById('fdr-grid-horizon').addEventListener('change', e => {
+        state.fdrGridHorizon = Number(e.target.value);
+        state.fdrSortGw = null;
+        renderGwFdrPanel();
+      });
+
+      document.getElementById('fdr-grid-sort').addEventListener('change', e => {
+        state.fdrGridSort = e.target.value;
+        state.fdrSortGw = null;
+        renderGwFdrPanel();
+      });
+
+      const tunerBody = document.getElementById('tuner-body');
+      const btnToggleTuner = document.getElementById('btn-toggle-tuner');
+      const syncTunerBtn = () => {
+        const collapsed = tunerBody.classList.contains('collapsed');
+        btnToggleTuner.innerHTML = collapsed
+          ? '<i class="fa-solid fa-sliders"></i> <span>Tune Weights</span>'
+          : '<i class="fa-solid fa-chevron-up"></i> <span>Hide Controls</span>';
+      };
+      if (window.innerWidth <= 640) {
+        tunerBody.classList.add('collapsed');
+      }
+      syncTunerBtn();
+      btnToggleTuner.addEventListener('click', () => {
+        tunerBody.classList.toggle('collapsed');
+        syncTunerBtn();
+      });
+    }
+
+    function clearActivePreset() {
+      document.querySelectorAll('#preset-pills .preset-btn').forEach(b => b.classList.remove('active'));
+    }
+
+    function syncSlidersFromState() {
+      ['table', 'form', 'top', 'fix'].forEach(k => {
+        document.getElementById('w-' + k).value = String(state.weights[k]);
+      });
+    }
+
+    function getNormalizedWeights() {
+      const { table, form, top, fix } = state.weights;
+      const sum = table + form + top + fix;
+      if (sum <= 0) return { table: 0.25, form: 0.25, top: 0.25, fix: 0.25 };
+      return {
+        table: table / sum,
+        form: form / sum,
+        top: top / sum,
+        fix: fix / sum
+      };
+    }
+
+    function minMaxScale(values, v) {
+      const finite = values.filter(x => Number.isFinite(x));
+      if (!finite.length) return 50;
+      const lo = Math.min(...finite);
+      const hi = Math.max(...finite);
+      if (hi === lo) return 50;
+      return ((v - lo) / (hi - lo)) * 100;
+    }
+
+    function rankToChipClass(oppRank) {
+      if (oppRank >= 17) return 'fx-2';
+      if (oppRank >= 12) return 'fx-1';
+      if (oppRank >= 7)  return 'fx-3';
+      if (oppRank >= 4)  return 'fx-4';
+      return 'fx-5';
+    }
+
+    function fdrToChipClass(diff) {
+      if (diff <= 1) return 'fx-1';
+      if (diff === 2) return 'fx-2';
+      if (diff === 3) return 'fx-3';
+      if (diff === 4) return 'fx-4';
+      return 'fx-5';
+    }
+
+    function computeRankingsForGw(targetGw) {
+      const d = state.data;
+      const G = targetGw || state.selectedGw;
+      const standingsAtG = d.by_gw[String(G)] || [];
+      const rankMap = {};
+      standingsAtG.forEach(r => { rankMap[r[0]] = r[1]; });
+
+      const topSet = new Set(standingsAtG.filter(r => r[1] <= state.topN).map(r => r[0]));
+
+      // Reconstruct per-GW match stats for GWs 1..G
+      const gwMatches = {};
+      Object.keys(d.teams).forEach(t => { gwMatches[t] = {}; });
+
+      const prev = {};
+      for (let g = 1; g <= G; g++) {
+        const rows = d.by_gw[String(g)] || [];
+        rows.forEach(r => {
+          const [short, pos, p, w, dr, l, gf, ga, pts] = r;
+          const pr = prev[short] || { p: 0, w: 0, dr: 0, l: 0, gf: 0, ga: 0, pts: 0 };
+          const dp = p - pr.p;
+          const dpts = pts - pr.pts;
+          const dgf = gf - pr.gf;
+          const dga = ga - pr.ga;
+          const fx = (d.fixtures[short] && d.fixtures[short][String(g)]) || null;
+          let res = 'B';
+          if (dp === 1) {
+            res = dpts === 3 ? 'W' : (dpts === 1 ? 'D' : 'L');
+          } else if (dp > 1) {
+            res = dpts >= dp * 2 ? 'W' : (dpts >= dp ? 'D' : 'L');
+          }
+          gwMatches[short][g] = {
+            gw: g,
+            played: dp,
+            pts: dpts,
+            gf: dgf,
+            ga: dga,
+            res,
+            opp: fx ? fx[0] : null,
+            venue: fx ? fx[1] : null,
+            fdr: fx ? fx[2] : 3
+          };
+          prev[short] = { p, w, dr, l, gf, ga, pts };
+        });
+      }
+
+      const startNextGw = (G === d.current_gw) ? d.upcoming_gw : Math.min(38, G + 1);
+      const l3Start = Math.max(1, G - 2);
+
+      const clubs = standingsAtG.map(r => {
+        const [short, pos, played, won, drawn, lost, gf, ga, pts] = r;
+        const gd = gf - ga;
+
+        // 1. Form in Last 3 Weeks
+        const l3List = [];
+        let l3Pts = 0, l3Played = 0, l3Gf = 0, l3Ga = 0;
+        for (let g = l3Start; g <= G; g++) {
+          const m = gwMatches[short][g];
+          if (m) {
+            l3List.push(m);
+            l3Pts += m.pts;
+            l3Played += m.played;
+            l3Gf += m.gf;
+            l3Ga += m.ga;
+          }
+        }
+        const l3Ppg = l3Played > 0 ? l3Pts / l3Played : 0;
+        const l3Gd = l3Gf - l3Ga;
+
+        // 2. Points vs Top N Teams
+        const topList = [];
+        let topPts = 0, topPlayed = 0, topGf = 0, topGa = 0;
+        for (let g = 1; g <= G; g++) {
+          const m = gwMatches[short][g];
+          if (m && m.played > 0 && m.opp && topSet.has(m.opp)) {
+            topList.push({ ...m, oppRank: rankMap[m.opp] || 20 });
+            topPts += m.pts;
+            topPlayed += m.played;
+            topGf += m.gf;
+            topGa += m.ga;
+          }
+        }
+        const topPpg = topPlayed > 0 ? topPts / topPlayed : null;
+        const topMetric = state.topMode === 'total' ? topPts : (topPpg !== null ? topPpg : null);
+
+        // 3. Ease of Next Fixtures
+        const nextFixtures = [];
+        for (let g = startNextGw; g < Math.min(39, startNextGw + state.horizon); g++) {
+          const fx = d.fixtures[short] && d.fixtures[short][String(g)];
+          if (fx) {
+            const oppShort = fx[0];
+            const oppRank = rankMap[oppShort] || 10;
+            nextFixtures.push({
+              gw: g,
+              opp: oppShort,
+              oppName: d.teams[oppShort] || oppShort,
+              venue: fx[1],
+              fdr: fx[2],
+              oppRank
+            });
+          }
+        }
+        const avgOppRank = nextFixtures.length
+          ? nextFixtures.reduce((s, x) => s + x.oppRank, 0) / nextFixtures.length
+          : 10.5;
+        const avgFdr = nextFixtures.length
+          ? nextFixtures.reduce((s, x) => s + x.fdr, 0) / nextFixtures.length
+          : 3.0;
+        // Higher fixEaseRaw = easier schedule
+        const fixEaseRaw = state.easeMode === 'fdr' ? (6 - avgFdr) : avgOppRank;
+
+        const rec = d.recs[short] || [10, 10, 'Average Defense', 'Average Attack'];
+
+        return {
+          short,
+          name: d.teams[short] || short,
+          tablePos: pos,
+          played, won, drawn, lost, gf, ga, gd, pts,
+          l3List, l3Pts, l3Played, l3Ppg, l3Gd,
+          topList, topPts, topPlayed, topPpg, topGf, topGa, topMetric,
+          nextFixtures, avgOppRank, avgFdr, fixEaseRaw,
+          defRank: rec[0], attRank: rec[1], defLabel: rec[2], attLabel: rec[3]
+        };
+      });
+
+      // Compute 0-100 sub-scores across all 20 clubs
+      const l3Vals = clubs.map(c => c.l3Ppg);
+      const topVals = clubs.map(c => c.topMetric).filter(v => v !== null);
+      const fixVals = clubs.map(c => c.fixEaseRaw);
+      const nw = getNormalizedWeights();
+
+      clubs.forEach(c => {
+        c.sTable = ((20 - c.tablePos) / 19) * 100;
+        c.sForm  = minMaxScale(l3Vals, c.l3Ppg);
+        c.sTop   = c.topMetric === null ? 50 : minMaxScale(topVals, c.topMetric);
+        c.sFix   = minMaxScale(fixVals, c.fixEaseRaw);
+
+        c.cTable = c.sTable * nw.table;
+        c.cForm  = c.sForm * nw.form;
+        c.cTop   = c.sTop * nw.top;
+        c.cFix   = c.sFix * nw.fix;
+        c.powerScore = c.cTable + c.cForm + c.cTop + c.cFix;
+      });
+
+      // Assign Power Ranks (tiebreak by table position)
+      const byPower = [...clubs].sort((a, b) => (b.powerScore - a.powerScore) || (a.tablePos - b.tablePos));
+      byPower.forEach((c, idx) => {
+        c.powerRank = idx + 1;
+        c.rankDelta = c.tablePos - c.powerRank; // positive = Power Rank higher than Table Rank
+      });
+
+      return byPower;
+    }
+
+    function computeRankings() {
+      const byPower = computeRankingsForGw(state.selectedGw);
+      state.lastComputed = byPower;
+      return byPower;
+    }
+
+    function getTier(score) {
+      if (score >= 75) return { label: 'Elite', cls: 'tier-s' };
+      if (score >= 60) return { label: 'Strong', cls: 'tier-a' };
+      if (score >= 42) return { label: 'Mid-Tier', cls: 'tier-b' };
+      if (score >= 25) return { label: 'Slumping', cls: 'tier-c' };
+      return { label: 'Struggling', cls: 'tier-d' };
+    }
+
+    function subscoreClass(s) {
+      if (s >= 72) return 'high';
+      if (s <= 28) return 'low';
+      return '';
+    }
+
+    function renderAll() {
+      const nw = getNormalizedWeights();
+      document.getElementById('pct-table').textContent = Math.round(nw.table * 100) + '%';
+      document.getElementById('pct-form').textContent  = Math.round(nw.form * 100) + '%';
+      document.getElementById('pct-top').textContent   = Math.round(nw.top * 100) + '%';
+      document.getElementById('pct-fix').textContent   = Math.round(nw.fix * 100) + '%';
+      document.getElementById('lbl-top-n-desc').textContent = state.topN;
+      document.getElementById('lbl-horizon-desc').textContent = state.horizon;
+
+      document.getElementById('formula-display').textContent =
+        `Power Score = ${nw.table.toFixed(2)}·Table + ${nw.form.toFixed(2)}·Form(3W) + ${nw.top.toFixed(2)}·vsTop${state.topN} + ${nw.fix.toFixed(2)}·FixEase(N${state.horizon})`;
+
+      const d = state.data;
+      const nextGw = state.selectedGw === d.current_gw ? d.upcoming_gw : Math.min(38, state.selectedGw + 1);
+      document.getElementById('data-status-text').textContent =
+        `${d.season} · GW ${state.selectedGw} (Next: GW ${nextGw}) · ${state.sourceLabel}`;
+      document.getElementById('lbl-hist-max-gw').textContent = String(d.current_gw);
+
+      const clubs = computeRankings();
+      renderKpis(clubs);
+      renderTableOnly();
+      renderGwFdrPanel();
+      renderChart(clubs);
+    }
+
+    function renderGwFdrPanel() {
+      const upBar = document.getElementById('gw-fdr-upcoming-bar');
+      const hiBar = document.getElementById('gw-fdr-history-bar');
+      if (state.fdrTab === 'upcoming') {
+        upBar.style.display = '';
+        hiBar.style.display = 'none';
+        renderUpcomingFdrMatrix();
+      } else {
+        upBar.style.display = 'none';
+        hiBar.style.display = '';
+        renderHistoryMatrix();
+      }
+    }
+
+    function renderUpcomingFdrMatrix() {
+      const d = state.data;
+      const clubs = state.lastComputed;
+      const powerMap = Object.fromEntries(clubs.map(c => [c.short, c.powerRank]));
+      const scoreMap = Object.fromEntries(clubs.map(c => [c.short, c.powerScore]));
+      const tableMap = Object.fromEntries(clubs.map(c => [c.short, c.tablePos]));
+
+      const startGw = (state.selectedGw === d.current_gw) ? d.upcoming_gw : Math.min(38, state.selectedGw + 1);
+      const endGw = Math.min(38, startGw + state.fdrGridHorizon - 1);
+      const gwList = [];
+      for (let g = startGw; g <= endGw; g++) gwList.push(g);
+
+      const mode = state.fdrGradeMode;
+      const modeName = mode === 'power' ? 'Opponent Power Rank' : (mode === 'table' ? 'Opponent Table Rank' : 'Official FPL FDR');
+      document.getElementById('gw-fdr-subtitle').textContent =
+        `GW ${startGw}–${endGw} schedule graded by ${modeName} · Click any GW header to sort by easiest matchup that week`;
+
+      const legendEl = document.getElementById('fdr-grid-legend');
+      if (mode === 'fdr') {
+        legendEl.innerHTML = `
+          <span class="fx-chip fx-1">1 Very Easy</span>
+          <span class="fx-chip fx-2">2 Easy</span>
+          <span class="fx-chip fx-3">3 Moderate</span>
+          <span class="fx-chip fx-4">4 Tough</span>
+          <span class="fx-chip fx-5">5 Hardest</span>
+        `;
+      } else {
+        const prefix = mode === 'power' ? 'P#' : 'T#';
+        legendEl.innerHTML = `
+          <span class="fx-chip fx-2">${prefix}17–20 Easiest</span>
+          <span class="fx-chip fx-1">${prefix}12–16 Favorable</span>
+          <span class="fx-chip fx-3">${prefix}7–11 Moderate</span>
+          <span class="fx-chip fx-4">${prefix}4–6 Tough</span>
+          <span class="fx-chip fx-5">${prefix}1–3 Hardest</span>
+        `;
+      }
+
+      // Compute row metrics across gwList
+      let rows = clubs.map(c => {
+        const cells = gwList.map(g => {
+          const fx = d.fixtures[c.short] && d.fixtures[c.short][String(g)];
+          if (!fx) return { gw: g, blank: true, easeVal: 0 };
+          const opp = fx[0], venue = fx[1], fdr = fx[2];
+          const oppP = powerMap[opp] || 10;
+          const oppT = tableMap[opp] || 10;
+          const oppScore = scoreMap[opp] || 50;
+          // Higher easeVal = easier matchup
+          const easeVal = mode === 'power' ? oppP : (mode === 'table' ? oppT : (6 - fdr));
+          const displayMetric = mode === 'power' ? `P#${oppP}` : (mode === 'table' ? `T#${oppT}` : `FDR ${fdr}`);
+          const chipCls = mode === 'fdr' ? fdrToChipClass(fdr) : rankToChipClass(mode === 'power' ? oppP : oppT);
+          return {
+            gw: g, blank: false, opp, oppName: d.teams[opp] || opp, venue, fdr,
+            oppP, oppT, oppScore, easeVal, displayMetric, chipCls
+          };
+        });
+        const valid = cells.filter(x => !x.blank);
+        const avgEase = valid.length ? valid.reduce((s, x) => s + x.easeVal, 0) / valid.length : 0;
+        const avgDisplay = mode === 'fdr'
+          ? (valid.length ? (valid.reduce((s, x) => s + x.fdr, 0) / valid.length).toFixed(2) : '—')
+          : (valid.length ? '#' + avgEase.toFixed(1) : '—');
+        const cellByGw = Object.fromEntries(cells.map(x => [x.gw, x]));
+        return { club: c, cells, cellByGw, avgEase, avgDisplay };
+      });
+
+      if (state.search) {
+        rows = rows.filter(r =>
+          r.club.name.toLowerCase().includes(state.search) ||
+          r.club.short.toLowerCase().includes(state.search)
+        );
+      }
+
+      // Sort rows
+      if (state.fdrSortGw !== null && gwList.includes(state.fdrSortGw)) {
+        const g = state.fdrSortGw;
+        rows.sort((a, b) => {
+          const va = a.cellByGw[g] ? a.cellByGw[g].easeVal : -1;
+          const vb = b.cellByGw[g] ? b.cellByGw[g].easeVal : -1;
+          const diff = state.fdrSortGwAsc ? (va - vb) : (vb - va);
+          return diff !== 0 ? diff : (b.avgEase - a.avgEase);
+        });
+      } else if (state.fdrGridSort === 'easiest') {
+        rows.sort((a, b) => (b.avgEase - a.avgEase) || (a.club.powerRank - b.club.powerRank));
+      } else if (state.fdrGridSort === 'hardest') {
+        rows.sort((a, b) => (a.avgEase - b.avgEase) || (a.club.powerRank - b.club.powerRank));
+      } else if (state.fdrGridSort === 'power') {
+        rows.sort((a, b) => a.club.powerRank - b.club.powerRank);
+      } else if (state.fdrGridSort === 'table') {
+        rows.sort((a, b) => a.club.tablePos - b.club.tablePos);
+      }
+
+      // Header
+      const avgTitle = mode === 'fdr' ? 'Avg FDR' : (mode === 'power' ? 'Avg Opp P#' : 'Avg Opp T#');
+      const thead = document.getElementById('gw-fdr-thead');
+      thead.innerHTML = `
+        <tr>
+          <th class="sticky-c1" data-fdr-col="club">Club (Power #)</th>
+          <th class="sticky-c2 ${state.fdrSortGw === null ? 'sorted-gw' : ''}" data-fdr-col="avg">${avgTitle}</th>
+          ${gwList.map(g => {
+            const isS = state.fdrSortGw === g;
+            const arrow = isS ? (state.fdrSortGwAsc ? ' ▼' : ' ▲') : '';
+            return `<th data-fdr-gw="${g}" class="${isS ? 'sorted-gw' : ''}" title="Click to sort by easiest fixture in GW ${g}">GW ${g}${arrow}</th>`;
+          }).join('')}
+        </tr>
+      `;
+
+      // Body
+      const tbody = document.getElementById('gw-fdr-tbody');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="${gwList.length + 2}" style="text-align:center;padding:24px;color:var(--text-muted);">No clubs match "${state.search}".</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => {
+        const c = r.club;
+        const avgBadgeCls = mode === 'fdr'
+          ? fdrToChipClass(Math.round(6 - r.avgEase))
+          : rankToChipClass(r.avgEase);
+        const avgSub = mode === 'fdr' ? 'FDR' : (mode === 'power' ? 'Power' : 'Table');
+
+        return `
+          <tr>
+            <td class="sticky-c1">
+              <div style="display:flex;align-items:center;gap:7px;">
+                <span class="club-tag" style="min-width:30px;padding:2px 5px;color:var(--accent-mint);">P${c.powerRank}</span>
+                <div>
+                  <div style="font-weight:700;font-size:0.84rem;color:var(--text-primary);white-space:nowrap;">${c.name}</div>
+                  <div style="font-size:0.68rem;color:var(--text-secondary);font-family:var(--font-mono);">Score ${c.powerScore.toFixed(1)} · T#${c.tablePos}</div>
+                </div>
+              </div>
+            </td>
+            <td class="sticky-c2">
+              <span class="run-avg-badge ${avgBadgeCls}">
+                <span>${r.avgDisplay}</span>
+                <span class="run-avg-sub">${avgSub}</span>
+              </span>
+            </td>
+            ${r.cells.map(cell => {
+              if (cell.blank) {
+                return `<td><div class="gw-cell-box" style="background:rgba(255,255,255,0.03);color:var(--text-muted);"><span class="gw-cell-opp">—</span><span class="gw-cell-sub">BGW</span></div></td>`;
+              }
+              const tip = `GW${cell.gw}: ${c.name} vs ${cell.oppName} (${cell.venue}) · Opp Power #${cell.oppP} (${cell.oppScore.toFixed(1)}) · Opp Table #${cell.oppT} · FPL FDR ${cell.fdr}`;
+              return `
+                <td>
+                  <div class="gw-cell-box ${cell.chipCls}" title="${tip}">
+                    <span class="gw-cell-opp">${cell.opp} (${cell.venue})</span>
+                    <span class="gw-cell-sub">${cell.displayMetric}</span>
+                  </div>
+                </td>
+              `;
+            }).join('')}
+          </tr>
+        `;
+      }).join('');
+
+      // Bind clickable GW headers
+      thead.querySelectorAll('th[data-fdr-gw]').forEach(th => {
+        th.addEventListener('click', () => {
+          const g = Number(th.dataset.fdrGw);
+          if (state.fdrSortGw === g) {
+            state.fdrSortGwAsc = !state.fdrSortGwAsc;
+          } else {
+            state.fdrSortGw = g;
+            state.fdrSortGwAsc = false; // easiest first
+          }
+          renderUpcomingFdrMatrix();
+        });
+      });
+
+      thead.querySelector('th[data-fdr-col="avg"]').addEventListener('click', () => {
+        state.fdrSortGw = null;
+        state.fdrGridSort = state.fdrGridSort === 'easiest' ? 'hardest' : 'easiest';
+        document.getElementById('fdr-grid-sort').value = state.fdrGridSort;
+        renderUpcomingFdrMatrix();
+      });
+
+      thead.querySelector('th[data-fdr-col="club"]').addEventListener('click', () => {
+        state.fdrSortGw = null;
+        state.fdrGridSort = 'power';
+        document.getElementById('fdr-grid-sort').value = 'power';
+        renderUpcomingFdrMatrix();
+      });
+    }
+
+    function histCellClass(rank) {
+      if (rank <= 4)  return 'hist-top4';
+      if (rank <= 8)  return 'hist-top8';
+      if (rank <= 13) return 'hist-mid';
+      if (rank <= 16) return 'hist-low';
+      return 'hist-bot';
+    }
+
+    function renderHistoryMatrix() {
+      const d = state.data;
+      const gws = Object.keys(d.by_gw).map(Number).sort((a, b) => a - b);
+      const latestGw = gws[gws.length - 1];
+      const sortGw = state.histSortGw && gws.includes(state.histSortGw) ? state.histSortGw : latestGw;
+
+      document.getElementById('gw-fdr-subtitle').textContent =
+        `Club Ensemble Power Rank progression from GW ${gws[0]} to GW ${latestGw} · Sorted by GW ${sortGw}`;
+
+      // Compute Power Rank per club for every GW
+      const histByTeam = {};
+      Object.keys(d.teams).forEach(t => { histByTeam[t] = { short: t, name: d.teams[t], ranks: {}, scores: {} }; });
+
+      gws.forEach(g => {
+        const res = computeRankingsForGw(g);
+        res.forEach(c => {
+          histByTeam[c.short].ranks[g] = c.powerRank;
+          histByTeam[c.short].scores[g] = c.powerScore;
+        });
+      });
+
+      let rows = Object.values(histByTeam);
+      if (state.search) {
+        rows = rows.filter(r =>
+          r.name.toLowerCase().includes(state.search) ||
+          r.short.toLowerCase().includes(state.search)
+        );
+      }
+      rows.sort((a, b) => (a.ranks[sortGw] || 99) - (b.ranks[sortGw] || 99));
+
+      const trendRefGw = Math.max(gws[0], latestGw - 3);
+      const thead = document.getElementById('gw-fdr-thead');
+      thead.innerHTML = `
+        <tr>
+          <th class="sticky-c1">Club</th>
+          <th class="sticky-c2" title="Change from GW ${trendRefGw} to GW ${latestGw}">3W Δ</th>
+          ${gws.map(g => `
+            <th data-hist-gw="${g}" class="${g === sortGw ? 'sorted-gw' : ''}" title="Click to sort by GW ${g} Power Rank">
+              GW ${g}${g === sortGw ? ' ▲' : ''}
+            </th>
+          `).join('')}
+        </tr>
+      `;
+
+      const tbody = document.getElementById('gw-fdr-tbody');
+      tbody.innerHTML = rows.map(r => {
+        const curR = r.ranks[latestGw] || 20;
+        const refR = r.ranks[trendRefGw] || curR;
+        const delta = refR - curR;
+        const deltaCls = delta > 0 ? 'delta-up' : (delta < 0 ? 'delta-down' : 'delta-flat');
+        const deltaTxt = delta > 0 ? `▲ +${delta}` : (delta < 0 ? `▼ ${delta}` : '—');
+
+        return `
+          <tr>
+            <td class="sticky-c1">
+              <div style="display:flex;align-items:center;gap:7px;">
+                <span class="club-tag" style="min-width:36px;">${r.short}</span>
+                <span style="font-weight:700;font-size:0.84rem;white-space:nowrap;">${r.name}</span>
+              </div>
+            </td>
+            <td class="sticky-c2">
+              <span class="delta-pill ${deltaCls}" title="GW${trendRefGw} #${refR} → GW${latestGw} #${curR}">${deltaTxt}</span>
+            </td>
+            ${gws.map(g => {
+              const rk = r.ranks[g];
+              const sc = r.scores[g];
+              return `
+                <td>
+                  <div class="hist-cell ${histCellClass(rk)}" title="${r.name} · GW ${g}: Power Rank #${rk} (Score ${sc.toFixed(1)})">
+                    #${rk}
+                  </div>
+                </td>
+              `;
+            }).join('')}
+          </tr>
+        `;
+      }).join('');
+
+      thead.querySelectorAll('th[data-hist-gw]').forEach(th => {
+        th.addEventListener('click', () => {
+          state.histSortGw = Number(th.dataset.histGw);
+          renderHistoryMatrix();
+        });
+      });
+    }
+
+    function renderKpis(clubs) {
+      const top1 = clubs[0];
+      const top2 = clubs[1];
+      const biggestRiser = [...clubs].sort((a, b) => (b.rankDelta - a.rankDelta) || (b.powerScore - a.powerScore))[0];
+      const hottestForm = [...clubs].sort((a, b) => (b.l3Ppg - a.l3Ppg) || (b.l3Gd - a.l3Gd) || (b.powerScore - a.powerScore))[0];
+      const easiestRun = [...clubs].sort((a, b) => (b.fixEaseRaw - a.fixEaseRaw) || (b.powerScore - a.powerScore))[0];
+
+      const easeValText = state.easeMode === 'fdr'
+        ? `${easiestRun.avgFdr.toFixed(2)} FDR`
+        : `#${easiestRun.avgOppRank.toFixed(1)} Opp`;
+
+      document.getElementById('kpi-grid').innerHTML = `
+        <div class="kpi-card" style="--kpi-accent: var(--accent-mint)">
+          <div class="kpi-label"><span>#1 Power Ranked</span><i class="fa-solid fa-crown"></i></div>
+          <div class="kpi-main">
+            <span class="kpi-club">${top1.name}</span>
+            <span class="kpi-metric">${top1.powerScore.toFixed(1)}</span>
+          </div>
+          <div class="kpi-sub">Table #${top1.tablePos} (${top1.pts} pts) · Leads #2 ${top2.name} by +${(top1.powerScore - top2.powerScore).toFixed(1)}</div>
+        </div>
+
+        <div class="kpi-card" style="--kpi-accent: var(--accent-blue)">
+          <div class="kpi-label"><span>Biggest Power Riser</span><i class="fa-solid fa-arrow-trend-up"></i></div>
+          <div class="kpi-main">
+            <span class="kpi-club">${biggestRiser.name}</span>
+            <span class="kpi-metric">+${biggestRiser.rankDelta} spots</span>
+          </div>
+          <div class="kpi-sub">#${biggestRiser.tablePos} in Table → #${biggestRiser.powerRank} in Power Rankings (${biggestRiser.powerScore.toFixed(1)})</div>
+        </div>
+
+        <div class="kpi-card" style="--kpi-accent: var(--accent-gold)">
+          <div class="kpi-label"><span>Hottest 3-Week Form</span><i class="fa-solid fa-fire"></i></div>
+          <div class="kpi-main">
+            <span class="kpi-club">${hottestForm.name}</span>
+            <span class="kpi-metric">${hottestForm.l3Pts}/${hottestForm.l3Played * 3} pts</span>
+          </div>
+          <div class="kpi-sub">Last 3 GW GD: ${hottestForm.l3Gd >= 0 ? '+' : ''}${hottestForm.l3Gd} · ${hottestForm.l3List.map(m => m.res).join('-')}</div>
+        </div>
+
+        <div class="kpi-card" style="--kpi-accent: var(--accent-purple)">
+          <div class="kpi-label"><span>Easiest Next ${state.horizon} Fixtures</span><i class="fa-solid fa-calendar-check"></i></div>
+          <div class="kpi-main">
+            <span class="kpi-club">${easiestRun.name}</span>
+            <span class="kpi-metric">${easeValText}</span>
+          </div>
+          <div class="kpi-sub">${easiestRun.nextFixtures.slice(0, 5).map(f => `${f.opp}(${f.venue})`).join(' · ')}</div>
+        </div>
+      `;
+    }
+
+    function renderTableOnly() {
+      // Update dynamic headers
+      document.getElementById('th-top-metric').innerHTML =
+        `Pts vs Top ${state.topN} <span class="sort-ind"></span>`;
+      document.getElementById('th-fix-ease').innerHTML =
+        `Ease of Next ${state.horizon} <span class="sort-ind"></span>`;
+
+      document.querySelectorAll('.pr-table thead th[data-sort]').forEach(th => {
+        const isSorted = th.dataset.sort === state.sortKey;
+        th.classList.toggle('sorted', isSorted);
+        const ind = th.querySelector('.sort-ind');
+        if (ind) ind.textContent = isSorted ? (state.sortAsc ? '▲' : '▼') : '';
+      });
+
+      let rows = [...state.lastComputed];
+      if (state.search) {
+        rows = rows.filter(c =>
+          c.name.toLowerCase().includes(state.search) ||
+          c.short.toLowerCase().includes(state.search)
+        );
+      }
+
+      rows.sort((a, b) => {
+        const k = state.sortKey;
+        let va = a[k], vb = b[k];
+        if (va === null || va === undefined) va = -1;
+        if (vb === null || vb === undefined) vb = -1;
+        if (typeof va === 'string') {
+          return state.sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        }
+        const diff = state.sortAsc ? (va - vb) : (vb - va);
+        return diff !== 0 ? diff : (a.powerRank - b.powerRank);
+      });
+
+      const tbody = document.getElementById('pr-table-body');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding: 28px; color: var(--text-muted);">No clubs match "${state.search}".</td></tr>`;
+        return;
+      }
+
+      const html = [];
+      rows.forEach(c => {
+        const isExpanded = state.expandedTeam === c.short;
+        const rankCls = c.powerRank === 1 ? 'top-1' : (c.powerRank === 2 ? 'top-2' : (c.powerRank === 3 ? 'top-3' : (c.powerRank === 4 ? 'top-4' : (c.powerRank >= 18 ? 'bottom-3' : ''))));
+        const deltaCls = c.rankDelta > 0 ? 'delta-up' : (c.rankDelta < 0 ? 'delta-down' : 'delta-flat');
+        const deltaTxt = c.rankDelta > 0 ? `▲ +${c.rankDelta}` : (c.rankDelta < 0 ? `▼ ${c.rankDelta}` : '—');
+        const tier = getTier(c.powerScore);
+
+        const l3Pills = c.l3List.map(m => {
+          const tip = m.played === 1
+            ? `GW${m.gw}: vs ${m.opp} (${m.venue}) ${m.gf}-${m.ga} (${m.pts} pts)`
+            : (m.played === 0 ? `GW${m.gw}: Blank` : `GW${m.gw}: DGW (${m.played}g, ${m.pts} pts)`);
+          return `<span class="wdl-pill wdl-${m.res}" title="${tip}">${m.res}</span>`;
+        }).join('');
+
+        const topDots = c.topList.map(m => {
+          const tip = `GW${m.gw}: vs #${m.oppRank} ${m.opp} (${m.venue}) ${m.gf}-${m.ga} (${m.pts} pts)`;
+          return `<span class="wdl-pill wdl-${m.res}" style="width:18px;height:18px;font-size:0.65rem;" title="${tip}">${m.res}</span>`;
+        }).join('') || `<span style="color:var(--text-muted);font-size:0.72rem;">No Top-${state.topN} games yet</span>`;
+
+        const fxChips = c.nextFixtures.slice(0, 6).map(f => {
+          const cls = state.easeMode === 'fdr' ? fdrToChipClass(f.fdr) : rankToChipClass(f.oppRank);
+          const tip = `GW${f.gw}: ${f.oppName} (${f.venue}) · Table #${f.oppRank} · FPL FDR ${f.fdr}`;
+          return `<span class="fx-chip ${cls}" title="${tip}">${f.opp}(${f.venue})</span>`;
+        }).join('') + (c.nextFixtures.length > 6 ? `<span style="font-size:0.7rem;color:var(--text-muted);">+${c.nextFixtures.length - 6}</span>` : '');
+
+        const easePrimary = state.easeMode === 'fdr'
+          ? `${c.avgFdr.toFixed(2)} FDR`
+          : `#${c.avgOppRank.toFixed(1)} avg opp`;
+
+        const topPrimary = c.topPlayed > 0
+          ? (state.topMode === 'total'
+              ? `${c.topPts} pts <span style="font-size:0.74rem;color:var(--text-secondary);">(${c.topPpg.toFixed(2)} PPG)</span>`
+              : `${c.topPpg.toFixed(2)} PPG <span style="font-size:0.74rem;color:var(--text-secondary);">(${c.topPts}/${c.topPlayed * 3})</span>`)
+          : `— <span style="font-size:0.74rem;color:var(--text-secondary);">(0g)</span>`;
+
+        const barTitle = `Power Score ${c.powerScore.toFixed(1)}: Table +${c.cTable.toFixed(1)}, Form L3 +${c.cForm.toFixed(1)}, vs Top ${state.topN} +${c.cTop.toFixed(1)}, Fixture Ease +${c.cFix.toFixed(1)}`;
+
+        html.push(`
+          <tr class="club-row ${isExpanded ? 'expanded' : ''}" data-team="${c.short}">
+            <td>
+              <div class="rank-cell">
+                <span class="rank-num ${rankCls}">${c.powerRank}</span>
+                <span class="delta-pill ${deltaCls}" title="Table #${c.tablePos} vs Power #${c.powerRank}">${deltaTxt}</span>
+              </div>
+            </td>
+            <td>
+              <div class="club-info">
+                <span class="club-tag">${c.short}</span>
+                <div>
+                  <div class="club-name">${c.name}</div>
+                  <div class="club-record">${c.won}W-${c.drawn}D-${c.lost}L · GD ${c.gd >= 0 ? '+' : ''}${c.gd}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="power-score-box" title="${barTitle}">
+                <div class="power-score-top">
+                  <span class="power-val">${c.powerScore.toFixed(1)}</span>
+                  <span class="tier-badge ${tier.cls}">${tier.label}</span>
+                </div>
+                <div class="stacked-bar">
+                  <div class="bar-seg seg-table" style="width:${c.cTable.toFixed(2)}%"></div>
+                  <div class="bar-seg seg-form"  style="width:${c.cForm.toFixed(2)}%"></div>
+                  <div class="bar-seg seg-top"   style="width:${c.cTop.toFixed(2)}%"></div>
+                  <div class="bar-seg seg-fix"   style="width:${c.cFix.toFixed(2)}%"></div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="metric-cell">
+                <div class="metric-head">
+                  <span class="metric-primary">#${c.tablePos}</span>
+                  <span class="subscore-chip ${subscoreClass(c.sTable)}">${c.sTable.toFixed(0)}</span>
+                </div>
+                <div class="metric-meta">${c.pts} pts in ${c.played}g</div>
+              </div>
+            </td>
+            <td>
+              <div class="metric-cell">
+                <div class="metric-head">
+                  <span class="metric-primary">${c.l3Pts}/${c.l3Played * 3} pts</span>
+                  <span class="subscore-chip ${subscoreClass(c.sForm)}">${c.sForm.toFixed(0)}</span>
+                </div>
+                <div class="metric-meta">
+                  <span class="wdl-strip">${l3Pills}</span>
+                  <span>GD ${c.l3Gd >= 0 ? '+' : ''}${c.l3Gd}</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="metric-cell">
+                <div class="metric-head">
+                  <span class="metric-primary">${topPrimary}</span>
+                  <span class="subscore-chip ${subscoreClass(c.sTop)}">${c.sTop.toFixed(0)}</span>
+                </div>
+                <div class="metric-meta">${topDots}</div>
+              </div>
+            </td>
+            <td>
+              <div class="metric-cell">
+                <div class="metric-head">
+                  <span class="metric-primary">${easePrimary}</span>
+                  <span class="subscore-chip ${subscoreClass(c.sFix)}">${c.sFix.toFixed(0)}</span>
+                </div>
+                <div class="fixture-strip">${fxChips}</div>
+              </div>
+            </td>
+            <td class="chevron-cell"><i class="fa-solid fa-chevron-down"></i></td>
+          </tr>
+        `);
+
+        if (isExpanded) {
+          html.push(renderDetailDrawer(c));
+        }
+      });
+
+      tbody.innerHTML = html.join('');
+      tbody.querySelectorAll('tr.club-row').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const team = tr.dataset.team;
+          state.expandedTeam = (state.expandedTeam === team) ? null : team;
+          renderTableOnly();
+        });
+      });
+    }
+
+    function renderDetailDrawer(c) {
+      const nw = getNormalizedWeights();
+      const l3Html = c.l3List.map(m => `
+        <div class="match-item">
+          <span class="match-gw">GW${m.gw}</span>
+          <span class="match-opp">${m.opp ? `${state.data.teams[m.opp] || m.opp} (${m.venue})` : 'Blank'}</span>
+          <span class="match-score">${m.played ? `${m.gf}–${m.ga}` : '—'}</span>
+          <span class="wdl-pill wdl-${m.res}">${m.res}</span>
+        </div>
+      `).join('');
+
+      const topHtml = c.topList.length ? c.topList.map(m => `
+        <div class="match-item">
+          <span class="match-gw">GW${m.gw}</span>
+          <span class="match-opp">#${m.oppRank} ${state.data.teams[m.opp] || m.opp} (${m.venue})</span>
+          <span class="match-score">${m.gf}–${m.ga}</span>
+          <span class="wdl-pill wdl-${m.res}">${m.res}</span>
+        </div>
+      `).join('') : `<div style="color:var(--text-muted);font-size:0.78rem;">No fixtures played vs current Top ${state.topN} yet.</div>`;
+
+      const nextHtml = c.nextFixtures.map(f => {
+        const cls = state.easeMode === 'fdr' ? fdrToChipClass(f.fdr) : rankToChipClass(f.oppRank);
+        return `
+          <div class="match-item">
+            <span class="match-gw">GW${f.gw}</span>
+            <span class="match-opp">${f.oppName} (${f.venue})</span>
+            <span style="font-size:0.72rem;color:var(--text-secondary);font-family:var(--font-mono);">#${f.oppRank}</span>
+            <span class="fx-chip ${cls}">FDR ${f.fdr}</span>
+          </div>
+        `;
+      }).join('');
+
+      const pillars = [
+        { name: 'Place in Table', sub: c.sTable, contrib: c.cTable, w: nw.table, color: 'var(--pillar-table)' },
+        { name: 'Form (Last 3W)', sub: c.sForm,  contrib: c.cForm,  w: nw.form,  color: 'var(--pillar-form)' },
+        { name: `Pts vs Top ${state.topN}`, sub: c.sTop, contrib: c.cTop, w: nw.top, color: 'var(--pillar-top)' },
+        { name: `Ease Next ${state.horizon}`, sub: c.sFix, contrib: c.cFix, w: nw.fix, color: 'var(--pillar-fix)' }
+      ];
+
+      const breakdownHtml = pillars.map(p => `
+        <div class="breakdown-row">
+          <div class="breakdown-label">
+            <span style="color:var(--text-primary);font-weight:600;">${p.name}</span>
+            <span style="font-family:var(--font-mono);color:var(--text-secondary);">${p.sub.toFixed(1)}/100 × ${Math.round(p.w*100)}% = <strong style="color:var(--text-primary);">+${p.contrib.toFixed(1)}</strong></span>
+          </div>
+          <div class="breakdown-track">
+            <div class="breakdown-fill" style="width:${p.sub.toFixed(1)}%;background:${p.color};"></div>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <tr class="detail-row">
+          <td colspan="8">
+            <div class="detail-drawer">
+              <div class="detail-box">
+                <div class="detail-title"><span>Ensemble Breakdown</span><span style="color:var(--accent-mint);font-family:var(--font-mono);">${c.powerScore.toFixed(1)} / 100</span></div>
+                ${breakdownHtml}
+                <div style="margin-top:4px;font-size:0.74rem;color:var(--text-secondary);">
+                  Attack: <strong style="color:var(--text-primary);">#${c.attRank}</strong> (${c.gf} GF) · Defense: <strong style="color:var(--text-primary);">#${c.defRank}</strong> (${c.ga} GA)
+                </div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-title"><span>Last 3 Gameweeks</span><span style="font-family:var(--font-mono);">${c.l3Pts} pts (GD ${c.l3Gd >= 0 ? '+' : ''}${c.l3Gd})</span></div>
+                <div class="match-list">${l3Html}</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-title"><span>Matches vs Top ${state.topN}</span><span style="font-family:var(--font-mono);">${c.topPts} pts / ${c.topPlayed}g</span></div>
+                <div class="match-list">${topHtml}</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-title"><span>Upcoming ${state.horizon} Fixtures</span><span style="font-family:var(--font-mono);">Avg #${c.avgOppRank.toFixed(1)} · FDR ${c.avgFdr.toFixed(2)}</span></div>
+                <div class="match-list">${nextHtml}</div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      `;
+    }
+
+    function renderChart(clubs) {
+      const rowH = 26;
+      const topPad = 24;
+      const leftPad = 148;
+      const rightPad = 95;
+      const barMaxW = 460;
+      const width = leftPad + barMaxW + rightPad;
+      const height = topPad + clubs.length * rowH + 16;
+
+      const gridTicks = [0, 25, 50, 75, 100];
+      let svg = `<svg viewBox="0 0 ${width} ${height}" width="100%" style="max-width:${width}px;display:block;font-family:var(--font-mono);">`;
+
+      // Grid lines
+      gridTicks.forEach(t => {
+        const x = leftPad + (t / 100) * barMaxW;
+        svg += `<line x1="${x}" y1="${topPad - 6}" x2="${x}" y2="${height - 10}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="${t === 0 ? '' : '3,3'}"/>`;
+        svg += `<text x="${x}" y="14" text-anchor="middle" fill="#64748b" font-size="11">${t}</text>`;
+      });
+
+      clubs.forEach((c, idx) => {
+        const y = topPad + idx * rowH;
+        const barY = y + 5;
+        const barH = 14;
+
+        const wTable = (c.cTable / 100) * barMaxW;
+        const wForm  = (c.cForm  / 100) * barMaxW;
+        const wTop   = (c.cTop   / 100) * barMaxW;
+        const wFix   = (c.cFix   / 100) * barMaxW;
+
+        let curX = leftPad;
+        const deltaColor = c.rankDelta > 0 ? '#34d399' : (c.rankDelta < 0 ? '#fb7185' : '#64748b');
+        const deltaLabel = c.rankDelta > 0 ? `+${c.rankDelta}` : (c.rankDelta < 0 ? `${c.rankDelta}` : '0');
+
+        svg += `<text x="6" y="${y + 16}" fill="#94a3b8" font-size="11" font-weight="700">${String(c.powerRank).padStart(2, ' ')}</text>`;
+        svg += `<text x="28" y="${y + 16}" fill="#f8fafc" font-size="12" font-family="var(--font-main)" font-weight="600">${c.name}</text>`;
+
+        svg += `<rect x="${leftPad}" y="${barY}" width="${barMaxW}" height="${barH}" rx="4" fill="rgba(255,255,255,0.04)"/>`;
+        svg += `<rect x="${curX}" y="${barY}" width="${wTable.toFixed(1)}" height="${barH}" fill="#38bdf8"/>`;
+        curX += wTable;
+        svg += `<rect x="${curX.toFixed(1)}" y="${barY}" width="${wForm.toFixed(1)}" height="${barH}" fill="#00ff87"/>`;
+        curX += wForm;
+        svg += `<rect x="${curX.toFixed(1)}" y="${barY}" width="${wTop.toFixed(1)}" height="${barH}" fill="#f59e0b"/>`;
+        curX += wTop;
+        svg += `<rect x="${curX.toFixed(1)}" y="${barY}" width="${wFix.toFixed(1)}" height="${barH}" fill="#a78bfa"/>`;
+        curX += wFix;
+
+        svg += `<text x="${(curX + 7).toFixed(1)}" y="${y + 16}" fill="#f8fafc" font-size="11.5" font-weight="700">${c.powerScore.toFixed(1)}</text>`;
+        svg += `<text x="${width - 8}" y="${y + 16}" text-anchor="end" fill="${deltaColor}" font-size="11" font-weight="700">Tbl #${c.tablePos} (${deltaLabel})</text>`;
+      });
+
+      svg += `</svg>`;
+      document.getElementById('visual-chart-container').innerHTML = svg;
+    }
+
+    function exportCsv() {
+      const headers = [
+        'Power_Rank', 'Club', 'Short', 'Power_Score', 'Table_Rank', 'Rank_Delta',
+        'Table_Pts', 'GD', 'L3_Pts', 'L3_Played', 'L3_GD',
+        `Top${state.topN}_Pts`, `Top${state.topN}_Played`, `Top${state.topN}_PPG`,
+        `Next${state.horizon}_Avg_Opp_Rank`, `Next${state.horizon}_Avg_FDR`,
+        'Sub_Table', 'Sub_Form', 'Sub_Top', 'Sub_Fixtures'
+      ];
+      const lines = [headers.join(',')];
+      state.lastComputed.forEach(c => {
+        lines.push([
+          c.powerRank, `"${c.name}"`, c.short, c.powerScore.toFixed(2), c.tablePos, c.rankDelta,
+          c.pts, c.gd, c.l3Pts, c.l3Played, c.l3Gd,
+          c.topPts, c.topPlayed, c.topPpg !== null ? c.topPpg.toFixed(2) : '',
+          c.avgOppRank.toFixed(2), c.avgFdr.toFixed(2),
+          c.sTable.toFixed(1), c.sForm.toFixed(1), c.sTop.toFixed(1), c.sFix.toFixed(1)
+        ].join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `fpl_club_power_rankings_gw${state.selectedGw}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.addEventListener('DOMContentLoaded', loadData);
+  </script>
+</body>
+</html>
