@@ -18,6 +18,7 @@ let fdrMetricMode = 'overall';  // 'overall', 'attack', 'defense'
 let fdrSearchQuery = '';
 let fdrSquadFilterOnly = false;
 let allTransfersExpanded = false;
+let matchupsLayout = 'pitch';      // 'pitch' or 'tiers'
 let matchupsHorizon = 1;           // 1, 3, or 5
 let matchupsScope = 'all';         // 'all' or 'xi'
 let matchupsPosFilter = 'all';     // 'all', 'att', 'def'
@@ -57,8 +58,8 @@ let elTransfersCardsContainer, elTransfersTotalMoves, elTransfersTotalHits, elTr
 let elBtnToggleAllTx, elLblToggleAllTx, elIconToggleAllTx;
 let elFdrHorizonGroup, elFdrMetricGroup, elSelectFdrSort, elInputFdrSearch, elBtnFdrSquadOnly, elLblFdrSquadBtn;
 let elFdrTableHeadRow, elFdrMatrixBody, elTooltip, elFdrLegendTitle, elFdrLegendItems, elFdrPanelSubtitle;
-let elMatchupsHorizonGroup, elMatchupsScopeGroup, elMatchupsPosGroup, elSelectMatchupsSort, elInputMatchupsSearch;
-let elSquadMatchupsSubtitle, elMatchupsLegendTitle, elMatchupsLegendItems, elSquadMatchupsBody;
+let elMatchupsLayoutGroup, elMatchupsHorizonGroup, elMatchupsScopeGroup, elMatchupsPosGroup, elSelectMatchupsSort, elInputMatchupsSearch;
+let elSquadMatchupsSubtitle, elMatchupsLegendTitle, elMatchupsLegendItems, elSquadPitchList, elSquadMatchupsWrapper, elSquadMatchupsBody;
 
 // Initialize Application on Page Load
 document.addEventListener('DOMContentLoaded', () => {
@@ -115,6 +116,7 @@ function cacheDomElements() {
   elFdrLegendItems = document.getElementById('fdr-legend-items');
   elFdrPanelSubtitle = document.getElementById('fdr-panel-subtitle');
 
+  elMatchupsLayoutGroup = document.getElementById('matchups-layout-group');
   elMatchupsHorizonGroup = document.getElementById('matchups-horizon-group');
   elMatchupsScopeGroup = document.getElementById('matchups-scope-group');
   elMatchupsPosGroup = document.getElementById('matchups-pos-group');
@@ -123,6 +125,8 @@ function cacheDomElements() {
   elSquadMatchupsSubtitle = document.getElementById('squad-matchups-subtitle');
   elMatchupsLegendTitle = document.getElementById('matchups-legend-title');
   elMatchupsLegendItems = document.getElementById('matchups-legend-items');
+  elSquadPitchList = document.getElementById('squad-pitch-list');
+  elSquadMatchupsWrapper = document.getElementById('squad-matchups-wrapper');
   elSquadMatchupsBody = document.getElementById('squad-matchups-body');
 }
 
@@ -281,6 +285,17 @@ function bindEventListeners() {
   }
 
   // Panel 4: Manager Squad Matchups Controls
+  if (elMatchupsLayoutGroup) {
+    elMatchupsLayoutGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('.toggle-btn');
+      if (!btn) return;
+      elMatchupsLayoutGroup.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      matchupsLayout = btn.dataset.layout;
+      renderSquadMatchupsGrid();
+    });
+  }
+
   if (elMatchupsHorizonGroup) {
     elMatchupsHorizonGroup.addEventListener('click', (e) => {
       const btn = e.target.closest('.toggle-btn');
@@ -2169,26 +2184,41 @@ function attachFdrTooltipListeners() {
 
 /**
  * --------------------------------------------------------------------------
- * PANEL 4: MANAGER SQUAD MATCHUPS GRID (GOOD vs POOR MATCHUPS PER MANAGER)
+ * PANEL 4: MANAGER SQUAD MATCHUPS (HORIZONTAL PITCH VIEW & TIER GRID)
  * --------------------------------------------------------------------------
  */
 function renderSquadMatchupsGrid() {
-  if (!elSquadMatchupsBody || !appData) return;
+  if ((!elSquadPitchList && !elSquadMatchupsBody) || !appData) return;
   if (elTooltip) elTooltip.classList.add('hidden');
-  elSquadMatchupsBody.innerHTML = '';
+  if (elSquadPitchList) elSquadPitchList.innerHTML = '';
+  if (elSquadMatchupsBody) elSquadMatchupsBody.innerHTML = '';
+
+  const isPitchLayout = matchupsLayout === 'pitch';
+  if (elSquadPitchList) elSquadPitchList.classList.toggle('hidden', !isPitchLayout);
+  if (elSquadMatchupsWrapper) elSquadMatchupsWrapper.classList.toggle('hidden', isPitchLayout);
 
   const fdrData = appData.team_fixtures_fdr;
   const gwData = appData.gameweeks?.[currentGW.toString()];
 
   if (!fdrData || !gwData || !gwData.lineups) {
-    elSquadMatchupsBody.innerHTML = `
-      <tr>
-        <td colspan="5" style="text-align: center; padding: 36px; color: var(--text-secondary);">
+    const emptyMsg = 'Squad matchup breakdown requires active 2026/27 fixture and lineup data.';
+    if (isPitchLayout && elSquadPitchList) {
+      elSquadPitchList.innerHTML = `
+        <div style="text-align: center; padding: 36px; color: var(--text-secondary);">
           <i class="fa-solid fa-triangle-exclamation" style="font-size: 1.4rem; color: var(--accent-gold); margin-bottom: 6px;"></i>
-          <p>Squad matchup breakdown requires active 2026/27 fixture and lineup data.</p>
-        </td>
-      </tr>
-    `;
+          <p>${emptyMsg}</p>
+        </div>
+      `;
+    } else if (elSquadMatchupsBody) {
+      elSquadMatchupsBody.innerHTML = `
+        <tr>
+          <td colspan="5" style="text-align: center; padding: 36px; color: var(--text-secondary);">
+            <i class="fa-solid fa-triangle-exclamation" style="font-size: 1.4rem; color: var(--accent-gold); margin-bottom: 6px;"></i>
+            <p>${emptyMsg}</p>
+          </td>
+        </tr>
+      `;
+    }
     return;
   }
 
@@ -2206,6 +2236,13 @@ function renderSquadMatchupsGrid() {
     const endGw = Math.min(38, startGw + matchupsHorizon - 1);
     for (let g = startGw; g <= endGw; g++) horizonGWs.push(g);
   }
+
+  // Always show a 5-GW fixture preview on hover starting from the active horizon start
+  const previewStartGw = horizonGWs[0];
+  const previewEndGw = Math.min(38, previewStartGw + 4);
+  const previewGWs = [];
+  for (let g = previewStartGw; g <= previewEndGw; g++) previewGWs.push(g);
+  const activeGwSet = new Set(horizonGWs);
 
   const isSingleGw = horizonGWs.length === 1;
   const gwRangeLabel = isSingleGw
@@ -2251,11 +2288,18 @@ function renderSquadMatchupsGrid() {
     || (pls && pls.latest_records)
     || {};
 
-  // Build league standing rank lookup for optional league-rank sort
   const standingsByMgr = {};
   (gwData.standings || []).forEach(s => {
     standingsByMgr[s.manager] = s;
   });
+
+  function getSingleGwFdrClass(rankVal) {
+    if (rankVal >= 17) return 'fdr-2';
+    if (rankVal >= 12) return 'fdr-1';
+    if (rankVal >= 7)  return 'fdr-3';
+    if (rankVal >= 4)  return 'fdr-4';
+    return 'fdr-5';
+  }
 
   function getPlayerTierClass(score) {
     if (isSingleGw) {
@@ -2281,18 +2325,23 @@ function renderSquadMatchupsGrid() {
     const goodPlayers = [];
     const modPlayers = [];
     const poorPlayers = [];
+    const pitchStarters = { GKP: [], DEF: [], MID: [], FWD: [] };
+    const pitchBench = [];
     let scoreSum = 0;
     let scoreCount = 0;
 
     lineup.forEach(p => {
       const pos = String(p.position || p.pos || '').toUpperCase();
-      const isAtt = (pos === 'MID' || pos === 'FWD');
-      const isDef = (pos === 'GKP' || pos === 'GK' || pos === 'DEF');
+      const normPos = pos === 'GK' ? 'GKP' : pos;
+      const isAtt = (normPos === 'MID' || normPos === 'FWD');
+      const isDef = (normPos === 'GKP' || normPos === 'DEF');
       const isBench = p.starting === false;
 
-      if (matchupsScope === 'xi' && isBench) return;
-      if (matchupsPosFilter === 'att' && !isAtt) return;
-      if (matchupsPosFilter === 'def' && !isDef) return;
+      const matchesScope = !(matchupsScope === 'xi' && isBench);
+      const matchesPos = !(
+        (matchupsPosFilter === 'att' && !isAtt) ||
+        (matchupsPosFilter === 'def' && !isDef)
+      );
 
       const club = p.club;
       const clubFixtures = club ? fdrData[club] : null;
@@ -2302,9 +2351,9 @@ function renderSquadMatchupsGrid() {
       let pCount = 0;
       let singleOpp = '';
       let singleVenue = '';
-      const fixtureLines = [];
+      const previewFixtures = [];
 
-      horizonGWs.forEach(gw => {
+      previewGWs.forEach(gw => {
         const fix = clubFixtures[gw.toString()];
         if (!fix || !fix.opponent_short) return;
         const opp = fix.opponent_short;
@@ -2335,41 +2384,65 @@ function renderSquadMatchupsGrid() {
         }
 
         if (rankVal !== undefined) {
-          pSum += rankVal;
-          pCount++;
-          if (isSingleGw) {
-            singleOpp = opp;
-            singleVenue = fix.venue || '';
+          const inHorizon = activeGwSet.has(gw);
+          if (inHorizon) {
+            pSum += rankVal;
+            pCount++;
+            if (isSingleGw) {
+              singleOpp = opp;
+              singleVenue = fix.venue || '';
+            }
           }
-          fixtureLines.push(`GW ${gw}: ${opp} (${fix.venue || '?'}) · ${metricTag}${statStr ? ` · ${statStr}` : ''}`);
+          previewFixtures.push({
+            gw,
+            opp,
+            venue: fix.venue || '?',
+            rank: rankVal,
+            fdrClass: getSingleGwFdrClass(rankVal),
+            metricTag,
+            statStr,
+            inHorizon
+          });
         }
       });
 
       if (pCount === 0) return;
 
       const avgScore = pSum / pCount;
-      scoreSum += avgScore;
-      scoreCount++;
-
       const { tier, fdrClass } = getPlayerTierClass(avgScore);
       const item = {
         name: p.name || '—',
-        pos: pos || '?',
+        pos: normPos || '?',
         club: club || '—',
+        clubFull: PL_TEAM_NAMES[club] || club || '—',
         isBench,
         isCaptain: !!p.captain,
         isVice: !!p.vice_captain,
         isAtt,
+        isDef,
+        matchesPos,
         avgScore,
         fdrClass,
         singleOpp,
         singleVenue,
-        fixtureLines
+        previewFixtures
       };
 
-      if (tier === 'good') goodPlayers.push(item);
-      else if (tier === 'poor') poorPlayers.push(item);
-      else modPlayers.push(item);
+      // Always populate pitch zones so the field shape stays intact
+      if (isBench) {
+        pitchBench.push(item);
+      } else if (pitchStarters[normPos]) {
+        pitchStarters[normPos].push(item);
+      }
+
+      // Apply scope + position filters to manager Avg & Tier lists
+      if (matchesScope && matchesPos) {
+        scoreSum += avgScore;
+        scoreCount++;
+        if (tier === 'good') goodPlayers.push(item);
+        else if (tier === 'poor') poorPlayers.push(item);
+        else modPlayers.push(item);
+      }
     });
 
     // Good & Moderate sorted easiest first; Poor sorted toughest first
@@ -2377,6 +2450,18 @@ function renderSquadMatchupsGrid() {
     modPlayers.sort((a, b) => b.avgScore - a.avgScore || (a.isBench - b.isBench) || a.name.localeCompare(b.name));
     poorPlayers.sort((a, b) => a.avgScore - b.avgScore || (a.isBench - b.isBench) || a.name.localeCompare(b.name));
 
+    // Sort pitch lines easiest-first so best matchups sit cleanly at the top of each line
+    ['GKP', 'DEF', 'MID', 'FWD'].forEach(posKey => {
+      pitchStarters[posKey].sort((a, b) => b.avgScore - a.avgScore || a.name.localeCompare(b.name));
+    });
+    // Bench: GKP sub first, then outfield subs sorted easiest-first
+    pitchBench.sort((a, b) => {
+      const aGk = a.pos === 'GKP' ? 0 : 1;
+      const bGk = b.pos === 'GKP' ? 0 : 1;
+      return aGk - bGk || b.avgScore - a.avgScore || a.name.localeCompare(b.name);
+    });
+
+    const formation = `${pitchStarters.DEF.length}-${pitchStarters.MID.length}-${pitchStarters.FWD.length}`;
     const avgScore = scoreCount > 0 ? Number((scoreSum / scoreCount).toFixed(2)) : 10.0;
 
     return {
@@ -2385,9 +2470,12 @@ function renderSquadMatchupsGrid() {
       color: mgrMeta.color,
       leagueRank,
       avgScore,
+      formation,
       goodPlayers,
       modPlayers,
       poorPlayers,
+      pitchStarters,
+      pitchBench,
       allPlayers: [...goodPlayers, ...modPlayers, ...poorPlayers]
     };
   });
@@ -2402,13 +2490,20 @@ function renderSquadMatchupsGrid() {
     }
   });
 
-  // Search filter: match manager, team, or any player name / club
+  // Search filter: match manager, team, or any player name / club / upcoming opponent
   let filteredRows = managerRows;
   if (matchupsSearchQuery) {
     filteredRows = managerRows.filter(row => {
       if (row.manager.toLowerCase().includes(matchupsSearchQuery)) return true;
       if ((row.team || '').toLowerCase().includes(matchupsSearchQuery)) return true;
-      return row.allPlayers.some(p =>
+      const pool = [
+        ...row.pitchStarters.GKP,
+        ...row.pitchStarters.DEF,
+        ...row.pitchStarters.MID,
+        ...row.pitchStarters.FWD,
+        ...row.pitchBench
+      ];
+      return pool.some(p =>
         p.name.toLowerCase().includes(matchupsSearchQuery) ||
         p.club.toLowerCase().includes(matchupsSearchQuery) ||
         p.singleOpp.toLowerCase().includes(matchupsSearchQuery)
@@ -2427,142 +2522,271 @@ function renderSquadMatchupsGrid() {
     } else if (matchupsSortMode === 'rank') {
       return a.leagueRank - b.leagueRank;
     }
-    // 'easiest'
     return b.avgScore - a.avgScore || a.leagueRank - b.leagueRank;
   });
 
   if (filteredRows.length === 0) {
-    elSquadMatchupsBody.innerHTML = `
-      <tr>
-        <td colspan="5" style="text-align: center; padding: 30px; color: var(--text-secondary);">
-          No managers or players found matching "${escapeHtmlAttr(matchupsSearchQuery)}".
-        </td>
-      </tr>
-    `;
+    const noMatchHtml = `No managers or players found matching "${escapeHtmlAttr(matchupsSearchQuery)}".`;
+    if (isPitchLayout && elSquadPitchList) {
+      elSquadPitchList.innerHTML = `<div style="text-align: center; padding: 30px; color: var(--text-secondary);">${noMatchHtml}</div>`;
+    } else if (elSquadMatchupsBody) {
+      elSquadMatchupsBody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 30px; color: var(--text-secondary);">${noMatchHtml}</td></tr>`;
+    }
     return;
   }
 
-  function renderPillsHtml(players, managerName) {
-    if (!players || players.length === 0) {
-      return '<span class="sm-empty-tier">None</span>';
-    }
-    return `<div class="sm-pills-wrap">${players.map(p => {
-      const capTag = p.isCaptain ? '<span class="sm-cap">(C)</span>' : (p.isVice ? '<span class="sm-cap">(VC)</span>' : '');
-      const oppLabel = isSingleGw
-        ? `${p.singleOpp} #${Math.round(p.avgScore)}`
-        : `#${p.avgScore.toFixed(1)}`;
-      const isSearchHit = matchupsSearchQuery && (
-        p.name.toLowerCase().includes(matchupsSearchQuery) ||
-        p.club.toLowerCase().includes(matchupsSearchQuery) ||
-        p.singleOpp.toLowerCase().includes(matchupsSearchQuery)
-      );
-      const metricBasis = p.isAtt ? 'vs Opp Defense' : 'vs Opp Attack';
-      return `
-        <span class="sm-player-pill ${p.fdrClass}${p.isBench ? ' is-bench' : ''}${isSearchHit ? ' is-match-highlight' : ''}"
-              data-manager="${escapeHtmlAttr(managerName)}"
-              data-player="${escapeHtmlAttr(p.name)}"
-              data-pos="${escapeHtmlAttr(p.pos)}"
-              data-club="${escapeHtmlAttr(p.club)}"
-              data-bench="${p.isBench ? '1' : '0'}"
-              data-role="${p.isCaptain ? 'Captain' : (p.isVice ? 'Vice-Captain' : '')}"
-              data-horizon="${escapeHtmlAttr(gwRangeLabel)}"
-              data-basis="${escapeHtmlAttr(metricBasis)}"
-              data-score="${isSingleGw ? Math.round(p.avgScore) : p.avgScore.toFixed(2)}"
-              data-lines="${escapeHtmlAttr(p.fixtureLines.join('|'))}">
-          <span class="sm-pos">${escapeHtmlAttr(p.pos)}</span>
-          <span class="sm-pname">${escapeHtmlAttr(p.name)}</span>
-          ${capTag}
-          <span class="sm-opp">${escapeHtmlAttr(oppLabel)}</span>
-        </span>
-      `;
-    }).join('')}</div>`;
+  function buildPlayerTooltipAttrs(p, managerName) {
+    const metricBasis = p.isAtt ? 'vs Opp Defense' : 'vs Opp Attack';
+    return `
+      data-manager="${escapeHtmlAttr(managerName)}"
+      data-player="${escapeHtmlAttr(p.name)}"
+      data-pos="${escapeHtmlAttr(p.pos)}"
+      data-club="${escapeHtmlAttr(p.clubFull)}"
+      data-bench="${p.isBench ? '1' : '0'}"
+      data-role="${p.isCaptain ? 'Captain' : (p.isVice ? 'Vice-Captain' : '')}"
+      data-horizon="${escapeHtmlAttr(gwRangeLabel)}"
+      data-basis="${escapeHtmlAttr(metricBasis)}"
+      data-score="${isSingleGw ? Math.round(p.avgScore) : p.avgScore.toFixed(2)}"
+      data-fixtures="${escapeHtmlAttr(JSON.stringify(p.previewFixtures))}"
+    `;
   }
 
-  filteredRows.forEach(row => {
-    const tr = document.createElement('tr');
-    tr.className = `sm-row${selectedManager === row.manager ? ' selected-row' : ''}`;
+  function isPlayerSearchHit(p) {
+    if (!matchupsSearchQuery) return false;
+    return (
+      p.name.toLowerCase().includes(matchupsSearchQuery) ||
+      p.club.toLowerCase().includes(matchupsSearchQuery) ||
+      p.singleOpp.toLowerCase().includes(matchupsSearchQuery)
+    );
+  }
 
-    let avgColorClass = 'fdr-3';
-    if (row.avgScore >= 13.0) avgColorClass = 'fdr-2';
-    else if (row.avgScore >= 10.5) avgColorClass = 'fdr-1';
-    else if (row.avgScore >= 8.5) avgColorClass = 'fdr-3';
-    else if (row.avgScore >= 6.5) avgColorClass = 'fdr-4';
-    else avgColorClass = 'fdr-5';
+  function getAvgColorClass(avg) {
+    if (avg >= 13.0) return 'fdr-2';
+    if (avg >= 10.5) return 'fdr-1';
+    if (avg >= 8.5)  return 'fdr-3';
+    if (avg >= 6.5)  return 'fdr-4';
+    return 'fdr-5';
+  }
 
-    tr.innerHTML = `
-      <td class="sticky-col">
-        <div class="sm-mgr-cell">
-          <div class="sm-mgr-top">
-            <span class="mgr-color-dot" style="background-color: ${row.color};"></span>
-            <span class="sm-mgr-name">${escapeHtmlAttr(row.manager)}</span>
+  // ---- RENDER MODE A: HORIZONTAL PITCH VIEW ----
+  if (isPitchLayout && elSquadPitchList) {
+    const showBench = matchupsScope !== 'xi';
+
+    function renderPitchCardHtml(p, managerName, showPosOnCard) {
+      const capTag = p.isCaptain ? '<span class="sm-cap">(C)</span>' : (p.isVice ? '<span class="sm-cap">(VC)</span>' : '');
+      const oppLabel = isSingleGw
+        ? `${p.singleOpp} (${p.singleVenue || '?'}) #${Math.round(p.avgScore)}`
+        : `${matchupsHorizon}W #${p.avgScore.toFixed(1)}`;
+      const hitClass = isPlayerSearchHit(p) ? ' is-match-highlight' : '';
+      const dimStyle = !p.matchesPos ? ' style="opacity: 0.25;"' : '';
+      const leftTag = showPosOnCard ? `${p.pos} · ${p.club}` : p.club;
+
+      return `
+        <div class="sm-pitch-card sm-fixture-trigger ${p.fdrClass}${hitClass}"${dimStyle} ${buildPlayerTooltipAttrs(p, managerName)}>
+          <div class="sm-pitch-card-top">
+            <span class="sm-pitch-player-name">${escapeHtmlAttr(p.name)}</span>
+            ${capTag}
           </div>
-          <div class="sm-mgr-sub">
+          <div class="sm-pitch-card-bottom">
+            <span class="sm-pitch-club">${escapeHtmlAttr(leftTag)}</span>
+            <span>${escapeHtmlAttr(oppLabel)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    filteredRows.forEach(row => {
+      const card = document.createElement('div');
+      card.className = `sm-pitch-row${showBench ? '' : ' no-bench'}${selectedManager === row.manager ? ' selected-row' : ''}`;
+      const avgColorClass = getAvgColorClass(row.avgScore);
+
+      const gkpDim = matchupsPosFilter === 'att' ? ' is-dimmed' : '';
+      const defDim = matchupsPosFilter === 'att' ? ' is-dimmed' : '';
+      const midDim = matchupsPosFilter === 'def' ? ' is-dimmed' : '';
+      const fwdDim = matchupsPosFilter === 'def' ? ' is-dimmed' : '';
+
+      const benchHtml = showBench
+        ? `
+          <div class="sm-pitch-bench">
+            <div class="sm-bench-header">Bench (${row.pitchBench.length})</div>
+            ${row.pitchBench.map(p => renderPitchCardHtml(p, row.manager, true)).join('')}
+          </div>
+        `
+        : '';
+
+      card.innerHTML = `
+        <div class="sm-pitch-sidebar">
+          <div class="sm-pitch-mgr-head">
+            <div class="sm-mgr-top">
+              <span class="mgr-color-dot" style="background-color: ${row.color};"></span>
+              <span class="sm-mgr-name">${escapeHtmlAttr(row.manager)}</span>
+            </div>
+            <span class="sm-pitch-mgr-team">${escapeHtmlAttr(row.team || '—')}</span>
+          </div>
+          <div class="sm-pitch-metrics">
+            <span class="fdr-avg-pill ${avgColorClass}">${row.avgScore.toFixed(2)}</span>
+            <span class="sm-rank-tag">#${row.easeRank}</span>
+            <span class="sm-pitch-formation">${row.formation}</span>
+          </div>
+          <div class="sm-pitch-counts">
             <span class="sm-count-good">${row.goodPlayers.length} Good</span>
             <span>·</span>
             <span class="sm-count-poor">${row.poorPlayers.length} Poor</span>
           </div>
         </div>
-      </td>
-      <td class="sticky-col-2">
-        <div class="sm-avg-wrap">
-          <span class="fdr-avg-pill ${avgColorClass}">${row.avgScore.toFixed(2)}</span>
-          <span class="sm-rank-tag">#${row.easeRank}</span>
+        <div class="sm-pitch-field">
+          <div class="sm-pitch-center-circle"></div>
+          <div class="sm-pitch-box-left"></div>
+          <div class="sm-pitch-box-right"></div>
+          <div class="sm-pitch-zone${gkpDim}">
+            <span class="sm-zone-label">GKP</span>
+            ${row.pitchStarters.GKP.map(p => renderPitchCardHtml(p, row.manager, false)).join('')}
+          </div>
+          <div class="sm-pitch-zone${defDim}">
+            <span class="sm-zone-label">DEF</span>
+            ${row.pitchStarters.DEF.map(p => renderPitchCardHtml(p, row.manager, false)).join('')}
+          </div>
+          <div class="sm-pitch-zone${midDim}">
+            <span class="sm-zone-label">MID</span>
+            ${row.pitchStarters.MID.map(p => renderPitchCardHtml(p, row.manager, false)).join('')}
+          </div>
+          <div class="sm-pitch-zone${fwdDim}">
+            <span class="sm-zone-label">FWD</span>
+            ${row.pitchStarters.FWD.map(p => renderPitchCardHtml(p, row.manager, false)).join('')}
+          </div>
         </div>
-      </td>
-      <td>${renderPillsHtml(row.goodPlayers, row.manager)}</td>
-      <td>${renderPillsHtml(row.modPlayers, row.manager)}</td>
-      <td>${renderPillsHtml(row.poorPlayers, row.manager)}</td>
-    `;
+        ${benchHtml}
+      `;
 
-    tr.addEventListener('click', () => {
-      selectManager(row.manager);
+      card.addEventListener('click', () => {
+        selectManager(row.manager);
+      });
+
+      elSquadPitchList.appendChild(card);
     });
+  }
 
-    elSquadMatchupsBody.appendChild(tr);
-  });
+  // ---- RENDER MODE B: GOOD / MODERATE / POOR TIER GRID ----
+  if (!isPitchLayout && elSquadMatchupsBody) {
+    function renderPillsHtml(players, managerName) {
+      if (!players || players.length === 0) {
+        return '<span class="sm-empty-tier">None</span>';
+      }
+      return `<div class="sm-pills-wrap">${players.map(p => {
+        const capTag = p.isCaptain ? '<span class="sm-cap">(C)</span>' : (p.isVice ? '<span class="sm-cap">(VC)</span>' : '');
+        const oppLabel = isSingleGw
+          ? `${p.singleOpp} #${Math.round(p.avgScore)}`
+          : `#${p.avgScore.toFixed(1)}`;
+        const hitClass = isPlayerSearchHit(p) ? ' is-match-highlight' : '';
+        return `
+          <span class="sm-player-pill sm-fixture-trigger ${p.fdrClass}${p.isBench ? ' is-bench' : ''}${hitClass}"
+                ${buildPlayerTooltipAttrs(p, managerName)}>
+            <span class="sm-pos">${escapeHtmlAttr(p.pos)}</span>
+            <span class="sm-pname">${escapeHtmlAttr(p.name)}</span>
+            ${capTag}
+            <span class="sm-opp">${escapeHtmlAttr(oppLabel)}</span>
+          </span>
+        `;
+      }).join('')}</div>`;
+    }
+
+    filteredRows.forEach(row => {
+      const tr = document.createElement('tr');
+      tr.className = `sm-row${selectedManager === row.manager ? ' selected-row' : ''}`;
+      const avgColorClass = getAvgColorClass(row.avgScore);
+
+      tr.innerHTML = `
+        <td class="sticky-col">
+          <div class="sm-mgr-cell">
+            <div class="sm-mgr-top">
+              <span class="mgr-color-dot" style="background-color: ${row.color};"></span>
+              <span class="sm-mgr-name">${escapeHtmlAttr(row.manager)}</span>
+            </div>
+            <div class="sm-mgr-sub">
+              <span class="sm-count-good">${row.goodPlayers.length} Good</span>
+              <span>·</span>
+              <span class="sm-count-poor">${row.poorPlayers.length} Poor</span>
+            </div>
+          </div>
+        </td>
+        <td class="sticky-col-2">
+          <div class="sm-avg-wrap">
+            <span class="fdr-avg-pill ${avgColorClass}">${row.avgScore.toFixed(2)}</span>
+            <span class="sm-rank-tag">#${row.easeRank}</span>
+          </div>
+        </td>
+        <td>${renderPillsHtml(row.goodPlayers, row.manager)}</td>
+        <td>${renderPillsHtml(row.modPlayers, row.manager)}</td>
+        <td>${renderPillsHtml(row.poorPlayers, row.manager)}</td>
+      `;
+
+      tr.addEventListener('click', () => {
+        selectManager(row.manager);
+      });
+
+      elSquadMatchupsBody.appendChild(tr);
+    });
+  }
 
   attachSquadMatchupTooltipListeners();
 }
 
 /**
- * Attach floating tooltip listeners to player matchup pills in Panel 4
+ * Attach floating 5-GW fixture tooltip listeners to player cards & pills in Panel 4
  */
 function attachSquadMatchupTooltipListeners() {
-  if (!elSquadMatchupsBody || !elTooltip) return;
-  const pills = elSquadMatchupsBody.querySelectorAll('.sm-player-pill');
-  pills.forEach(pill => {
-    pill.addEventListener('mouseenter', (e) => {
-      const player = pill.dataset.player || '';
-      const pos = pill.dataset.pos || '';
-      const club = pill.dataset.club || '';
-      const manager = pill.dataset.manager || '';
-      const isBench = pill.dataset.bench === '1';
-      const role = pill.dataset.role || '';
-      const horizon = pill.dataset.horizon || '';
-      const basis = pill.dataset.basis || '';
-      const score = pill.dataset.score || '—';
-      const linesRaw = pill.dataset.lines || '';
-      const lines = linesRaw ? linesRaw.split('|') : [];
+  if (!elTooltip) return;
+  const containers = [elSquadPitchList, elSquadMatchupsBody].filter(Boolean);
+  containers.forEach(container => {
+    const triggers = container.querySelectorAll('.sm-fixture-trigger');
+    triggers.forEach(el => {
+      el.addEventListener('mouseenter', (e) => {
+        const player = el.dataset.player || '';
+        const pos = el.dataset.pos || '';
+        const club = el.dataset.club || '';
+        const manager = el.dataset.manager || '';
+        const isBench = el.dataset.bench === '1';
+        const role = el.dataset.role || '';
+        const horizon = el.dataset.horizon || '';
+        const basis = el.dataset.basis || '';
+        const score = el.dataset.score || '—';
 
-      const statusBits = [isBench ? 'Bench' : 'Starter'];
-      if (role) statusBits.push(role);
-      const linesHtml = lines.length > 0
-        ? `<br><span style="font-size: 0.69rem; color: var(--text-secondary);">${lines.map(escapeHtmlAttr).join('<br>')}</span>`
-        : '';
+        let fixtures = [];
+        try {
+          fixtures = JSON.parse(el.dataset.fixtures || '[]');
+        } catch (_) {
+          fixtures = [];
+        }
 
-      elTooltip.innerHTML = `
-        <strong>${escapeHtmlAttr(player)} (${escapeHtmlAttr(pos)} · ${escapeHtmlAttr(club)})</strong><br>
-        <span style="font-size: 0.70rem; color: var(--accent-blue);">${escapeHtmlAttr(manager)} · ${escapeHtmlAttr(statusBits.join(' · '))}</span><br>
-        <span style="font-size: 0.72rem; color: var(--accent-gold); font-weight: 700;">${escapeHtmlAttr(horizon)} ${escapeHtmlAttr(basis)}: #${escapeHtmlAttr(score)}</span>
-        ${linesHtml}
-      `;
-      elTooltip.classList.remove('hidden');
-      positionFdrTooltip(e);
-    });
+        const statusBits = [isBench ? 'Bench' : 'Starter'];
+        if (role) statusBits.push(role);
 
-    pill.addEventListener('mouseleave', () => {
-      elTooltip.classList.add('hidden');
+        const fixturesHtml = fixtures.length > 0
+          ? `<div class="tooltip-fixtures-list">${fixtures.map(f => `
+              <div class="tooltip-fixture-row${f.inHorizon ? ' is-active-gw' : ''}">
+                <span class="tooltip-fix-gw">GW ${escapeHtmlAttr(f.gw)}</span>
+                <span class="tooltip-fix-opp">${escapeHtmlAttr(f.opp)} (${escapeHtmlAttr(f.venue)})</span>
+                <span class="tooltip-fix-badge ${escapeHtmlAttr(f.fdrClass)}">${escapeHtmlAttr(f.metricTag)}</span>
+                ${f.statStr ? `<span class="tooltip-fix-stat">${escapeHtmlAttr(f.statStr)}</span>` : ''}
+              </div>
+            `).join('')}</div>`
+          : '';
+
+        elTooltip.innerHTML = `
+          <strong>${escapeHtmlAttr(player)} (${escapeHtmlAttr(pos)} · ${escapeHtmlAttr(club)})</strong><br>
+          <span style="font-size: 0.70rem; color: var(--accent-blue);">${escapeHtmlAttr(manager)} · ${escapeHtmlAttr(statusBits.join(' · '))}</span><br>
+          <span style="font-size: 0.72rem; color: var(--accent-gold); font-weight: 700;">${escapeHtmlAttr(horizon)} ${escapeHtmlAttr(basis)}: #${escapeHtmlAttr(score)}</span>
+          ${fixturesHtml}
+        `;
+        elTooltip.classList.remove('hidden');
+        positionFdrTooltip(e);
+      });
+
+      el.addEventListener('mouseleave', () => {
+        elTooltip.classList.add('hidden');
+      });
     });
   });
 }
+
 

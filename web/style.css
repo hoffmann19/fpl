@@ -2107,6 +2107,360 @@ html, body {
   border-left: 1px solid rgba(0, 0, 0, 0.22);
 }
 
+.squad-matchups-container.hidden,
+.squad-pitch-list.hidden {
+  display: none;
+}
+
+/* ==========================================================================
+   HORIZONTAL PITCH VIEW (FIELD PER MANAGER)
+   ========================================================================== */
+
+.squad-pitch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.sm-pitch-row {
+  display: grid;
+  grid-template-columns: 196px minmax(580px, 1fr) 172px;
+  background: #0d1526;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  min-width: 948px;
+}
+
+.sm-pitch-row.no-bench {
+  grid-template-columns: 196px minmax(580px, 1fr);
+  min-width: 776px;
+}
+
+.sm-pitch-row:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.sm-pitch-row.selected-row {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 1px var(--accent-blue), 0 6px 20px rgba(56, 189, 248, 0.18);
+}
+
+.sm-pitch-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  background: linear-gradient(180deg, rgba(19, 28, 49, 0.96), rgba(13, 21, 38, 0.98));
+  border-right: 1px solid var(--border-subtle);
+}
+
+.sm-pitch-mgr-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sm-pitch-mgr-team {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  padding-left: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-pitch-metrics {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sm-pitch-formation {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--accent-mint);
+  background: rgba(0, 255, 135, 0.1);
+  border: 1px solid rgba(0, 255, 135, 0.25);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.sm-pitch-counts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+/* Horizontal Soccer Field */
+.sm-pitch-field {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.85fr 1.05fr 1.15fr 0.95fr;
+  align-items: stretch;
+  padding: 10px 12px;
+  min-height: 176px;
+  background:
+    /* Subtle mowed vertical pitch stripes */
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 48px,
+      rgba(0, 0, 0, 0.03) 48px,
+      rgba(0, 0, 0, 0.03) 96px
+    ),
+    radial-gradient(ellipse at 50% 50%, #144d33 0%, #0d3a26 62%, #0a2d1e 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+/* Pitch Markings: Outer touchline & halfway line */
+.sm-pitch-field::before {
+  content: '';
+  position: absolute;
+  inset: 7px 9px;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+/* Center circle & halfway line */
+.sm-pitch-field::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 50%;
+  width: 1.5px;
+  background: rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.sm-pitch-center-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sm-pitch-box-left {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 58px;
+  height: 108px;
+  transform: translateY(-50%);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-left: none;
+  pointer-events: none;
+}
+
+.sm-pitch-box-right {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  width: 58px;
+  height: 108px;
+  transform: translateY(-50%);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-right: none;
+  pointer-events: none;
+}
+
+.sm-pitch-zone {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 5px;
+}
+
+.sm-pitch-zone.is-dimmed {
+  opacity: 0.25;
+}
+
+.sm-zone-label {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.42);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* Player Matchup Card on Horizontal Pitch */
+.sm-pitch-card {
+  width: 100%;
+  max-width: 148px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+}
+
+.sm-pitch-card:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.55);
+  z-index: 5;
+}
+
+.sm-pitch-card.is-match-highlight {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 1px;
+}
+
+.sm-pitch-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.sm-pitch-player-name {
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-pitch-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+.sm-pitch-club {
+  background: rgba(0, 0, 0, 0.22);
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 0.58rem;
+}
+
+/* Bench Strip on Right Side of Pitch */
+.sm-pitch-bench {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 10px 8px;
+  background: rgba(11, 18, 33, 0.92);
+}
+
+.sm-bench-header {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 1px;
+}
+
+.sm-pitch-bench .sm-pitch-card {
+  max-width: none;
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.42);
+  opacity: 0.86;
+  padding: 3px 6px;
+}
+
+.sm-pitch-bench .sm-pitch-card:hover {
+  opacity: 1;
+}
+
+/* Rich Multi-Fixture Hover Tooltip Rows */
+.tooltip-fixtures-list {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tooltip-fixture-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.tooltip-fixture-row.is-active-gw {
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--text-primary);
+}
+
+.tooltip-fix-gw {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  min-width: 38px;
+  color: var(--text-secondary);
+}
+
+.tooltip-fixture-row.is-active-gw .tooltip-fix-gw {
+  color: var(--accent-blue);
+}
+
+.tooltip-fix-opp {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  min-width: 58px;
+  color: var(--text-primary);
+}
+
+.tooltip-fix-badge {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  min-width: 54px;
+  text-align: center;
+}
+
+.tooltip-fix-stat {
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+}
+
 /* ==========================================================================
    RESPONSIVE LAYOUT FOR SMALLER SCREENS
    ========================================================================== */
