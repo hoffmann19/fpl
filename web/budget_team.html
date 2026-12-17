@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FPL: Blue Square · Best Budget Pick Team</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-body: #0a0e17;
+      --bg-panel: #111827;
+      --bg-panel-header: #151d30;
+      --bg-surface: #1a233a;
+      --bg-surface-hover: #222d4a;
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+
+      --accent-mint: #00ff87;
+      --accent-blue: #38bdf8;
+      --accent-purple: #a78bfa;
+      --accent-gold: #f59e0b;
+      --accent-red: #f43f5e;
+      --accent-green: #10b981;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'Space Grotesk', -apple-system, monospace;
+
+      --fdr-1: #15803d; --fdr-1-text: #ffffff;
+      --fdr-2: #00ff87; --fdr-2-text: #06281b;
+      --fdr-3: #64748b; --fdr-3-text: #f8fafc;
+      --fdr-4: #f43f5e; --fdr-4-text: #ffffff;
+      --fdr-5: #881337; --fdr-5-text: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== TOP NAVIGATION ===== */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 60px;
+      padding: 10px 20px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      margin-right: 4px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-mint) 0%, #0284c7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0b0f19;
+      font-size: 1rem;
+      box-shadow: 0 0 14px rgba(0, 255, 135, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--accent-mint);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-blue);
+    }
+
+    .nav-pill.active {
+      background: rgba(0, 255, 135, 0.12);
+      border-color: rgba(0, 255, 135, 0.4);
+      color: var(--accent-mint);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: rgba(0, 255, 135, 0.1);
+      border: 1px solid rgba(0, 255, 135, 0.25);
+      color: var(--accent-mint);
+      font-family: var(--font-mono);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+      box-shadow: 0 0 8px var(--accent-mint);
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    .page-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ===== KPI STRIP ===== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--kpi-accent, var(--accent-mint));
+    }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-secondary);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-accent-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--kpi-accent, var(--accent-mint));
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    /* ===== PANELS ===== */
+    .card-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 13px 16px;
+      background: var(--bg-panel-header);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .panel-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-subtitle {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .panel-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== CONTROLS ===== */
+    .controls-bar {
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .preset-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .pill-btn.active {
+      background: rgba(0, 255, 135, 0.14);
+      border-color: var(--accent-mint);
+      color: var(--accent-mint);
+    }
+
+    .opt-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .opt-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .opt-select {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .opt-select option {
+      background: var(--bg-panel);
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-main);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-action:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-mint);
+    }
+
+    .advanced-caps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .advanced-caps.collapsed {
+      display: none;
+    }
+
+    .cap-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .cap-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .cap-val {
+      font-family: var(--font-mono);
+      color: var(--accent-mint);
+    }
+
+    .cap-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-mint);
+      cursor: pointer;
+    }
+
+    /* ===== PITCH + INSPECTOR LAYOUT ===== */
+    .pitch-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Tactical Pitch */
+    .pitch-stage {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(0, 255, 135, 0.12), transparent 65%),
+        repeating-linear-gradient(
+          180deg,
+          rgba(16, 185, 129, 0.09) 0px,
+          rgba(16, 185, 129, 0.09) 62px,
+          rgba(16, 185, 129, 0.04) 62px,
+          rgba(16, 185, 129, 0.04) 124px
+        ),
+        #0b1a16;
+      border: 1px solid rgba(0, 255, 135, 0.22);
+      border-radius: 14px;
+      padding: 16px 12px 14px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pitch-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .formation-badge {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 255, 135, 0.16);
+      border: 1px solid rgba(0, 255, 135, 0.35);
+      color: var(--accent-mint);
+    }
+
+    .pitch-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 6px 0;
+    }
+
+    .pitch-row {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .p-card {
+      flex: 1 1 0;
+      max-width: 148px;
+      min-width: 0;
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 10px;
+      padding: 8px 6px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      position: relative;
+      text-align: center;
+    }
+
+    .p-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-mint);
+    }
+
+    .p-card.selected {
+      border-color: var(--accent-mint);
+      box-shadow: 0 0 0 2px rgba(0, 255, 135, 0.28);
+      background: rgba(20, 34, 52, 0.98);
+    }
+
+    .p-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 800;
+    }
+
+    .p-club {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-blue);
+    }
+
+    .p-price {
+      color: var(--accent-mint);
+    }
+
+    .cap-badge {
+      position: absolute;
+      top: -7px;
+      right: -5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      color: #0b0f19;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .cap-badge.vc {
+      background: #cbd5e1;
+    }
+
+    .p-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .p-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--text-secondary);
+      width: 100%;
+    }
+
+    .p-stats strong {
+      color: var(--text-primary);
+    }
+
+    .p-bottom {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-top: 1px;
+    }
+
+    .fx-chip {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .fx-1 { background: var(--fdr-1); color: var(--fdr-1-text); }
+    .fx-2 { background: var(--fdr-2); color: var(--fdr-2-text); }
+    .fx-3 { background: var(--fdr-3); color: var(--fdr-3-text); }
+    .fx-4 { background: var(--fdr-4); color: var(--fdr-4-text); }
+    .fx-5 { background: var(--fdr-5); color: var(--fdr-5-text); }
+
+    .diff-tag {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 4px;
+      border-radius: 4px;
+      background: rgba(0, 255, 135, 0.16);
+      color: var(--accent-mint);
+    }
+
+    .own-tag {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 4px;
+      border-radius: 4px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-secondary);
+    }
+
+    /* Bench Bar */
+    .bench-wrap {
+      background: rgba(10, 14, 23, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 8px;
+    }
+
+    .bench-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+
+    /* ===== INSPECTOR PANEL ===== */
+    .inspector-body {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .insp-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .insp-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .insp-meta {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .insp-score-box {
+      text-align: right;
+    }
+
+    .insp-score {
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent-mint);
+      line-height: 1;
+    }
+
+    .insp-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mini-stat {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .mini-stat-lbl {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .mini-stat-val {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .spark-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 54px;
+      padding: 6px 8px;
+      background: var(--bg-surface);
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .spark-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 2px;
+    }
+
+    .spark-bar {
+      width: 100%;
+      max-width: 28px;
+      border-radius: 4px 4px 0 0;
+      background: var(--accent-mint);
+      min-height: 3px;
+    }
+
+    .spark-val {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .spark-gw {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--text-muted);
+    }
+
+    .alt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .alt-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+    }
+
+    .btn-swap {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(0, 255, 135, 0.14);
+      border: 1px solid rgba(0, 255, 135, 0.35);
+      color: var(--accent-mint);
+      font-family: var(--font-main);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-swap:hover {
+      background: var(--accent-mint);
+      color: #06281b;
+    }
+
+    /* ===== POOL TABLE ===== */
+    .pool-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      background: #0e1424;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .search-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 6px 10px;
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      outline: none;
+      width: 170px;
+    }
+
+    .search-input:focus { border-color: var(--accent-blue); }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+
+    .pool-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 880px;
+    }
+
+    .pool-table thead th {
+      padding: 10px 10px;
+      text-align: left;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: #0e1424;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pool-table thead th.sorted { color: var(--accent-mint); }
+
+    .pool-table tbody tr {
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background 0.12s ease;
+    }
+
+    .pool-table tbody tr:hover {
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .pool-table td {
+      padding: 9px 10px;
+      vertical-align: middle;
+    }
+
+    .pos-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .pos-GKP { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .pos-DEF { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
+    .pos-MID { background: rgba(0, 255, 135, 0.16); color: #00ff87; }
+    .pos-FWD { background: rgba(244, 63, 94, 0.18); color: #fb7185; }
+
+    .squad-tag {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 4px;
+      margin-left: 5px;
+    }
+
+    .squad-xi { background: rgba(0, 255, 135, 0.16); color: var(--accent-mint); }
+    .squad-bench { background: rgba(167, 139, 250, 0.18); color: var(--accent-purple); }
+
+    .club-cap-note {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1050px) {
+      .pitch-layout { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .advanced-caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .page-container { padding: 10px 10px 36px; gap: 12px; }
+      .top-nav { padding: 10px 12px; }
+      .kpi-card { padding: 10px 11px; }
+      .kpi-val { font-size: 1.08rem; }
+      .pitch-stage { padding: 12px 6px 10px; gap: 10px; }
+      .pitch-row { gap: 4px; }
+      .p-card { padding: 6px 4px; border-radius: 8px; }
+      .p-name { font-size: 0.72rem; }
+      .p-stats { font-size: 0.62rem; gap: 3px; }
+      .p-card-top { font-size: 0.6rem; }
+      .fx-chip { font-size: 0.58rem; padding: 1px 3px; }
+      .diff-tag, .own-tag { font-size: 0.56rem; padding: 1px 3px; }
+      .advanced-caps { grid-template-columns: 1fr; }
+      .search-input { width: 135px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="top-nav">
+    <div class="nav-left">
+      <a class="brand" href="index.html">
+        <div class="brand-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div>
+          <div class="brand-title">FPL: Blue Square</div>
+          <div class="brand-sub">Best Budget Pick Team</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-pill" href="index.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <a class="nav-pill" href="power_rankings.html"><i class="fa-solid fa-ranking-star"></i> Power Rankings</a>
+        <a class="nav-pill active" href="budget_team.html"><i class="fa-solid fa-piggy-bank"></i> Budget Team</a>
+      </nav>
+    </div>
+
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      <span id="status-text">Loading live data…</span>
+    </div>
+  </header>
+
+  <main class="page-container">
+
+    <!-- KPI Summary Strip -->
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <!-- Strategy & Budget Controls -->
+    <section class="card-panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">
+            <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent-mint)"></i>
+            Budget Team Builder &amp; Strategy
+          </h2>
+          <div class="panel-subtitle">Valid 15-man FPL squad (2 GKP · 5 DEF · 5 MID · 3 FWD · max 3 per club) optimized for value, form &amp; fixtures</div>
+        </div>
+        <div class="panel-actions">
+          <button id="btn-toggle-caps" class="btn-action">
+            <i class="fa-solid fa-sliders"></i> <span>Price Caps</span>
+          </button>
+          <button id="btn-reset-squad" class="btn-action" title="Re-optimize squad from scratch">
+            <i class="fa-solid fa-rotate-left"></i> Auto-Pick
+          </button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="preset-row">
+          <div class="pill-group" id="strategy-pills">
+            <button class="pill-btn active" data-strategy="balanced">All-Round Value</button>
+            <button class="pill-btn" data-strategy="pure_value">Pure Pts / £m</button>
+            <button class="pill-btn" data-strategy="form_fix">Hot Form + Fixtures</button>
+            <button class="pill-btn" data-strategy="differentials">0-Owned Differentials</button>
+          </div>
+
+          <div class="opt-row">
+            <label class="opt-chip">
+              <span>Squad Budget</span>
+              <select id="opt-budget" class="opt-select">
+                <option value="72">£72.0m (Ultra)</option>
+                <option value="78">£78.0m (Tight)</option>
+                <option value="82" selected>£82.0m (Smart)</option>
+                <option value="90">£90.0m (Flex)</option>
+                <option value="100">£100.0m (Full)</option>
+              </select>
+            </label>
+            <label class="opt-chip" style="cursor:pointer;">
+              <input type="checkbox" id="opt-active-only" checked style="accent-color:var(--accent-mint);cursor:pointer;">
+              <span>Active L3 Only</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="advanced-caps collapsed" id="advanced-caps">
+          <div class="cap-box">
+            <div class="cap-head"><span>Max GKP Price</span><span class="cap-val" id="val-cap-GKP">£5.5m</span></div>
+            <input type="range" id="cap-GKP" min="4.5" max="6.5" step="0.1" value="5.5">
+          </div>
+          <div class="cap-box">
+            <div class="cap-head"><span>Max DEF Price</span><span class="cap-val" id="val-cap-DEF">£5.8m</span></div>
+            <input type="range" id="cap-DEF" min="4.3" max="8.5" step="0.1" value="5.8">
+          </div>
+          <div class="cap-box">
+            <div class="cap-head"><span>Max MID Price</span><span class="cap-val" id="val-cap-MID">£7.0m</span></div>
+            <input type="range" id="cap-MID" min="5.0" max="12.0" step="0.1" value="7.0">
+          </div>
+          <div class="cap-box">
+            <div class="cap-head"><span>Max FWD Price</span><span class="cap-val" id="val-cap-FWD">£7.2m</span></div>
+            <input type="range" id="cap-FWD" min="5.0" max="16.0" step="0.1" value="7.2">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pitch View + Player Inspector -->
+    <section class="pitch-layout">
+      <!-- Left: Tactical Pitch & Bench -->
+      <div class="pitch-stage">
+        <div class="pitch-topbar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="formation-badge" id="formation-label">Starting XI · 3-4-3</span>
+            <span style="font-size:0.74rem;color:var(--text-secondary);">Tap any player to inspect or swap</span>
+          </div>
+          <div class="club-cap-note" id="club-dist-summary"></div>
+        </div>
+
+        <div class="pitch-rows" id="pitch-rows"></div>
+
+        <div class="bench-wrap">
+          <div class="bench-label">
+            <span>Substitutes Bench</span>
+            <span id="bench-cost-lbl" style="font-family:var(--font-mono);"></span>
+          </div>
+          <div class="pitch-row" id="bench-row"></div>
+        </div>
+      </div>
+
+      <!-- Right: Selected Player Inspector & Swap Alternatives -->
+      <div class="card-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">
+              <i class="fa-solid fa-magnifying-glass-chart" style="color: var(--accent-blue)"></i>
+              Player Breakdown &amp; Alternatives
+            </h2>
+            <div class="panel-subtitle">Tap any card on the pitch to inspect form, fixtures &amp; swaps</div>
+          </div>
+        </div>
+        <div class="inspector-body" id="inspector-body"></div>
+      </div>
+    </section>
+
+    <!-- Full Best Budget Picks Pool Table -->
+    <section class="card-panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">
+            <i class="fa-solid fa-coins" style="color: var(--accent-gold)"></i>
+            Best Budget Picks Pool
+          </h2>
+          <div class="panel-subtitle">All qualifying Premier League value players ranked by Budget Pick Score (click column headers to sort)</div>
+        </div>
+        <div class="panel-actions">
+          <button id="btn-export-csv" class="btn-action"><i class="fa-solid fa-download"></i> CSV</button>
+        </div>
+      </div>
+
+      <div class="pool-toolbar">
+        <div class="pill-group" id="pos-filter-pills">
+          <button class="pill-btn active" data-pos="ALL">All</button>
+          <button class="pill-btn" data-pos="GKP">GKP</button>
+          <button class="pill-btn" data-pos="DEF">DEF</button>
+          <button class="pill-btn" data-pos="MID">MID</button>
+          <button class="pill-btn" data-pos="FWD">FWD</button>
+        </div>
+        <div class="opt-row">
+          <label class="opt-chip">
+            <span>Max £</span>
+            <select id="pool-max-price" class="opt-select">
+              <option value="99" selected>Pos Caps</option>
+              <option value="5.0">≤ £5.0m</option>
+              <option value="6.0">≤ £6.0m</option>
+              <option value="7.0">≤ £7.0m</option>
+              <option value="20.0">All Prices</option>
+            </select>
+          </label>
+          <label class="opt-chip">
+            <span>League Own</span>
+            <select id="pool-own-filter" class="opt-select">
+              <option value="all" selected>All</option>
+              <option value="0">0 Owned (Diffs)</option>
+              <option value="1">≤ 1 Owned</option>
+            </select>
+          </label>
+          <input type="text" id="pool-search" class="search-input" placeholder="Search player or club...">
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="pool-table">
+          <thead>
+            <tr>
+              <th data-psort="budgetScore" class="sorted">Score <span class="sort-ind">▼</span></th>
+              <th data-psort="name">Player <span class="sort-ind"></span></th>
+              <th data-psort="cost">Price <span class="sort-ind"></span></th>
+              <th data-psort="totalPoints">Pts <span class="sort-ind"></span></th>
+              <th data-psort="ppm">Pts / £m <span class="sort-ind"></span></th>
+              <th data-psort="l3Pts">Last 3W <span class="sort-ind"></span></th>
+              <th data-psort="form">Form <span class="sort-ind"></span></th>
+              <th data-psort="clubFixEase">Next 5 Fixtures <span class="sort-ind"></span></th>
+              <th data-psort="ownCount">League Own <span class="sort-ind"></span></th>
+              <th style="cursor:default;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="pool-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const STRATEGIES = {
+      balanced:      { label: 'All-Round Value',     wPpm: 0.35, wForm: 0.30, wFix: 0.25, wClub: 0.10, maxOwn: 99 },
+      pure_value:    { label: 'Pure Pts / £m',       wPpm: 0.65, wForm: 0.20, wFix: 0.15, wClub: 0.00, maxOwn: 99 },
+      form_fix:      { label: 'Hot Form + Fixtures', wPpm: 0.15, wForm: 0.45, wFix: 0.35, wClub: 0.05, maxOwn: 99 },
+      differentials: { label: '0-Owned Differentials', wPpm: 0.35, wForm: 0.30, wFix: 0.25, wClub: 0.10, maxOwn: 0 }
+    };
+
+    const FORMATIONS = [
+      [3, 4, 3], [3, 5, 2], [4, 4, 2], [4, 3, 3], [4, 5, 1], [5, 3, 2], [5, 4, 1]
+    ];
+
+    const state = {
+      raw: null,
+      curGw: 15,
+      upGw: 16,
+      totalManagers: 11,
+      clubs: {},
+      allPlayers: [],
+      strategy: 'balanced',
+      budgetCap: 82.0,
+      activeOnly: true,
+      posCaps: { GKP: 5.5, DEF: 5.8, MID: 7.0, FWD: 7.2 },
+      squad: [],          // 15 player objects
+      startingXI: [],     // 11 player objects
+      bench: [],          // 4 player objects
+      formation: '3-4-3',
+      captainId: null,
+      viceId: null,
+      selectedPlayerId: null,
+      // Pool table filters
+      poolPos: 'ALL',
+      poolMaxPrice: 99,
+      poolOwnFilter: 'all',
+      poolSearch: '',
+      poolSortKey: 'budgetScore',
+      poolSortAsc: false
+    };
+
+    function minMax(arr, v) {
+      if (!arr.length) return 50;
+      const lo = Math.min(...arr), hi = Math.max(...arr);
+      return hi === lo ? 50 : ((v - lo) / (hi - lo)) * 100;
+    }
+
+    function rankToFxClass(oppRank) {
+      if (oppRank >= 17) return 'fx-2';
+      if (oppRank >= 12) return 'fx-1';
+      if (oppRank >= 7)  return 'fx-3';
+      if (oppRank >= 4)  return 'fx-4';
+      return 'fx-5';
+    }
+
+    function computeClubPower(raw) {
+      const curGw = raw.current_gw || 15;
+      const upGw = raw.upcoming_gw || Math.min(38, curGw + 1);
+      const pls = raw.premier_league_standings || {};
+      const byGw = pls.by_gw || {};
+      const fdr = raw.team_fixtures_fdr || {};
+      const latestRows = byGw[String(curGw)] || [];
+      const rankMap = Object.fromEntries(latestRows.map(r => [r.team_short, r.position]));
+      const top6 = new Set(latestRows.filter(r => r.position <= 6).map(r => r.team_short));
+
+      const prev = {};
+      const gwStats = {};
+      latestRows.forEach(r => { gwStats[r.team_short] = {}; });
+
+      for (let g = 1; g <= curGw; g++) {
+        (byGw[String(g)] || []).forEach(r => {
+          const t = r.team_short;
+          const p = prev[t] || { played: 0, points: 0 };
+          const fx = (fdr[t] && fdr[t][String(g)]) || {};
+          gwStats[t][g] = {
+            played: r.played - p.played,
+            pts: r.points - p.points,
+            opp: fx.opponent_short
+          };
+          prev[t] = r;
+        });
+      }
+
+      const clubList = latestRows.map(r => {
+        const t = r.team_short;
+        let l3Pts = 0, l3P = 0;
+        for (let g = Math.max(1, curGw - 2); g <= curGw; g++) {
+          const m = gwStats[t][g];
+          if (m) { l3Pts += m.pts; l3P += m.played; }
+        }
+        const l3Ppg = l3P ? l3Pts / l3P : 0;
+
+        let t6Pts = 0, t6P = 0;
+        for (let g = 1; g <= curGw; g++) {
+          const m = gwStats[t][g];
+          if (m && m.played > 0 && top6.has(m.opp)) { t6Pts += m.pts; t6P += m.played; }
+        }
+        const t6Ppg = t6P ? t6Pts / t6P : 0;
+
+        const next5 = [];
+        for (let g = upGw; g < Math.min(39, upGw + 5); g++) {
+          const fx = fdr[t] && fdr[t][String(g)];
+          if (fx) {
+            next5.push({
+              gw: g,
+              opp: fx.opponent_short,
+              oppName: fx.opponent_name || fx.opponent_short,
+              venue: fx.venue,
+              fdr: fx.difficulty,
+              oppTableRank: rankMap[fx.opponent_short] || 10
+            });
+          }
+        }
+        const avgOppRank = next5.length
+          ? next5.reduce((s, x) => s + x.oppTableRank, 0) / next5.length
+          : 10.5;
+
+        return { short: t, name: r.team_name, pos: r.position, l3Ppg, t6Ppg, next5, avgOppRank };
+      });
+
+      const l3Arr = clubList.map(c => c.l3Ppg);
+      const t6Arr = clubList.map(c => c.t6Ppg);
+      const fxArr = clubList.map(c => c.avgOppRank);
+
+      clubList.forEach(c => {
+        c.sTable = ((20 - c.pos) / 19) * 100;
+        c.sForm  = minMax(l3Arr, c.l3Ppg);
+        c.sTop   = minMax(t6Arr, c.t6Ppg);
+        c.sFix   = minMax(fxArr, c.avgOppRank);
+        c.powerScore = 0.25 * (c.sTable + c.sForm + c.sTop + c.sFix);
+      });
+
+      clubList.sort((a, b) => (b.powerScore - a.powerScore) || (a.pos - b.pos));
+      clubList.forEach((c, i) => { c.powerRank = i + 1; });
+
+      const powerRankMap = Object.fromEntries(clubList.map(c => [c.short, c.powerRank]));
+      clubList.forEach(c => {
+        c.next5.forEach(fx => { fx.oppPowerRank = powerRankMap[fx.opp] || 10; });
+        c.avgOppPowerRank = c.next5.length
+          ? c.next5.reduce((s, x) => s + x.oppPowerRank, 0) / c.next5.length
+          : 10.5;
+      });
+
+      const pFxArr = clubList.map(c => c.avgOppPowerRank);
+      clubList.forEach(c => {
+        c.sFixPower = minMax(pFxArr, c.avgOppPowerRank);
+      });
+
+      return Object.fromEntries(clubList.map(c => [c.short, c]));
+    }
+
+    function buildPlayers(raw, clubs) {
+      const curGw = raw.current_gw || 15;
+      const gwData = (raw.gameweeks && raw.gameweeks[String(curGw)]) || {};
+      const lineups = gwData.lineups || {};
+      const mgrNames = Object.keys(lineups);
+      state.totalManagers = mgrNames.length || 11;
+
+      const ownersByName = {};
+      mgrNames.forEach(mgr => {
+        (lineups[mgr] || []).forEach(pl => {
+          const key = `${pl.name}__${pl.club}`;
+          if (!ownersByName[key]) ownersByName[key] = [];
+          ownersByName[key].push(mgr);
+        });
+      });
+
+      const list = Object.values(raw.players || {}).map(p => {
+        const gwPts = p.gw_points || {};
+        const l5List = [];
+        for (let g = Math.max(1, curGw - 4); g <= curGw; g++) {
+          l5List.push({ gw: g, pts: Number(gwPts[String(g)] || 0) });
+        }
+        const l3List = l5List.slice(-3);
+        const l3Pts = l3List.reduce((s, x) => s + x.pts, 0);
+        const l5Pts = l5List.reduce((s, x) => s + x.pts, 0);
+        const cost = Number(p.cost || 4.5);
+        const totalPoints = Number(p.total_points || 0);
+        const ppm = cost > 0 ? totalPoints / cost : 0;
+        const l3Ppm = cost > 0 ? l3Pts / cost : 0;
+        const club = clubs[p.team] || { powerScore: 50, powerRank: 10, sFixPower: 50, avgOppPowerRank: 10, next5: [] };
+        const owners = ownersByName[`${p.web_name}__${p.team}`] || [];
+
+        return {
+          id: p.id,
+          name: p.web_name,
+          team: p.team,
+          teamName: club.name || p.team,
+          pos: p.position,
+          cost,
+          totalPoints,
+          ppg: Number(p.points_per_game || 0),
+          form: Number(p.form || 0),
+          ppm,
+          l3Pts,
+          l5Pts,
+          l3Ppm,
+          l3List,
+          l5List,
+          owners,
+          ownCount: owners.length,
+          clubPower: club.powerScore,
+          clubPowerRank: club.powerRank,
+          clubFixScore: club.sFixPower,
+          clubFixEase: club.avgOppPowerRank,
+          next5: club.next5 || []
+        };
+      });
+
+      return list;
+    }
+
+    function scoreAllPlayers() {
+      const strat = STRATEGIES[state.strategy] || STRATEGIES.balanced;
+      ['GKP', 'DEF', 'MID', 'FWD'].forEach(pos => {
+        const sub = state.allPlayers.filter(p => p.pos === pos && p.totalPoints > 0);
+        const ppmArr = sub.map(p => p.ppm);
+        const formArr = sub.map(p => p.l3Ppm);
+        const fxArr = sub.map(p => p.clubFixScore);
+        const clubArr = sub.map(p => p.clubPower);
+
+        state.allPlayers.filter(p => p.pos === pos).forEach(p => {
+          if (p.totalPoints <= 0) {
+            p.sPpm = 0; p.sForm = 0; p.sFix = p.clubFixScore; p.sClub = p.clubPower;
+            p.budgetScore = 0;
+            return;
+          }
+          p.sPpm  = minMax(ppmArr, p.ppm);
+          p.sForm = minMax(formArr, p.l3Ppm);
+          p.sFix  = minMax(fxArr, p.clubFixScore);
+          p.sClub = minMax(clubArr, p.clubPower);
+          p.budgetScore =
+            strat.wPpm  * p.sPpm +
+            strat.wForm * p.sForm +
+            strat.wFix  * p.sFix +
+            strat.wClub * p.sClub;
+        });
+      });
+    }
+
+    function getEligiblePool(pos, relaxPrice = false) {
+      const strat = STRATEGIES[state.strategy] || STRATEGIES.balanced;
+      const cap = relaxPrice ? 99 : state.posCaps[pos];
+      return state.allPlayers.filter(p => {
+        if (p.pos !== pos) return false;
+        if (p.cost > cap + 0.001) return false;
+        if (p.ownCount > strat.maxOwn) return false;
+        if (state.activeOnly && p.l3Pts <= 0 && p.totalPoints > 0) return false;
+        return p.totalPoints >= 10;
+      }).sort((a, b) => (b.budgetScore - a.budgetScore) || (b.ppm - a.ppm));
+    }
+
+    function optimizeSquad() {
+      const need = { GKP: 2, DEF: 5, MID: 5, FWD: 3 };
+      const pools = {};
+      ['GKP', 'DEF', 'MID', 'FWD'].forEach(pos => {
+        let p = getEligiblePool(pos, false);
+        if (p.length < need[pos] * 2) p = getEligiblePool(pos, true);
+        if (p.length < need[pos]) {
+          p = state.allPlayers.filter(x => x.pos === pos).sort((a, b) => b.budgetScore - a.budgetScore);
+        }
+        pools[pos] = p;
+      });
+
+      // Step 1: Greedy pick highest budgetScore respecting max 3 per club
+      const squad = [];
+      const clubCount = {};
+      const pickOrder = ['GKP', 'DEF', 'MID', 'FWD'];
+      pickOrder.forEach(pos => {
+        for (const p of pools[pos]) {
+          if (squad.filter(x => x.pos === pos).length >= need[pos]) break;
+          if ((clubCount[p.team] || 0) >= 3) continue;
+          squad.push(p);
+          clubCount[p.team] = (clubCount[p.team] || 0) + 1;
+        }
+      });
+
+      // Step 2: Enforce total budget cap cleanly via best score-loss-per-£m-saved swaps
+      const totalCost = () => squad.reduce((s, p) => s + p.cost, 0);
+      const inSquadIds = () => new Set(squad.map(p => p.id));
+
+      let guard = 0;
+      while (totalCost() > state.budgetCap + 0.001 && guard < 40) {
+        guard++;
+        const usedIds = inSquadIds();
+        let bestSwap = null;
+        let bestPenalty = Infinity;
+
+        for (let i = 0; i < squad.length; i++) {
+          const cur = squad[i];
+          const cands = pools[cur.pos].filter(cand => {
+            if (usedIds.has(cand.id)) return false;
+            if (cand.cost >= cur.cost - 0.05) return false;
+            const nextClubCnt = (clubCount[cand.team] || 0) + (cand.team === cur.team ? 0 : 1);
+            return nextClubCnt <= 3;
+          });
+
+          for (const cand of cands) {
+            const saved = cur.cost - cand.cost;
+            const loss = Math.max(0.01, cur.budgetScore - cand.budgetScore);
+            const penalty = loss / saved;
+            if (penalty < bestPenalty) {
+              bestPenalty = penalty;
+              bestSwap = { idx: i, cur, cand };
+            }
+          }
+        }
+
+        if (!bestSwap) break;
+        clubCount[bestSwap.cur.team]--;
+        clubCount[bestSwap.cand.team] = (clubCount[bestSwap.cand.team] || 0) + 1;
+        squad[bestSwap.idx] = bestSwap.cand;
+      }
+
+      // Step 3: Local upgrade pass if spare budget allows strictly higher score within cap
+      guard = 0;
+      while (guard < 25) {
+        guard++;
+        const spare = state.budgetCap - totalCost();
+        const usedIds = inSquadIds();
+        let bestUpgrade = null;
+        let bestGain = 0.05;
+
+        for (let i = 0; i < squad.length; i++) {
+          const cur = squad[i];
+          for (const cand of pools[cur.pos]) {
+            if (usedIds.has(cand.id)) continue;
+            if (cand.cost - cur.cost > spare + 0.001) continue;
+            const nextClubCnt = (clubCount[cand.team] || 0) + (cand.team === cur.team ? 0 : 1);
+            if (nextClubCnt > 3) continue;
+            const gain = cand.budgetScore - cur.budgetScore;
+            if (gain > bestGain) {
+              bestGain = gain;
+              bestUpgrade = { idx: i, cur, cand };
+            }
+          }
+        }
+        if (!bestUpgrade) break;
+        clubCount[bestUpgrade.cur.team]--;
+        clubCount[bestUpgrade.cand.team] = (clubCount[bestUpgrade.cand.team] || 0) + 1;
+        squad[bestUpgrade.idx] = bestUpgrade.cand;
+      }
+
+      state.squad = squad;
+      pickBestStartingXI();
+      if (!state.selectedPlayerId || !state.squad.some(p => p.id === state.selectedPlayerId)) {
+        state.selectedPlayerId = state.startingXI[0] ? state.startingXI[0].id : (state.squad[0] ? state.squad[0].id : null);
+      }
+    }
+
+    function pickBestStartingXI() {
+      const byPos = {
+        GKP: state.squad.filter(p => p.pos === 'GKP').sort((a, b) => b.budgetScore - a.budgetScore),
+        DEF: state.squad.filter(p => p.pos === 'DEF').sort((a, b) => b.budgetScore - a.budgetScore),
+        MID: state.squad.filter(p => p.pos === 'MID').sort((a, b) => b.budgetScore - a.budgetScore),
+        FWD: state.squad.filter(p => p.pos === 'FWD').sort((a, b) => b.budgetScore - a.budgetScore)
+      };
+
+      let bestForm = FORMATIONS[0];
+      let bestScore = -1;
+      let bestXI = [];
+
+      FORMATIONS.forEach(([d, m, f]) => {
+        if (byPos.GKP.length < 1 || byPos.DEF.length < d || byPos.MID.length < m || byPos.FWD.length < f) return;
+        const xi = [
+          byPos.GKP[0],
+          ...byPos.DEF.slice(0, d),
+          ...byPos.MID.slice(0, m),
+          ...byPos.FWD.slice(0, f)
+        ];
+        const sc = xi.reduce((s, p) => s + p.budgetScore, 0);
+        if (sc > bestScore) {
+          bestScore = sc;
+          bestForm = [d, m, f];
+          bestXI = xi;
+        }
+      });
+
+      const xiIds = new Set(bestXI.map(p => p.id));
+      const benchGk = byPos.GKP.filter(p => !xiIds.has(p.id));
+      const benchOut = state.squad.filter(p => p.pos !== 'GKP' && !xiIds.has(p.id))
+        .sort((a, b) => b.budgetScore - a.budgetScore);
+
+      state.startingXI = bestXI;
+      state.bench = [...benchGk, ...benchOut];
+      state.formation = bestForm.join('-');
+
+      // Captain & Vice-Captain from outfield (or top overall scorer)
+      const capSorted = [...bestXI].sort((a, b) => {
+        const ca = a.budgetScore + (a.pos === 'GKP' ? -10 : 0);
+        const cb = b.budgetScore + (b.pos === 'GKP' ? -10 : 0);
+        return cb - ca;
+      });
+      state.captainId = capSorted[0] ? capSorted[0].id : null;
+      state.viceId = capSorted[1] ? capSorted[1].id : null;
+    }
+
+    function swapPlayerIntoSquad(oldId, newId) {
+      const idx = state.squad.findIndex(p => p.id === oldId);
+      const nextP = state.allPlayers.find(p => p.id === newId);
+      if (idx === -1 || !nextP) return;
+
+      // Validate max 3 per club
+      const otherClubs = {};
+      state.squad.forEach((p, i) => {
+        if (i !== idx) otherClubs[p.team] = (otherClubs[p.team] || 0) + 1;
+      });
+      if ((otherClubs[nextP.team] || 0) >= 3) {
+        alert(`Cannot add ${nextP.name}: already have 3 players from ${nextP.team}.`);
+        return;
+      }
+
+      state.squad[idx] = nextP;
+      pickBestStartingXI();
+      state.selectedPlayerId = nextP.id;
+      renderSquadViews();
+      renderPoolTable();
+    }
+
+    function renderAll() {
+      scoreAllPlayers();
+      optimizeSquad();
+      renderSquadViews();
+      renderPoolTable();
+    }
+
+    function renderSquadViews() {
+      renderKpis();
+      renderPitch();
+      renderInspector();
+    }
+
+    function renderKpis() {
+      const sqCost = state.squad.reduce((s, p) => s + p.cost, 0);
+      const itb = 100.0 - sqCost;
+      const sqPts = state.squad.reduce((s, p) => s + p.totalPoints, 0);
+      const xiPts = state.startingXI.reduce((s, p) => s + p.totalPoints, 0);
+      const xiCost = state.startingXI.reduce((s, p) => s + p.cost, 0);
+      const avgPpm = sqCost > 0 ? sqPts / sqCost : 0;
+      const xiL3 = state.startingXI.reduce((s, p) => s + p.l3Pts, 0);
+      const diffCount = state.squad.filter(p => p.ownCount === 0).length;
+
+      document.getElementById('kpi-grid').innerHTML = `
+        <div class="kpi-card" style="--kpi-accent: var(--accent-mint)">
+          <div class="kpi-label"><span>15-Man Squad Cost</span><i class="fa-solid fa-sterling-sign"></i></div>
+          <div class="kpi-val">
+            £${sqCost.toFixed(1)}m
+            <span class="kpi-accent-tag">${itb >= 0 ? `£${itb.toFixed(1)}m ITB` : `£${Math.abs(itb).toFixed(1)}m over`}</span>
+          </div>
+          <div class="kpi-sub">Starting XI: £${xiCost.toFixed(1)}m · Cap: £${state.budgetCap.toFixed(0)}m</div>
+        </div>
+
+        <div class="kpi-card" style="--kpi-accent: var(--accent-blue)">
+          <div class="kpi-label"><span>Season Points</span><i class="fa-solid fa-trophy"></i></div>
+          <div class="kpi-val">
+            ${sqPts}
+            <span class="kpi-accent-tag">XI: ${xiPts} pts</span>
+          </div>
+          <div class="kpi-sub">Avg ${(sqPts / 15).toFixed(1)} pts/player through GW ${state.curGw}</div>
+        </div>
+
+        <div class="kpi-card" style="--kpi-accent: var(--accent-gold)">
+          <div class="kpi-label"><span>Value Efficiency</span><i class="fa-solid fa-scale-balanced"></i></div>
+          <div class="kpi-val">
+            ${avgPpm.toFixed(2)}
+            <span class="kpi-accent-tag">pts / £m</span>
+          </div>
+          <div class="kpi-sub">${diffCount}/15 players are 0-owned Blue Square diffs</div>
+        </div>
+
+        <div class="kpi-card" style="--kpi-accent: var(--accent-purple)">
+          <div class="kpi-label"><span>Starting XI Form (L3)</span><i class="fa-solid fa-fire"></i></div>
+          <div class="kpi-val">
+            ${xiL3} pts
+            <span class="kpi-accent-tag">${(xiL3 / 3).toFixed(1)} / GW</span>
+          </div>
+          <div class="kpi-sub">Combined GW ${Math.max(1, state.curGw - 2)}–${state.curGw} output (excl. captain)</div>
+        </div>
+      `;
+    }
+
+    function renderPlayerCard(p) {
+      const sel = p.id === state.selectedPlayerId ? 'selected' : '';
+      const nx = p.next5[0];
+      const fxCls = nx ? rankToFxClass(nx.oppPowerRank) : 'fx-3';
+      const fxTxt = nx ? `${nx.opp}(${nx.venue})` : '—';
+      const capHtml = p.id === state.captainId
+        ? '<span class="cap-badge" title="Captain">C</span>'
+        : (p.id === state.viceId ? '<span class="cap-badge vc" title="Vice-Captain">V</span>' : '');
+      const ownHtml = p.ownCount === 0
+        ? '<span class="diff-tag" title="0% owned in Blue Square">DIFF</span>'
+        : `<span class="own-tag" title="Owned by ${p.ownCount}/${state.totalManagers} in Blue Square">${p.ownCount}/${state.totalManagers}</span>`;
+
+      return `
+        <div class="p-card ${sel}" data-pid="${p.id}">
+          ${capHtml}
+          <div class="p-card-top">
+            <span class="p-club">${p.team}</span>
+            <span class="p-price">£${p.cost.toFixed(1)}</span>
+          </div>
+          <div class="p-name" title="${p.name}">${p.name}</div>
+          <div class="p-stats">
+            <span><strong>${p.totalPoints}</strong>p</span>
+            <span>L3:<strong>${p.l3Pts}</strong></span>
+          </div>
+          <div class="p-bottom">
+            <span class="fx-chip ${fxCls}" title="${nx ? `GW${nx.gw} vs ${nx.oppName} (Power #${nx.oppPowerRank})` : ''}">${fxTxt}</span>
+            ${ownHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPitch() {
+      document.getElementById('formation-label').textContent = `Starting XI · ${state.formation}`;
+
+      const clubCounts = {};
+      state.squad.forEach(p => { clubCounts[p.team] = (clubCounts[p.team] || 0) + 1; });
+      const topClubs = Object.entries(clubCounts).sort((a, b) => b[1] - a[1]).slice(0, 5)
+        .map(([t, c]) => `<span style="font-family:var(--font-mono);padding:2px 6px;border-radius:4px;background:rgba(255,255,255,0.06);">${t}×${c}</span>`).join('');
+      document.getElementById('club-dist-summary').innerHTML = topClubs;
+
+      const byPos = {
+        GKP: state.startingXI.filter(p => p.pos === 'GKP'),
+        DEF: state.startingXI.filter(p => p.pos === 'DEF'),
+        MID: state.startingXI.filter(p => p.pos === 'MID'),
+        FWD: state.startingXI.filter(p => p.pos === 'FWD')
+      };
+
+      document.getElementById('pitch-rows').innerHTML = ['GKP', 'DEF', 'MID', 'FWD'].map(pos =>
+        `<div class="pitch-row">${byPos[pos].map(renderPlayerCard).join('')}</div>`
+      ).join('');
+
+      const benchCost = state.bench.reduce((s, p) => s + p.cost, 0);
+      const benchPts = state.bench.reduce((s, p) => s + p.totalPoints, 0);
+      document.getElementById('bench-cost-lbl').textContent = `£${benchCost.toFixed(1)}m · ${benchPts} pts`;
+      document.getElementById('bench-row').innerHTML = state.bench.map(renderPlayerCard).join('');
+
+      document.querySelectorAll('.p-card[data-pid]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.selectedPlayerId = Number(el.dataset.pid);
+          renderPitch();
+          renderInspector();
+        });
+      });
+    }
+
+    function renderInspector() {
+      const p = state.squad.find(x => x.id === state.selectedPlayerId) || state.startingXI[0];
+      if (!p) return;
+
+      const maxSpark = Math.max(6, ...p.l5List.map(x => x.pts));
+      const sparkHtml = p.l5List.map(x => {
+        const h = Math.max(8, Math.round((Math.max(0, x.pts) / maxSpark) * 100));
+        const col = x.pts >= 6 ? 'var(--accent-mint)' : (x.pts >= 3 ? 'var(--accent-blue)' : 'var(--text-muted)');
+        return `
+          <div class="spark-col">
+            <span class="spark-val">${x.pts}</span>
+            <div class="spark-bar" style="height:${h}%;background:${col};"></div>
+            <span class="spark-gw">W${x.gw}</span>
+          </div>
+        `;
+      }).join('');
+
+      const fxHtml = p.next5.map(f =>
+        `<span class="fx-chip ${rankToFxClass(f.oppPowerRank)}" style="font-size:0.72rem;padding:3px 6px;" title="GW${f.gw}: ${f.oppName} (${f.venue}) · Power #${f.oppPowerRank} · Table #${f.oppTableRank}">W${f.gw} ${f.opp}(${f.venue})</span>`
+      ).join('');
+
+      const ownersHtml = p.ownCount === 0
+        ? `<span style="color:var(--accent-mint);font-weight:700;">0/${state.totalManagers} owned — Pure Differential!</span>`
+        : `<span>Owned by <strong>${p.ownCount}/${state.totalManagers}</strong>: ${p.owners.join(', ')}</span>`;
+
+      // Top 5 alternatives in same position not currently in squad
+      const squadIds = new Set(state.squad.map(x => x.id));
+      const alts = getEligiblePool(p.pos, false)
+        .filter(x => !squadIds.has(x.id))
+        .slice(0, 5);
+
+      const altsHtml = alts.length ? alts.map(a => {
+        const diff = a.cost - p.cost;
+        const diffTxt = diff === 0 ? 'same £' : (diff > 0 ? `+£${diff.toFixed(1)}m` : `-£${Math.abs(diff).toFixed(1)}m`);
+        return `
+          <div class="alt-item">
+            <div>
+              <div style="font-weight:700;">${a.name} <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-blue);">${a.team}</span> <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-mint);">£${a.cost.toFixed(1)}m</span></div>
+              <div style="font-size:0.72rem;color:var(--text-secondary);font-family:var(--font-mono);">Score ${a.budgetScore.toFixed(1)} · ${a.totalPoints}p (${a.ppm.toFixed(1)}/£) · L3: ${a.l3Pts} · ${diffTxt}</div>
+            </div>
+            <button class="btn-swap" data-swap-in="${a.id}" data-swap-out="${p.id}">Swap In</button>
+          </div>
+        `;
+      }).join('') : `<div style="font-size:0.76rem;color:var(--text-muted);">No additional alternatives under current caps.</div>`;
+
+      document.getElementById('inspector-body').innerHTML = `
+        <div class="insp-hero">
+          <div>
+            <div style="display:flex;align-items:center;gap:7px;">
+              <span class="pos-pill pos-${p.pos}">${p.pos}</span>
+              <span class="insp-name">${p.name}</span>
+            </div>
+            <div class="insp-meta">${p.teamName} (Power #${p.clubPowerRank}) · £${p.cost.toFixed(1)}m</div>
+          </div>
+          <div class="insp-score-box">
+            <div class="insp-score">${p.budgetScore.toFixed(1)}</div>
+            <div style="font-size:0.66rem;color:var(--text-secondary);text-transform:uppercase;font-weight:700;">Budget Score</div>
+          </div>
+        </div>
+
+        <div class="insp-stats-grid">
+          <div class="mini-stat"><div class="mini-stat-lbl">Season Pts</div><div class="mini-stat-val">${p.totalPoints}</div></div>
+          <div class="mini-stat"><div class="mini-stat-lbl">Pts / £m</div><div class="mini-stat-val" style="color:var(--accent-mint)">${p.ppm.toFixed(1)}</div></div>
+          <div class="mini-stat"><div class="mini-stat-lbl">Last 3W</div><div class="mini-stat-val">${p.l3Pts}</div></div>
+          <div class="mini-stat"><div class="mini-stat-lbl">Form</div><div class="mini-stat-val">${p.form.toFixed(1)}</div></div>
+        </div>
+
+        <div>
+          <div style="font-size:0.72rem;text-transform:uppercase;color:var(--text-secondary);font-weight:700;margin-bottom:5px;">Last 5 Gameweeks Points</div>
+          <div class="spark-row">${sparkHtml}</div>
+        </div>
+
+        <div>
+          <div style="font-size:0.72rem;text-transform:uppercase;color:var(--text-secondary);font-weight:700;margin-bottom:5px;">Next 5 Fixtures (Avg Opp Power #${p.clubFixEase.toFixed(1)})</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">${fxHtml}</div>
+        </div>
+
+        <div style="font-size:0.76rem;color:var(--text-secondary);padding:8px 10px;background:var(--bg-surface);border-radius:8px;border:1px solid var(--border-subtle);">
+          <i class="fa-solid fa-users" style="margin-right:5px;color:var(--accent-blue);"></i>${ownersHtml}
+        </div>
+
+        <div>
+          <div style="font-size:0.72rem;text-transform:uppercase;color:var(--text-secondary);font-weight:700;margin-bottom:6px;">Top ${p.pos} Budget Alternatives</div>
+          <div class="alt-list">${altsHtml}</div>
+        </div>
+      `;
+
+      document.querySelectorAll('.btn-swap[data-swap-in]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          swapPlayerIntoSquad(Number(btn.dataset.swapOut), Number(btn.dataset.swapIn));
+        });
+      });
+    }
+
+    function renderPoolTable() {
+      const xiIds = new Set(state.startingXI.map(p => p.id));
+      const benchIds = new Set(state.bench.map(p => p.id));
+
+      document.querySelectorAll('.pool-table thead th[data-psort]').forEach(th => {
+        const active = th.dataset.psort === state.poolSortKey;
+        th.classList.toggle('sorted', active);
+        const ind = th.querySelector('.sort-ind');
+        if (ind) ind.textContent = active ? (state.poolSortAsc ? '▲' : '▼') : '';
+      });
+
+      let rows = state.allPlayers.filter(p => {
+        if (p.totalPoints < 10) return false;
+        if (state.activeOnly && p.l3Pts <= 0) return false;
+        if (state.poolPos !== 'ALL' && p.pos !== state.poolPos) return false;
+        if (state.poolMaxPrice === 99) {
+          if (p.cost > state.posCaps[p.pos] + 0.001) return false;
+        } else if (state.poolMaxPrice < 20) {
+          if (p.cost > state.poolMaxPrice + 0.001) return false;
+        }
+        if (state.poolOwnFilter === '0' && p.ownCount !== 0) return false;
+        if (state.poolOwnFilter === '1' && p.ownCount > 1) return false;
+        if (state.poolSearch) {
+          const q = state.poolSearch;
+          if (!p.name.toLowerCase().includes(q) && !p.team.toLowerCase().includes(q) && !p.teamName.toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+
+      rows.sort((a, b) => {
+        const k = state.poolSortKey;
+        const va = a[k], vb = b[k];
+        if (typeof va === 'string') return state.poolSortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        const d = state.poolSortAsc ? (va - vb) : (vb - va);
+        return d !== 0 ? d : (b.budgetScore - a.budgetScore);
+      });
+
+      const tbody = document.getElementById('pool-tbody');
+      const topRows = rows.slice(0, 60);
+      if (!topRows.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--text-muted);">No players match your current filters.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = topRows.map(p => {
+        const inXi = xiIds.has(p.id);
+        const inBench = benchIds.has(p.id);
+        const statusBadge = inXi
+          ? '<span class="squad-tag squad-xi">XI</span>'
+          : (inBench ? '<span class="squad-tag squad-bench">BENCH</span>' : '');
+        const fxChips = p.next5.slice(0, 5).map(f =>
+          `<span class="fx-chip ${rankToFxClass(f.oppPowerRank)}" title="GW${f.gw}: ${f.oppName} (${f.venue}) · Power #${f.oppPowerRank}">${f.opp}(${f.venue})</span>`
+        ).join(' ');
+        const ownBadge = p.ownCount === 0
+          ? `<span class="diff-tag">0/${state.totalManagers} DIFF</span>`
+          : `<span class="own-tag" title="${p.owners.join(', ')}">${p.ownCount}/${state.totalManagers}</span>`;
+
+        // Find weakest current squad player in same position to swap out
+        const samePosSquad = state.squad.filter(x => x.pos === p.pos).sort((a, b) => a.budgetScore - b.budgetScore);
+        const swapTarget = samePosSquad[0];
+        const actionHtml = (inXi || inBench)
+          ? `<span style="font-size:0.72rem;color:var(--accent-mint);font-weight:700;">In Squad</span>`
+          : (swapTarget ? `<button class="btn-swap" data-pool-add="${p.id}" data-pool-out="${swapTarget.id}" title="Replace ${swapTarget.name} (£${swapTarget.cost.toFixed(1)}m)">+ Add</button>` : '');
+
+        return `
+          <tr>
+            <td style="font-family:var(--font-mono);font-weight:800;color:var(--accent-mint);">${p.budgetScore.toFixed(1)}</td>
+            <td>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="pos-pill pos-${p.pos}">${p.pos}</span>
+                <div>
+                  <div style="font-weight:700;">${p.name}${statusBadge}</div>
+                  <div style="font-size:0.7rem;color:var(--text-secondary);font-family:var(--font-mono);">${p.team} · Power #${p.clubPowerRank}</div>
+                </div>
+              </div>
+            </td>
+            <td style="font-family:var(--font-mono);font-weight:700;">£${p.cost.toFixed(1)}m</td>
+            <td style="font-family:var(--font-mono);font-weight:700;">${p.totalPoints}</td>
+            <td style="font-family:var(--font-mono);font-weight:800;color:var(--accent-blue);">${p.ppm.toFixed(2)}</td>
+            <td>
+              <div style="font-family:var(--font-mono);font-weight:700;">${p.l3Pts} pts</div>
+              <div style="font-size:0.68rem;color:var(--text-secondary);font-family:var(--font-mono);">${p.l3List.map(x => x.pts).join(' · ')}</div>
+            </td>
+            <td style="font-family:var(--font-mono);">${p.form.toFixed(1)}</td>
+            <td><div style="display:flex;gap:3px;flex-wrap:wrap;">${fxChips}</div></td>
+            <td>${ownBadge}</td>
+            <td>${actionHtml}</td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.btn-swap[data-pool-add]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          swapPlayerIntoSquad(Number(btn.dataset.poolOut), Number(btn.dataset.poolAdd));
+        });
+      });
+    }
+
+    function exportCsv() {
+      const headers = ['Role', 'Pos', 'Player', 'Club', 'Cost_m', 'Budget_Score', 'Season_Pts', 'Pts_Per_m', 'L3_Pts', 'Form', 'League_Own', 'Next5_Avg_Opp_Power'];
+      const lines = [headers.join(',')];
+      const xiIds = new Set(state.startingXI.map(p => p.id));
+      [...state.startingXI, ...state.bench].forEach(p => {
+        const role = p.id === state.captainId ? 'CAPTAIN' : (p.id === state.viceId ? 'VICE' : (xiIds.has(p.id) ? 'XI' : 'BENCH'));
+        lines.push([
+          role, p.pos, `"${p.name}"`, p.team, p.cost.toFixed(1), p.budgetScore.toFixed(1),
+          p.totalPoints, p.ppm.toFixed(2), p.l3Pts, p.form.toFixed(1), p.ownCount, p.clubFixEase.toFixed(1)
+        ].join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `fpl_best_budget_team_gw${state.curGw}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('#strategy-pills .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.strategy = btn.dataset.strategy;
+          document.querySelectorAll('#strategy-pills .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderAll();
+        });
+      });
+
+      document.getElementById('opt-budget').addEventListener('change', e => {
+        state.budgetCap = Number(e.target.value);
+        renderAll();
+      });
+
+      document.getElementById('opt-active-only').addEventListener('change', e => {
+        state.activeOnly = e.target.checked;
+        renderAll();
+      });
+
+      ['GKP', 'DEF', 'MID', 'FWD'].forEach(pos => {
+        const el = document.getElementById('cap-' + pos);
+        el.addEventListener('input', e => {
+          state.posCaps[pos] = Number(e.target.value);
+          document.getElementById('val-cap-' + pos).textContent = `£${state.posCaps[pos].toFixed(1)}m`;
+          renderAll();
+        });
+      });
+
+      document.getElementById('btn-toggle-caps').addEventListener('click', () => {
+        document.getElementById('advanced-caps').classList.toggle('collapsed');
+      });
+
+      document.getElementById('btn-reset-squad').addEventListener('click', () => {
+        renderAll();
+      });
+
+      document.querySelectorAll('#pos-filter-pills .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.poolPos = btn.dataset.pos;
+          document.querySelectorAll('#pos-filter-pills .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderPoolTable();
+        });
+      });
+
+      document.getElementById('pool-max-price').addEventListener('change', e => {
+        state.poolMaxPrice = Number(e.target.value);
+        renderPoolTable();
+      });
+
+      document.getElementById('pool-own-filter').addEventListener('change', e => {
+        state.poolOwnFilter = e.target.value;
+        renderPoolTable();
+      });
+
+      document.getElementById('pool-search').addEventListener('input', e => {
+        state.poolSearch = e.target.value.trim().toLowerCase();
+        renderPoolTable();
+      });
+
+      document.querySelectorAll('.pool-table thead th[data-psort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const k = th.dataset.psort;
+          if (state.poolSortKey === k) state.poolSortAsc = !state.poolSortAsc;
+          else { state.poolSortKey = k; state.poolSortAsc = (k === 'name' || k === 'cost' || k === 'ownCount'); }
+          renderPoolTable();
+        });
+      });
+
+      document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('visualizer_data.json?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const raw = await res.json();
+        state.raw = raw;
+        state.curGw = raw.current_gw || 15;
+        state.upGw = raw.upcoming_gw || Math.min(38, state.curGw + 1);
+        state.clubs = computeClubPower(raw);
+        state.allPlayers = buildPlayers(raw, state.clubs);
+        document.getElementById('status-text').textContent =
+          `${raw.season || '2026/27'} · GW ${state.curGw} (Next: GW ${state.upGw})`;
+        bindEvents();
+        renderAll();
+      } catch (err) {
+        document.getElementById('status-text').textContent = 'Error loading visualizer_data.json';
+        console.error(err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
