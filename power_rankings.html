@@ -1221,6 +1221,93 @@
       display: none;
     }
 
+    /* ===== CLUB BUDGET VALUE SECTION ===== */
+    .val-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 120px;
+    }
+
+    .val-bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .val-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-mint));
+    }
+
+    .budget-player-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .bp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+
+    .bp-pill strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .bp-price {
+      font-family: var(--font-mono);
+      color: var(--accent-mint);
+      font-weight: 700;
+    }
+
+    .bp-pts {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+    }
+
+    .bv-drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+      padding: 14px 18px;
+    }
+
+    .bv-player-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pos-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .pos-GKP { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .pos-DEF { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
+    .pos-MID { background: rgba(0, 255, 135, 0.16); color: #00ff87; }
+    .pos-FWD { background: rgba(244, 63, 94, 0.18); color: #fb7185; }
+
     @media (max-width: 1100px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sliders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1259,6 +1346,12 @@
       </a>
       <a class="nav-link-pill" href="index.html">
         <i class="fa-solid fa-arrow-left"></i> Main Dashboard
+      </a>
+      <a class="nav-link-pill" href="#gw-fdr-section">
+        <i class="fa-solid fa-table-cells"></i> FDR by GW
+      </a>
+      <a class="nav-link-pill" href="#budget-value-section" style="border-color: rgba(0, 255, 135, 0.35); color: var(--accent-mint);">
+        <i class="fa-solid fa-coins"></i> Budget Value
       </a>
     </div>
 
@@ -1509,6 +1602,69 @@
       </div>
     </section>
 
+    <!-- Club Budget Value Rankings (Low-Price Performers by Club) -->
+    <section class="card-panel" id="budget-value-section">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <h2 class="panel-title">
+            <i class="fa-solid fa-coins" style="color: var(--accent-gold)"></i>
+            Club Budget Value Rankings (Low-Price Performers)
+          </h2>
+          <span class="panel-subtitle" id="bv-subtitle">Which clubs have cheap players overperforming their price · Click any club row to inspect all qualifying players</span>
+        </div>
+
+        <div class="panel-actions">
+          <div class="options-strip">
+            <div class="opt-group">
+              <span>Max Price:</span>
+              <select id="bv-max-price" class="opt-select">
+                <option value="5.0">≤ £5.0m</option>
+                <option value="5.5">≤ £5.5m</option>
+                <option value="6.0" selected>≤ £6.0m</option>
+                <option value="6.5">≤ £6.5m</option>
+                <option value="20.0">All Prices</option>
+              </select>
+            </div>
+            <div class="opt-group">
+              <span>Position:</span>
+              <select id="bv-pos" class="opt-select">
+                <option value="ALL" selected>All Pos</option>
+                <option value="GKP">GKP</option>
+                <option value="DEF">DEF</option>
+                <option value="MID">MID</option>
+                <option value="FWD">FWD</option>
+              </select>
+            </div>
+            <div class="opt-group">
+              <span>Rank By:</span>
+              <select id="bv-metric" class="opt-select">
+                <option value="season" selected>Season Pts / £m</option>
+                <option value="l3">Last 3W Pts / £m</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="pr-table" id="bv-table">
+          <thead>
+            <tr>
+              <th data-bvsort="valRank" class="sorted">Value Rank <span class="sort-ind">▲</span></th>
+              <th data-bvsort="name">Club <span class="sort-ind"></span></th>
+              <th data-bvsort="metricVal" id="th-bv-metric">Top-5 Avg Pts / £m <span class="sort-ind"></span></th>
+              <th data-bvsort="avgPrice">Avg Price <span class="sort-ind"></span></th>
+              <th data-bvsort="topPts">Top-5 Pts (L3) <span class="sort-ind"></span></th>
+              <th data-bvsort="gemCount">Bargains (≥10/£) <span class="sort-ind"></span></th>
+              <th style="cursor:default;">Top Low-Price Performers</th>
+              <th style="cursor:default;"></th>
+            </tr>
+          </thead>
+          <tbody id="bv-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- Bottom Row: Visual Power Rank vs Table Rank Chart + Methodology -->
     <section class="bottom-grid">
       <div class="card-panel">
@@ -1595,7 +1751,13 @@
       fdrGridSort: 'easiest',// 'easiest' | 'hardest' | 'power' | 'table'
       fdrSortGw: null,       // specific GW number clicked in header
       fdrSortGwAsc: false,   // false = easiest first (highest opp rank / lowest fdr)
-      histSortGw: null       // specific GW clicked in history header
+      histSortGw: null,      // specific GW clicked in history header
+      bvMaxPrice: 6.0,
+      bvPos: 'ALL',
+      bvMetric: 'season',    // 'season' | 'l3'
+      bvSortKey: 'valRank',
+      bvSortAsc: true,
+      bvExpandedTeam: null
     };
 
     function normalizeFromFullJson(raw) {
@@ -1631,6 +1793,23 @@
         recs[t] = [lr[t].def_rank, lr[t].att_rank, lr[t].def_label, lr[t].att_label];
       });
 
+      const players = Object.values(raw.players || {}).map(p => {
+        const gwp = p.gw_points || {};
+        let l3 = 0;
+        for (let g = Math.max(1, maxGw - 2); g <= maxGw; g++) {
+          l3 += Number(gwp[String(g)] || 0);
+        }
+        return {
+          name: p.web_name,
+          team: p.team,
+          pos: p.position,
+          cost: Number(p.cost || 0),
+          pts: Number(p.total_points || 0),
+          form: Number(p.form || 0),
+          l3
+        };
+      }).filter(p => p.cost > 0 && p.pts > 0);
+
       return {
         season: raw.season || '2026/27',
         current_gw: maxGw,
@@ -1639,7 +1818,8 @@
         teams,
         by_gw,
         fixtures,
-        recs
+        recs,
+        players
       };
     }
 
@@ -1744,6 +1924,7 @@
         state.search = e.target.value.trim().toLowerCase();
         renderTableOnly();
         renderGwFdrPanel();
+        renderBudgetValueSection();
       });
 
       document.querySelectorAll('.pr-table thead th[data-sort]').forEach(th => {
@@ -1802,6 +1983,31 @@
       btnToggleTuner.addEventListener('click', () => {
         tunerBody.classList.toggle('collapsed');
         syncTunerBtn();
+      });
+
+      document.getElementById('bv-max-price').addEventListener('change', e => {
+        state.bvMaxPrice = Number(e.target.value);
+        renderBudgetValueSection();
+      });
+      document.getElementById('bv-pos').addEventListener('change', e => {
+        state.bvPos = e.target.value;
+        renderBudgetValueSection();
+      });
+      document.getElementById('bv-metric').addEventListener('change', e => {
+        state.bvMetric = e.target.value;
+        renderBudgetValueSection();
+      });
+      document.querySelectorAll('#bv-table thead th[data-bvsort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const k = th.dataset.bvsort;
+          if (state.bvSortKey === k) {
+            state.bvSortAsc = !state.bvSortAsc;
+          } else {
+            state.bvSortKey = k;
+            state.bvSortAsc = (k === 'valRank' || k === 'name' || k === 'avgPrice');
+          }
+          renderBudgetValueSection();
+        });
       });
     }
 
@@ -2047,7 +2253,185 @@
       renderKpis(clubs);
       renderTableOnly();
       renderGwFdrPanel();
+      renderBudgetValueSection();
       renderChart(clubs);
+    }
+
+    function renderBudgetValueSection() {
+      const players = state.data.players || [];
+      const tbody = document.getElementById('bv-tbody');
+      if (!players.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:22px;color:var(--text-muted);">Player pricing data requires live visualizer_data.json.</td></tr>`;
+        return;
+      }
+
+      const maxPrice = state.bvMaxPrice;
+      const posFilter = state.bvPos;
+      const isL3 = state.bvMetric === 'l3';
+      const topK = posFilter === 'ALL' ? 5 : 3;
+
+      document.getElementById('th-bv-metric').innerHTML =
+        `Top-${topK} Avg ${isL3 ? 'L3' : 'Season'} Pts/£m <span class="sort-ind"></span>`;
+      const priceLabel = maxPrice >= 20 ? 'all prices' : `≤ £${maxPrice.toFixed(1)}m`;
+      const posLabel = posFilter === 'ALL' ? 'all positions' : posFilter;
+      document.getElementById('bv-subtitle').textContent =
+        `Ranking clubs by average ${isL3 ? 'Last 3W' : 'Season'} Pts / £m of their top ${topK} players (${priceLabel}, ${posLabel}) · Tap any club to expand`;
+
+      document.querySelectorAll('#bv-table thead th[data-bvsort]').forEach(th => {
+        const active = th.dataset.bvsort === state.bvSortKey;
+        th.classList.toggle('sorted', active);
+        const ind = th.querySelector('.sort-ind');
+        if (ind) ind.textContent = active ? (state.bvSortAsc ? '▲' : '▼') : '';
+      });
+
+      const byClub = {};
+      players.forEach(p => {
+        if (p.cost > maxPrice + 0.001) return;
+        if (posFilter !== 'ALL' && p.pos !== posFilter) return;
+        if (!byClub[p.team]) byClub[p.team] = [];
+        byClub[p.team].push({
+          ...p,
+          ppm: p.pts / p.cost,
+          l3Ppm: p.l3 / p.cost
+        });
+      });
+
+      let rows = state.lastComputed.map(c => {
+        const list = (byClub[c.short] || []).sort((a, b) =>
+          isL3 ? ((b.l3Ppm - a.l3Ppm) || (b.ppm - a.ppm)) : ((b.ppm - a.ppm) || (b.pts - a.pts))
+        );
+        const topSlice = list.slice(0, topK);
+        const metricVal = topSlice.length
+          ? topSlice.reduce((s, p) => s + (isL3 ? p.l3Ppm : p.ppm), 0) / topSlice.length
+          : 0;
+        const avgPrice = topSlice.length
+          ? topSlice.reduce((s, p) => s + p.cost, 0) / topSlice.length
+          : 0;
+        const topPts = topSlice.reduce((s, p) => s + p.pts, 0);
+        const topL3 = topSlice.reduce((s, p) => s + p.l3, 0);
+        const gemCount = list.filter(p => p.ppm >= 10.0).length;
+
+        return {
+          short: c.short,
+          name: c.name,
+          powerRank: c.powerRank,
+          tablePos: c.tablePos,
+          metricVal,
+          avgPrice,
+          topPts,
+          topL3,
+          gemCount,
+          topSlice,
+          allQualifying: list
+        };
+      });
+
+      rows.sort((a, b) => (b.metricVal - a.metricVal) || (b.gemCount - a.gemCount) || (a.powerRank - b.powerRank));
+      rows.forEach((r, i) => { r.valRank = i + 1; });
+
+      const maxMetric = Math.max(0.1, ...rows.map(r => r.metricVal));
+
+      if (state.search) {
+        rows = rows.filter(r =>
+          r.name.toLowerCase().includes(state.search) ||
+          r.short.toLowerCase().includes(state.search)
+        );
+      }
+
+      rows.sort((a, b) => {
+        const k = state.bvSortKey;
+        const va = a[k], vb = b[k];
+        if (typeof va === 'string') return state.bvSortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        const d = state.bvSortAsc ? (va - vb) : (vb - va);
+        return d !== 0 ? d : (a.valRank - b.valRank);
+      });
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:22px;color:var(--text-muted);">No clubs match "${state.search}".</td></tr>`;
+        return;
+      }
+
+      const out = [];
+      rows.forEach(r => {
+        const isExp = state.bvExpandedTeam === r.short;
+        const rkCls = r.valRank === 1 ? 'top-1' : (r.valRank === 2 ? 'top-2' : (r.valRank === 3 ? 'top-3' : (r.valRank === 4 ? 'top-4' : (r.valRank >= 18 ? 'bottom-3' : ''))));
+        const pct = Math.min(100, (r.metricVal / maxMetric) * 100);
+        const pills = r.topSlice.slice(0, 3).map(p =>
+          `<span class="bp-pill" title="${p.pos} · £${p.cost.toFixed(1)}m · ${p.pts} pts (${p.ppm.toFixed(1)}/£) · L3: ${p.l3} pts">
+             <strong>${p.name}</strong>
+             <span class="bp-price">£${p.cost.toFixed(1)}</span>
+             <span class="bp-pts">${isL3 ? `${p.l3} L3` : `${p.pts}p`}</span>
+           </span>`
+        ).join('') || `<span style="color:var(--text-muted);font-size:0.74rem;">None under cap</span>`;
+
+        out.push(`
+          <tr class="club-row ${isExp ? 'expanded' : ''}" data-bvteam="${r.short}">
+            <td><span class="rank-num ${rkCls}">${r.valRank}</span></td>
+            <td>
+              <div class="club-info">
+                <span class="club-tag">${r.short}</span>
+                <div>
+                  <div class="club-name">${r.name}</div>
+                  <div class="club-record">Power #${r.powerRank} · Table #${r.tablePos}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="val-bar-wrap">
+                <span class="metric-primary" style="color:var(--accent-mint);">${r.metricVal.toFixed(2)} <span style="font-size:0.7rem;color:var(--text-secondary);">pts/£m</span></span>
+                <div class="val-bar-track"><div class="val-bar-fill" style="width:${pct.toFixed(1)}%;"></div></div>
+              </div>
+            </td>
+            <td style="font-family:var(--font-mono);font-weight:700;">${r.avgPrice > 0 ? '£' + r.avgPrice.toFixed(1) + 'm' : '—'}</td>
+            <td>
+              <div class="metric-primary">${r.topPts} pts</div>
+              <div style="font-size:0.72rem;color:var(--text-secondary);font-family:var(--font-mono);">L3: ${r.topL3} pts</div>
+            </td>
+            <td>
+              <span class="subscore-chip ${r.gemCount >= 5 ? 'high' : (r.gemCount === 0 ? 'low' : '')}" style="font-size:0.8rem;padding:3px 8px;">${r.gemCount}</span>
+            </td>
+            <td><div class="budget-player-pills">${pills}</div></td>
+            <td class="chevron-cell"><i class="fa-solid fa-chevron-down"></i></td>
+          </tr>
+        `);
+
+        if (isExp) {
+          const cards = r.allQualifying.slice(0, 12).map(p => `
+            <div class="bv-player-card">
+              <div>
+                <div style="display:flex;align-items:center;gap:5px;">
+                  <span class="pos-tag pos-${p.pos}">${p.pos}</span>
+                  <strong style="font-size:0.82rem;">${p.name}</strong>
+                </div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);font-family:var(--font-mono);margin-top:2px;">
+                  £${p.cost.toFixed(1)}m · ${p.pts} pts · L3: ${p.l3} · Form ${p.form.toFixed(1)}
+                </div>
+              </div>
+              <div style="text-align:right;font-family:var(--font-mono);">
+                <div style="font-weight:800;color:var(--accent-mint);font-size:0.86rem;">${(isL3 ? p.l3Ppm : p.ppm).toFixed(1)}</div>
+                <div style="font-size:0.64rem;color:var(--text-muted);">pts/£m</div>
+              </div>
+            </div>
+          `).join('') || `<div style="padding:12px;color:var(--text-muted);font-size:0.78rem;">No qualifying players under £${maxPrice.toFixed(1)}m.</div>`;
+
+          out.push(`
+            <tr class="detail-row">
+              <td colspan="8">
+                <div class="bv-drawer-grid">${cards}</div>
+              </td>
+            </tr>
+          `);
+        }
+      });
+
+      tbody.innerHTML = out.join('');
+      tbody.querySelectorAll('tr.club-row[data-bvteam]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const t = tr.dataset.bvteam;
+          state.bvExpandedTeam = state.bvExpandedTeam === t ? null : t;
+          renderBudgetValueSection();
+        });
+      });
     }
 
     function renderGwFdrPanel() {
