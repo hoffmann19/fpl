@@ -1025,6 +1025,7 @@ def main():
     # Pre-fetch live player stats for all gameweeks 1 to max_gw
     gw_live_stats = {}
     player_gw_scores = {}
+    player_gw_minutes = {}
     print(f"[*] Pre-fetching live player stats for Gameweeks 1 to {max_gw}...")
     for g in range(1, max_gw + 1):
         live_data = fetch_json(f"https://fantasy.premierleague.com/api/event/{g}/live/")
@@ -1032,11 +1033,16 @@ def main():
         if live_data and "elements" in live_data:
             for el in live_data["elements"]:
                 pid = el["id"]
-                pts = el.get("stats", {}).get("total_points", 0)
-                g_stats[pid] = el.get("stats", {})
+                st = el.get("stats", {})
+                pts = st.get("total_points", 0)
+                mins = st.get("minutes", 0)
+                g_stats[pid] = st
                 if pid not in player_gw_scores:
                     player_gw_scores[pid] = {}
+                if pid not in player_gw_minutes:
+                    player_gw_minutes[pid] = {}
                 player_gw_scores[pid][g] = pts
+                player_gw_minutes[pid][g] = mins
         gw_live_stats[g] = g_stats
 
     # Process played gameweeks (1 to max_gw)
@@ -1359,22 +1365,39 @@ def main():
             c: info["opponent"] for c, info in unplayed_gw_team_fixes.items()
         }
 
-    # Create compact players catalog with total_points, PPG, cost, etc.
+    # Create compact players catalog with total_points, PPG, cost, minutes, status, etc.
     players_catalog = {}
     for pid, p in elements.items():
         wname = p.get("web_name", "")
         t_info = teams.get(p.get("team"), {})
+        t_short = t_info.get("short_name", "")
         pos_code = element_types.get(p.get("element_type"), "MID")
-        players_catalog[wname] = {
+        cat_key = wname
+        if cat_key in players_catalog:
+            cat_key = f"{wname} ({t_short})"
+            if cat_key in players_catalog:
+                cat_key = f"{wname} ({t_short} #{pid})"
+        full_name = f"{p.get('first_name', '')} {p.get('second_name', '')}".strip()
+        players_catalog[cat_key] = {
             "id": pid,
             "web_name": wname,
-            "team": t_info.get("short_name", ""),
+            "full_name": full_name,
+            "team": t_short,
             "position": pos_code,
             "total_points": p.get("total_points", 0),
             "points_per_game": float(p.get("points_per_game") or 0.0),
             "form": float(p.get("form") or 0.0),
             "cost": round(p.get("now_cost", 0) / 10.0, 1),
-            "gw_points": {str(g): pts for g, pts in player_gw_scores.get(pid, {}).items()}
+            "minutes": int(p.get("minutes") or 0),
+            "goals_scored": int(p.get("goals_scored") or 0),
+            "assists": int(p.get("assists") or 0),
+            "clean_sheets": int(p.get("clean_sheets") or 0),
+            "selected_by_percent": float(p.get("selected_by_percent") or 0.0),
+            "status": p.get("status", "a"),
+            "chance_of_playing": p.get("chance_of_playing_next_round"),
+            "news": p.get("news", ""),
+            "gw_points": {str(g): pts for g, pts in player_gw_scores.get(pid, {}).items()},
+            "gw_minutes": {str(g): mins for g, mins in player_gw_minutes.get(pid, {}).items()}
         }
 
     # Build season-long team fixtures with FDR rating (1-5)

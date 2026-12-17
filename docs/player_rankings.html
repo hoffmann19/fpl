@@ -1,0 +1,2838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FPL: Blue Square · Player Power Rankings</title>
+
+  <!-- Fonts matching main FPL: Blue Square dashboard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-body: #0a0e17;
+      --bg-panel: #111827;
+      --bg-panel-header: #151d30;
+      --bg-surface: #1a233a;
+      --bg-surface-hover: #222d4a;
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-active: #00ff87;
+
+      --accent-mint: #00ff87;
+      --accent-blue: #38bdf8;
+      --accent-purple: #a78bfa;
+      --accent-gold: #f59e0b;
+      --accent-red: #f43f5e;
+      --accent-green: #10b981;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'Space Grotesk', -apple-system, monospace;
+
+      /* Position signature colors */
+      --pos-gkp: #fbbf24;
+      --pos-def: #38bdf8;
+      --pos-mid: #00ff87;
+      --pos-fwd: #fb7185;
+
+      /* Official FPL & Position Difficulty Colors */
+      --fdr-1: #15803d;
+      --fdr-1-text: #ffffff;
+      --fdr-2: #00ff87;
+      --fdr-2-text: #06281b;
+      --fdr-3: #64748b;
+      --fdr-3-text: #f8fafc;
+      --fdr-4: #f43f5e;
+      --fdr-4-text: #ffffff;
+      --fdr-5: #881337;
+      --fdr-5-text: #ffffff;
+
+      /* Pillar colors */
+      --pillar-season: #38bdf8;
+      --pillar-recent: #00ff87;
+      --pillar-mins: #f59e0b;
+      --pillar-fdr: #a78bfa;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== TOP NAVIGATION ===== */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      min-height: 60px;
+      padding: 10px 22px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      margin-right: 4px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-mint) 0%, #0284c7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0b0f19;
+      font-size: 1rem;
+      box-shadow: 0 0 14px rgba(0, 255, 135, 0.28);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-family: var(--font-mono);
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--accent-mint);
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .nav-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .nav-link-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-blue);
+      background: var(--bg-surface-hover);
+    }
+
+    .nav-pos-pill {
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .nav-pos-pill.gkp { border-color: rgba(251, 191, 36, 0.3); color: var(--pos-gkp); }
+    .nav-pos-pill.def { border-color: rgba(56, 189, 248, 0.3); color: var(--pos-def); }
+    .nav-pos-pill.mid { border-color: rgba(0, 255, 135, 0.3); color: var(--pos-mid); }
+    .nav-pos-pill.fwd { border-color: rgba(251, 113, 133, 0.3); color: var(--pos-fwd); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .gw-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 4px 10px;
+    }
+
+    .gw-control label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .select-dark {
+      background: transparent;
+      color: var(--text-primary);
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .select-dark option {
+      background: var(--bg-panel);
+      color: var(--text-primary);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: rgba(0, 255, 135, 0.1);
+      border: 1px solid rgba(0, 255, 135, 0.25);
+      color: var(--accent-mint);
+      font-family: var(--font-mono);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+      box-shadow: 0 0 8px var(--accent-mint);
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .page-container {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 18px 22px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* ===== POSITION LEADERS HERO STRIP ===== */
+    .leaders-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .leader-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .leader-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .leader-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+    .leader-card.pos-card-GKP::before { background: var(--pos-gkp); }
+    .leader-card.pos-card-DEF::before { background: var(--pos-def); }
+    .leader-card.pos-card-MID::before { background: var(--pos-mid); }
+    .leader-card.pos-card-FWD::before { background: var(--pos-fwd); }
+
+    .leader-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .leader-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .leader-card-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .leader-top3 {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .leader-row {
+      display: grid;
+      grid-template-columns: 20px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(26, 35, 58, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .leader-row.rank-1 {
+      background: rgba(26, 35, 58, 0.92);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .leader-rank-num {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.76rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    .leader-row.rank-1 .leader-rank-num { color: var(--accent-gold); }
+
+    .leader-name-block {
+      min-width: 0;
+    }
+
+    .leader-player-name {
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .leader-player-sub {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .leader-score-pill {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: rgba(0, 255, 135, 0.12);
+      color: var(--accent-mint);
+      border: 1px solid rgba(0, 255, 135, 0.25);
+    }
+
+    /* ===== CARD PANELS ===== */
+    .card-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      scroll-margin-top: 76px;
+    }
+
+    .panel-header {
+      padding: 14px 18px;
+      background: var(--bg-panel-header);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .panel-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .panel-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .panel-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== POSITION SECTION ACCENTS ===== */
+    .pos-section-GKP { border-top: 3px solid var(--pos-gkp); }
+    .pos-section-DEF { border-top: 3px solid var(--pos-def); }
+    .pos-section-MID { border-top: 3px solid var(--pos-mid); }
+    .pos-section-FWD { border-top: 3px solid var(--pos-fwd); }
+
+    .pos-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .pos-GKP { background: rgba(245, 158, 11, 0.18); color: var(--pos-gkp); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .pos-DEF { background: rgba(56, 189, 248, 0.18); color: var(--pos-def); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .pos-MID { background: rgba(0, 255, 135, 0.15); color: var(--pos-mid); border: 1px solid rgba(0, 255, 135, 0.35); }
+    .pos-FWD { background: rgba(244, 63, 94, 0.18); color: var(--pos-fwd); border: 1px solid rgba(244, 63, 94, 0.35); }
+
+    .fdr-basis-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(167, 139, 250, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      color: var(--accent-purple);
+    }
+
+    /* ===== CONTROLS & TABS ===== */
+    .controls-body {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .controls-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-strip {
+      display: inline-flex;
+      background: var(--bg-body);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .tab-btn.active.tab-GKP { color: var(--pos-gkp); box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.45); }
+    .tab-btn.active.tab-DEF { color: var(--pos-def); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45); }
+    .tab-btn.active.tab-MID { color: var(--pos-mid); box-shadow: inset 0 0 0 1px rgba(0, 255, 135, 0.45); }
+    .tab-btn.active.tab-FWD { color: var(--pos-fwd); box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.45); }
+
+    .filters-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .search-box {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 10px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      pointer-events: none;
+    }
+
+    .search-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 8px;
+      padding: 6px 10px 6px 30px;
+      font-family: var(--font-main);
+      font-size: 0.82rem;
+      width: 195px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-mint);
+    }
+
+    .opt-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+    }
+
+    .opt-select {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .opt-select option {
+      background: var(--bg-panel);
+      color: var(--text-primary);
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-pill input {
+      accent-color: var(--accent-mint);
+      cursor: pointer;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-action:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-action.primary {
+      background: rgba(0, 255, 135, 0.12);
+      border-color: rgba(0, 255, 135, 0.32);
+      color: var(--accent-mint);
+    }
+
+    /* ===== PRESETS & WEIGHT TUNER ===== */
+    .presets-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .preset-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-right: 4px;
+    }
+
+    .preset-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-main);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .preset-btn.active {
+      background: rgba(0, 255, 135, 0.14);
+      border-color: var(--accent-mint);
+      color: var(--accent-mint);
+    }
+
+    .tuner-drawer {
+      display: none;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tuner-drawer.open {
+      display: flex;
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .slider-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slider-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .slider-pct {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .slider-input {
+      width: 100%;
+      cursor: pointer;
+      accent-color: var(--accent-mint);
+    }
+
+    .slider-desc {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .tuner-suboptions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    /* ===== RANKING TABLES ===== */
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .pr-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .pr-table thead th {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 9px 7px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .pr-table thead th:hover {
+      color: var(--text-primary);
+      background: rgba(34, 45, 74, 0.7);
+    }
+
+    .pr-table thead th.sorted {
+      color: var(--accent-mint);
+    }
+
+    .pr-table thead th.num,
+    .pr-table tbody td.num {
+      text-align: right;
+    }
+
+    .pr-table thead th.center,
+    .pr-table tbody td.center {
+      text-align: center;
+    }
+
+    .pr-table thead tr.group-row th {
+      font-size: 0.65rem;
+      padding: 5px 7px;
+      background: rgba(10, 14, 23, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: default;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+    }
+
+    .pr-table thead tr.group-row th.grp-val { color: var(--accent-mint); }
+    .pr-table thead tr.group-row th.grp-mins { color: var(--accent-gold); }
+    .pr-table thead tr.group-row th.grp-fdr { color: var(--accent-purple); }
+
+    .pr-table tbody tr.player-row {
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .pr-table tbody tr.player-row:hover {
+      background: rgba(34, 45, 74, 0.55);
+    }
+
+    .pr-table tbody tr.player-row.expanded {
+      background: rgba(34, 45, 74, 0.78);
+    }
+
+    .pr-table tbody td {
+      padding: 8px 7px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    /* Rank cell */
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.75rem;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+    }
+    .rank-badge.r1 { background: rgba(245, 158, 11, 0.22); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .rank-badge.r2 { background: rgba(203, 213, 225, 0.16); color: #e2e8f0; border: 1px solid rgba(203, 213, 225, 0.35); }
+    .rank-badge.r3 { background: rgba(217, 119, 6, 0.18); color: #f59e0b; border: 1px solid rgba(217, 119, 6, 0.35); }
+
+    /* Player identity cell */
+    .player-cell {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 148px;
+    }
+
+    .club-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 21px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 800;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .player-meta-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .player-name-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 0.83rem;
+    }
+
+    .player-sub-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .status-flag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+    .status-flag.doubt { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .status-flag.out { background: rgba(244, 63, 94, 0.22); color: #fb7185; }
+
+    .league-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.63rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+    .league-tag.owned { background: rgba(56, 189, 248, 0.14); color: var(--accent-blue); }
+    .league-tag.free { background: rgba(0, 255, 135, 0.1); color: var(--accent-mint); }
+
+    /* Price & Value metrics */
+    .mono-strong {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .metric-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.2;
+    }
+
+    .metric-main {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.81rem;
+    }
+
+    .metric-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .val-hot { color: var(--accent-mint); }
+    .val-good { color: #6ee7b7; }
+    .val-mid { color: var(--text-primary); }
+    .val-cool { color: var(--text-secondary); }
+    .val-cold { color: var(--text-muted); }
+
+    /* Power Score cell */
+    .power-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 72px;
+    }
+
+    .power-score-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .power-num {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .power-bar {
+      height: 5px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .pb-seg { height: 100%; }
+    .pb-season { background: var(--pillar-season); }
+    .pb-recent { background: var(--pillar-recent); }
+    .pb-mins { background: var(--pillar-mins); }
+    .pb-fdr { background: var(--pillar-fdr); }
+
+    /* Recent Minutes Visual Strip */
+    .mins-cell {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 134px;
+    }
+
+    .mins-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 22px;
+      padding: 2px 3px;
+      background: rgba(10, 14, 23, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+    }
+
+    .mbar {
+      width: 5px;
+      border-radius: 2px;
+      min-height: 2px;
+      transition: height 0.15s ease;
+    }
+    .mbar.full { background: var(--accent-mint); }
+    .mbar.good { background: var(--accent-blue); }
+    .mbar.part { background: var(--accent-gold); }
+    .mbar.zero { background: rgba(244, 63, 94, 0.35); height: 2px !important; }
+
+    .mins-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .mins-total {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .mins-sub {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    /* Position FDR Score & Fixture Pills */
+    .fdr-score-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .fx-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .fx-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 4px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.1px;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .fx-1 { background: var(--fdr-1); color: var(--fdr-1-text); }
+    .fx-2 { background: var(--fdr-2); color: var(--fdr-2-text); }
+    .fx-3 { background: var(--fdr-3); color: var(--fdr-3-text); }
+    .fx-4 { background: var(--fdr-4); color: var(--fdr-4-text); }
+    .fx-5 { background: var(--fdr-5); color: var(--fdr-5-text); }
+    .fx-none { background: rgba(255, 255, 255, 0.06); color: var(--text-muted); }
+
+    .fx-chip.in-horizon {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+    .fx-chip.out-horizon {
+      opacity: 0.42;
+    }
+
+    /* Expandable Player Detail Drawer */
+    .detail-row td {
+      padding: 0 !important;
+      background: rgba(11, 16, 28, 0.96);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .detail-panel {
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1.25fr;
+      gap: 16px;
+      white-space: normal;
+    }
+
+    .detail-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .detail-box-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gw-log-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .gw-log-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 6px 5px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .gw-log-gw {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .gw-log-pts {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .gw-log-mins {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-secondary);
+    }
+
+    .pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pillar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .pillar-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+    }
+
+    .pillar-track {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .pillar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .fixture-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .fixture-detail-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+    }
+
+    .owners-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .owner-chip {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    /* Section footer */
+    .section-footer {
+      padding: 10px 18px;
+      background: rgba(15, 23, 42, 0.55);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    /* Legend & Methodology */
+    .legend-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding: 16px 18px;
+    }
+
+    .method-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .method-card h4 {
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .method-card p {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .expand-chevron {
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      transition: transform 0.15s ease;
+    }
+    tr.player-row.expanded .expand-chevron {
+      transform: rotate(180deg);
+      color: var(--accent-mint);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1200px) {
+      .leaders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sliders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .detail-panel { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .page-container { padding: 12px 12px 44px; }
+      .leaders-grid { grid-template-columns: 1fr; }
+      .sliders-grid { grid-template-columns: 1fr; }
+      .method-grid { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="top-nav">
+    <div class="nav-left">
+      <a class="brand" href="index.html">
+        <div class="brand-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div>
+          <div class="brand-title">FPL: Blue Square</div>
+          <div class="brand-sub">Player Power Rankings</div>
+        </div>
+      </a>
+      <a class="nav-link-pill" href="index.html">
+        <i class="fa-solid fa-arrow-left"></i> Main Dashboard
+      </a>
+      <a class="nav-link-pill" href="power_rankings.html">
+        <i class="fa-solid fa-shield-halved"></i> Club Rankings
+      </a>
+      <button class="nav-link-pill nav-pos-pill gkp" data-jump-pos="GKP" title="Jump to Goalkeepers">GKP</button>
+      <button class="nav-link-pill nav-pos-pill def" data-jump-pos="DEF" title="Jump to Defenders">DEF</button>
+      <button class="nav-link-pill nav-pos-pill mid" data-jump-pos="MID" title="Jump to Midfielders">MID</button>
+      <button class="nav-link-pill nav-pos-pill fwd" data-jump-pos="FWD" title="Jump to Forwards">FWD</button>
+    </div>
+
+    <div class="nav-right">
+      <div class="gw-control">
+        <label for="select-gw">Snapshot</label>
+        <select id="select-gw" class="select-dark"></select>
+      </div>
+      <div class="status-badge" id="data-status-badge">
+        <span class="status-dot"></span>
+        <span id="data-status-text">Loading…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+
+    <!-- 4-Position Top Leaders Strip -->
+    <section class="leaders-grid" id="leaders-grid"></section>
+
+    <!-- View Mode, Filters & Ensemble Weight Tuner -->
+    <section class="card-panel">
+      <div class="controls-body">
+        <div class="controls-top-row">
+          <div class="tab-strip" id="pos-view-tabs">
+            <button class="tab-btn active" data-view="SPLIT"><i class="fa-solid fa-table-columns"></i> Split by Position</button>
+            <button class="tab-btn tab-GKP" data-view="GKP">GKP</button>
+            <button class="tab-btn tab-DEF" data-view="DEF">DEF</button>
+            <button class="tab-btn tab-MID" data-view="MID">MID</button>
+            <button class="tab-btn tab-FWD" data-view="FWD">FWD</button>
+            <button class="tab-btn" data-view="ALL"><i class="fa-solid fa-list"></i> All Combined</button>
+          </div>
+
+          <div class="panel-actions">
+            <button id="btn-toggle-tuner" class="btn-action">
+              <i class="fa-solid fa-sliders"></i> <span>Tune Weights</span>
+            </button>
+            <button id="btn-export-csv" class="btn-action primary">
+              <i class="fa-solid fa-file-csv"></i> Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="filters-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="input-search" class="search-input" placeholder="Search player or club…">
+          </div>
+
+          <div class="opt-group">
+            <span>Club:</span>
+            <select id="filter-club" class="opt-select">
+              <option value="ALL">All Clubs</option>
+            </select>
+          </div>
+
+          <div class="opt-group">
+            <span>Max Price:</span>
+            <select id="filter-price" class="opt-select">
+              <option value="20">All Prices</option>
+              <option value="4.5">≤ £4.5m</option>
+              <option value="5.0">≤ £5.0m</option>
+              <option value="5.5">≤ £5.5m</option>
+              <option value="6.0">≤ £6.0m</option>
+              <option value="7.0">≤ £7.0m</option>
+              <option value="8.5">≤ £8.5m</option>
+              <option value="10.0">≤ £10.0m</option>
+            </select>
+          </div>
+
+          <div class="opt-group">
+            <span>Min Mins (L5):</span>
+            <select id="filter-mins" class="opt-select">
+              <option value="0">Any Minutes</option>
+              <option value="90">≥ 90m (L5)</option>
+              <option value="180" selected>≥ 180m (L5)</option>
+              <option value="270">≥ 270m (L5)</option>
+              <option value="360">≥ 360m (Nailed)</option>
+            </select>
+          </div>
+
+          <div class="opt-group">
+            <span>FDR Horizon:</span>
+            <select id="filter-horizon" class="opt-select">
+              <option value="1">Next 1 GW</option>
+              <option value="3">Next 3 GWs</option>
+              <option value="5" selected>Next 5 GWs</option>
+            </select>
+          </div>
+
+          <div class="opt-group">
+            <span>League:</span>
+            <select id="filter-league" class="opt-select">
+              <option value="ALL">All Players</option>
+              <option value="FREE">Free Agents (Unowned)</option>
+              <option value="OWNED">Owned in Blue Square</option>
+            </select>
+          </div>
+
+          <div class="opt-group" id="split-limit-wrap">
+            <span>Per Pos:</span>
+            <select id="filter-limit" class="opt-select">
+              <option value="10" selected>Top 10</option>
+              <option value="15">Top 15</option>
+              <option value="25">Top 25</option>
+              <option value="999">Show All</option>
+            </select>
+          </div>
+
+          <label class="check-pill" title="Hide players marked Injured, Suspended, Unavailable, or 0% chance of playing">
+            <input type="checkbox" id="filter-hide-out" checked>
+            <span>Hide Out/Injured</span>
+          </label>
+        </div>
+
+        <!-- Model Presets Row -->
+        <div class="presets-row">
+          <div class="preset-pills" id="preset-pills">
+            <span class="preset-label">Model:</span>
+            <button class="preset-btn active" data-preset="balanced">Balanced Power (20/35/20/25)</button>
+            <button class="preset-btn" data-preset="form">Hot Form &amp; Fixtures (10/45/15/30)</button>
+            <button class="preset-btn" data-preset="value">Value Kings (40/30/15/15)</button>
+            <button class="preset-btn" data-preset="fixtures">Fixture Target (15/20/20/45)</button>
+            <button class="preset-btn" data-preset="nailed">Nailed Starters (20/25/35/20)</button>
+          </div>
+          <div style="font-size:0.74rem; color:var(--text-muted);" id="active-formula-hint">
+            Scores normalized 0–100 within each position · Click any player row for GW breakdown
+          </div>
+        </div>
+
+        <!-- Expandable Custom Weight Sliders -->
+        <div class="tuner-drawer" id="tuner-drawer">
+          <div class="sliders-grid">
+            <div class="slider-card">
+              <div class="slider-top">
+                <span style="color:var(--pillar-season)"><i class="fa-solid fa-coins"></i> Season Pts / £m</span>
+                <span class="slider-pct" id="lbl-w-season" style="color:var(--pillar-season)">20%</span>
+              </div>
+              <input type="range" id="w-season" class="slider-input" min="0" max="100" value="20">
+              <div class="slider-desc">Full-season points per million (£m) normalized within position</div>
+            </div>
+
+            <div class="slider-card">
+              <div class="slider-top">
+                <span style="color:var(--pillar-recent)"><i class="fa-solid fa-fire"></i> Recent Pts / £m (1/3/5W)</span>
+                <span class="slider-pct" id="lbl-w-recent" style="color:var(--pillar-recent)">35%</span>
+              </div>
+              <input type="range" id="w-recent" class="slider-input" min="0" max="100" value="35">
+              <div class="slider-desc">Blended 1W, 3W, and 5W points per cost normalized within position</div>
+            </div>
+
+            <div class="slider-card">
+              <div class="slider-top">
+                <span style="color:var(--pillar-mins)"><i class="fa-regular fa-clock"></i> Recent Minutes</span>
+                <span class="slider-pct" id="lbl-w-mins" style="color:var(--pillar-mins)">20%</span>
+              </div>
+              <input type="range" id="w-mins" class="slider-input" min="0" max="100" value="20">
+              <div class="slider-desc">Share of available minutes played across L5 &amp; L3 games</div>
+            </div>
+
+            <div class="slider-card">
+              <div class="slider-top">
+                <span style="color:var(--pillar-fdr)"><i class="fa-solid fa-calendar-check"></i> Position-Based FDR</span>
+                <span class="slider-pct" id="lbl-w-fdr" style="color:var(--pillar-fdr)">25%</span>
+              </div>
+              <input type="range" id="w-fdr" class="slider-input" min="0" max="100" value="25">
+              <div class="slider-desc">Opp Attack Rank for GKP/DEF · Opp Defense Rank for MID/FWD</div>
+            </div>
+          </div>
+
+          <div class="tuner-suboptions">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div class="opt-group">
+                <span>Recent Mix (1W/3W/5W):</span>
+                <select id="opt-recent-mix" class="opt-select">
+                  <option value="balanced" selected>Balanced (15% / 45% / 40%)</option>
+                  <option value="spike">1W Spike (35% / 40% / 25%)</option>
+                  <option value="steady">5W Trend (10% / 35% / 55%)</option>
+                  <option value="l3only">3W Focus (0% / 100% / 0%)</option>
+                </select>
+              </div>
+              <div class="opt-group">
+                <span>FDR Grading:</span>
+                <select id="opt-fdr-mode" class="opt-select">
+                  <option value="position" selected>Position-Based Rank (Att/Def)</option>
+                  <option value="official">Official FPL FDR (1–5)</option>
+                </select>
+              </div>
+            </div>
+            <button id="btn-reset-all" class="btn-action">
+              <i class="fa-solid fa-rotate-left"></i> Reset Defaults
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Color Legend Bar -->
+    <div class="legend-bar">
+      <div class="legend-group" id="fdr-legend-group"></div>
+      <div class="legend-group">
+        <span style="font-weight:700; color:var(--text-primary);">Minutes Bars (L5):</span>
+        <span style="color:var(--accent-mint); font-family:var(--font-mono); font-weight:700;">■ ≥75m</span>
+        <span style="color:var(--accent-blue); font-family:var(--font-mono); font-weight:700;">■ 45–74m</span>
+        <span style="color:var(--accent-gold); font-family:var(--font-mono); font-weight:700;">■ 1–44m</span>
+        <span style="color:var(--accent-red); font-family:var(--font-mono); font-weight:700;">■ 0m</span>
+      </div>
+    </div>
+
+    <!-- Position-Split (or Focused / Combined) Ranking Tables -->
+    <div class="sections-stack" id="rankings-container"></div>
+
+    <!-- Methodology Explanation -->
+    <section class="card-panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <h2 class="panel-title">
+            <i class="fa-solid fa-circle-info" style="color:var(--accent-blue)"></i>
+            How Player Power Rankings Work
+          </h2>
+          <span class="panel-subtitle">All scoring pillars are normalized 0–100 within each position (GKP, DEF, MID, FWD) so players are judged strictly against positional peers</span>
+        </div>
+      </div>
+      <div class="method-grid">
+        <div class="method-card">
+          <h4 style="color:var(--pillar-season)"><i class="fa-solid fa-coins"></i> 1. Season Pts / £m</h4>
+          <p>Total points scored through the selected Gameweek divided by current price (£m), scaled 0–100 against the top value performer at that position.</p>
+        </div>
+        <div class="method-card">
+          <h4 style="color:var(--pillar-recent)"><i class="fa-solid fa-fire"></i> 2. Recent Pts / £m (1W · 3W · 5W)</h4>
+          <p>Separately computes points per £m over the last <strong>1 week</strong>, <strong>3 weeks</strong>, and <strong>5 weeks</strong>. Each window is normalized 0–100 within position before blending so 1W/3W surges and 5W consistency both count.</p>
+        </div>
+        <div class="method-card">
+          <h4 style="color:var(--pillar-mins)"><i class="fa-regular fa-clock"></i> 3. Recent Minutes Security</h4>
+          <p>Measures the exact share of available minutes played across recent matches (75% Last 5 GWs + 25% Last 3 GWs), displayed alongside a 5-game visual minutes strip.</p>
+        </div>
+        <div class="method-card">
+          <h4 style="color:var(--pillar-fdr)"><i class="fa-solid fa-calendar-check"></i> 4. Position-Based Upcoming FDR</h4>
+          <p><strong>GKP &amp; DEF</strong> are graded against upcoming opponents' <strong>Attacking Rank</strong> (higher = weaker attack = better clean-sheet odds). <strong>MID &amp; FWD</strong> are graded against opponents' <strong>Defensive Rank</strong> (higher = leakier defense = better attacking upside).</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const POSITIONS = ['GKP', 'DEF', 'MID', 'FWD'];
+    const POS_META = {
+      GKP: {
+        label: 'Goalkeepers',
+        short: 'GKP',
+        color: '#fbbf24',
+        fdrGroup: 'defense',
+        fdrLabel: 'FDR vs Opp Attack',
+        fdrDesc: 'Upcoming fixtures graded by Opponent Attacking Rank (higher rank = weaker attack = easier clean sheet)'
+      },
+      DEF: {
+        label: 'Defenders',
+        short: 'DEF',
+        color: '#38bdf8',
+        fdrGroup: 'defense',
+        fdrLabel: 'FDR vs Opp Attack',
+        fdrDesc: 'Upcoming fixtures graded by Opponent Attacking Rank (higher rank = weaker attack = easier clean sheet)'
+      },
+      MID: {
+        label: 'Midfielders',
+        short: 'MID',
+        color: '#00ff87',
+        fdrGroup: 'attack',
+        fdrLabel: 'FDR vs Opp Defense',
+        fdrDesc: 'Upcoming fixtures graded by Opponent Defensive Rank (higher rank = leakier defense = easier attacking return)'
+      },
+      FWD: {
+        label: 'Forwards',
+        short: 'FWD',
+        color: '#fb7185',
+        fdrGroup: 'attack',
+        fdrLabel: 'FDR vs Opp Defense',
+        fdrDesc: 'Upcoming fixtures graded by Opponent Defensive Rank (higher rank = leakier defense = easier attacking return)'
+      }
+    };
+
+    const PRESETS = {
+      balanced: { season: 20, recent: 35, mins: 20, fdr: 25 },
+      form:     { season: 10, recent: 45, mins: 15, fdr: 30 },
+      value:    { season: 40, recent: 30, mins: 15, fdr: 15 },
+      fixtures: { season: 15, recent: 20, mins: 20, fdr: 45 },
+      nailed:   { season: 20, recent: 25, mins: 35, fdr: 20 }
+    };
+
+    const RECENT_MIXES = {
+      balanced: { w1: 0.15, w3: 0.45, w5: 0.40 },
+      spike:    { w1: 0.35, w3: 0.40, w5: 0.25 },
+      steady:   { w1: 0.10, w3: 0.35, w5: 0.55 },
+      l3only:   { w1: 0.00, w3: 1.00, w5: 0.00 }
+    };
+
+    const state = {
+      raw: null,
+      selectedGw: 15,
+      view: 'SPLIT', // 'SPLIT' | 'GKP' | 'DEF' | 'MID' | 'FWD' | 'ALL'
+      search: '',
+      club: 'ALL',
+      maxPrice: 20,
+      minMins: 180,
+      horizon: 5,
+      leagueFilter: 'ALL',
+      splitLimit: 10,
+      hideOut: true,
+      weights: { ...PRESETS.balanced },
+      recentMix: 'balanced',
+      fdrMode: 'position', // 'position' | 'official'
+      sortKey: 'powerScore',
+      sortAsc: false,
+      expandedIds: new Set(),
+      perPosLimitOverride: {},
+      lastComputedByPos: { GKP: [], DEF: [], MID: [], FWD: [] },
+      lastComputedAll: []
+    };
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function clamp(v, lo, hi) {
+      return Math.max(lo, Math.min(hi, v));
+    }
+
+    function rankToFxClass(oppRank) {
+      if (oppRank == null) return 'fx-none';
+      if (oppRank >= 17) return 'fx-2';
+      if (oppRank >= 12) return 'fx-1';
+      if (oppRank >= 7)  return 'fx-3';
+      if (oppRank >= 4)  return 'fx-4';
+      return 'fx-5';
+    }
+
+    function fplDiffToFxClass(diff) {
+      if (diff == null) return 'fx-none';
+      if (diff <= 1) return 'fx-1';
+      if (diff === 2) return 'fx-2';
+      if (diff === 3) return 'fx-3';
+      if (diff === 4) return 'fx-4';
+      return 'fx-5';
+    }
+
+    function valHeatClass(val, maxInPos) {
+      if (!val || val <= 0) return 'val-cold';
+      const ratio = maxInPos > 0 ? val / maxInPos : 0;
+      if (ratio >= 0.72) return 'val-hot';
+      if (ratio >= 0.48) return 'val-good';
+      if (ratio >= 0.25) return 'val-mid';
+      return 'val-cool';
+    }
+
+    function powerColor(score) {
+      if (score >= 75) return '#00ff87';
+      if (score >= 60) return '#38bdf8';
+      if (score >= 45) return '#f8fafc';
+      if (score >= 30) return '#fbbf24';
+      return '#94a3b8';
+    }
+
+    function getStartUpcomingGw(raw, selectedGw) {
+      const cur = Number(raw.current_gw || 1);
+      if (selectedGw === cur) {
+        if (raw.upcoming_gw) return Number(raw.upcoming_gw);
+        return raw.current_gw_finished ? Math.min(38, cur + 1) : cur;
+      }
+      return Math.min(38, selectedGw + 1);
+    }
+
+    function buildLeagueOwnershipMap(raw, selectedGw) {
+      // Maps player id OR (web_name + club) -> array of manager names owning them in selectedGw
+      const byId = {};
+      const byKey = {};
+      const gwData = raw.gameweeks && raw.gameweeks[String(selectedGw)];
+      const lineups = (gwData && gwData.lineups) || {};
+      const managers = Object.keys(lineups).sort();
+      managers.forEach(mgr => {
+        (lineups[mgr] || []).forEach(slot => {
+          const pid = slot.id;
+          if (pid != null) {
+            if (!byId[pid]) byId[pid] = [];
+            if (!byId[pid].includes(mgr)) byId[pid].push(mgr);
+          }
+          const k = `${(slot.name || '').toLowerCase()}|${(slot.club || '').toUpperCase()}`;
+          if (!byKey[k]) byKey[k] = [];
+          if (!byKey[k].includes(mgr)) byKey[k].push(mgr);
+        });
+      });
+      return { byId, byKey, managers };
+    }
+
+    function computeAllPlayers() {
+      const raw = state.raw;
+      if (!raw) return;
+
+      const gw = state.selectedGw;
+      const startGw = getStartUpcomingGw(raw, gw);
+      const horizon = state.horizon;
+      const pls = raw.premier_league_standings || {};
+      const teamRecords = (pls.team_records_by_gw && pls.team_records_by_gw[String(gw)]) || pls.latest_records || {};
+      const standingsMap = (pls.ranks_by_gw && pls.ranks_by_gw[String(gw)]) || pls.latest_ranks || {};
+      const fdrMap = raw.team_fixtures_fdr || {};
+      const ownership = buildLeagueOwnershipMap(raw, gw);
+
+      const recentGws5 = [];
+      for (let g = Math.max(1, gw - 4); g <= gw; g++) recentGws5.push(g);
+      const recentGws3 = [];
+      for (let g = Math.max(1, gw - 2); g <= gw; g++) recentGws3.push(g);
+      const maxPossibleL5 = recentGws5.length * 90;
+      const maxPossibleL3 = recentGws3.length * 90;
+
+      // Precompute club upcoming FDR summaries for attack (MID/FWD) and defense (GKP/DEF)
+      // across ALL 20 clubs so FDR 0-100 scaling is stable regardless of player filters.
+      const clubFdrInfo = {};
+      const allClubs = Object.keys(fdrMap);
+      allClubs.forEach(club => {
+        const next5 = [];
+        for (let i = 0; i < 5; i++) {
+          const fgw = startGw + i;
+          if (fgw > 38) break;
+          const fx = fdrMap[club] && fdrMap[club][String(fgw)];
+          if (!fx) {
+            next5.push({ gw: fgw, blank: true });
+            continue;
+          }
+          const opp = fx.opponent_short;
+          const rec = teamRecords[opp] || {};
+          const fallback = standingsMap[opp] != null ? Number(standingsMap[opp]) : 10.5;
+          const defRank = rec.def_rank != null ? Number(rec.def_rank) : fallback;
+          const attRank = rec.att_rank != null ? Number(rec.att_rank) : fallback;
+          const fplDiff = Number(fx.difficulty || 3);
+          next5.push({
+            gw: fgw,
+            blank: false,
+            opp,
+            oppName: fx.opponent_name || opp,
+            venue: fx.venue || 'H',
+            label: `${opp}(${fx.venue || 'H'})`,
+            defRank,
+            attRank,
+            gaPerGame: rec.ga_per_game != null ? Number(rec.ga_per_game) : null,
+            gfPerGame: rec.gf_per_game != null ? Number(rec.gf_per_game) : null,
+            defLabel: rec.def_label || '',
+            attLabel: rec.att_label || '',
+            fplDiff
+          });
+        }
+
+        const horizonSlice = next5.slice(0, horizon).filter(x => !x.blank);
+        const avgDefRank = horizonSlice.length
+          ? horizonSlice.reduce((s, x) => s + x.defRank, 0) / horizonSlice.length
+          : 10.5;
+        const avgAttRank = horizonSlice.length
+          ? horizonSlice.reduce((s, x) => s + x.attRank, 0) / horizonSlice.length
+          : 10.5;
+        const avgFplDiff = horizonSlice.length
+          ? horizonSlice.reduce((s, x) => s + x.fplDiff, 0) / horizonSlice.length
+          : 3.0;
+
+        // Also store N1, N3, N5 averages for tooltips / sub-labels
+        const avgFor = (n, key) => {
+          const sl = next5.slice(0, n).filter(x => !x.blank);
+          return sl.length ? sl.reduce((s, x) => s + x[key], 0) / sl.length : null;
+        };
+
+        clubFdrInfo[club] = {
+          next5,
+          avgDefRank,
+          avgAttRank,
+          avgFplDiff,
+          def1: avgFor(1, 'defRank'),
+          def3: avgFor(3, 'defRank'),
+          def5: avgFor(5, 'defRank'),
+          att1: avgFor(1, 'attRank'),
+          att3: avgFor(3, 'attRank'),
+          att5: avgFor(5, 'attRank'),
+          fpl1: avgFor(1, 'fplDiff'),
+          fpl3: avgFor(3, 'fplDiff'),
+          fpl5: avgFor(5, 'fplDiff')
+        };
+      });
+
+      // Min/max bounds across all 20 clubs for clean 0-100 FDR pillar scoring
+      const defVals = allClubs.map(c => clubFdrInfo[c].avgDefRank);
+      const attVals = allClubs.map(c => clubFdrInfo[c].avgAttRank);
+      const fplVals = allClubs.map(c => 6 - clubFdrInfo[c].avgFplDiff); // higher = easier
+      const fdrBounds = {
+        defMin: Math.min(...defVals, 1),
+        defMax: Math.max(...defVals, 20),
+        attMin: Math.min(...attVals, 1),
+        attMax: Math.max(...attVals, 20),
+        fplMin: Math.min(...fplVals, 1),
+        fplMax: Math.max(...fplVals, 5)
+      };
+
+      const scaleRange = (v, lo, hi) => hi > lo ? clamp(((v - lo) / (hi - lo)) * 100, 0, 100) : 50;
+
+      // Build base player objects
+      const rawPlayers = Object.values(raw.players || {});
+      const players = [];
+      const isLatestGw = gw === Number(raw.current_gw);
+
+      rawPlayers.forEach(p => {
+        const cost = Number(p.cost || 0);
+        const pos = String(p.position || '').toUpperCase();
+        if (cost <= 0 || !POSITIONS.includes(pos)) return;
+
+        const gwp = p.gw_points || {};
+        const gwm = p.gw_minutes || {};
+
+        let seasonPts = 0;
+        let seasonMins = 0;
+        for (let g = 1; g <= gw; g++) {
+          seasonPts += Number(gwp[String(g)] || 0);
+          seasonMins += Number(gwm[String(g)] || 0);
+        }
+        // Fallback if gw_minutes absent (older snapshot)
+        if (seasonMins === 0 && Number(p.minutes || 0) > 0 && isLatestGw) {
+          seasonMins = Number(p.minutes || 0);
+        }
+
+        const pts1w = Number(gwp[String(gw)] || 0);
+        const pts3w = recentGws3.reduce((s, g) => s + Number(gwp[String(g)] || 0), 0);
+        const pts5w = recentGws5.reduce((s, g) => s + Number(gwp[String(g)] || 0), 0);
+
+        const minsLog5 = recentGws5.map(g => ({
+          gw: g,
+          mins: Number(gwm[String(g)] || 0),
+          pts: Number(gwp[String(g)] || 0)
+        }));
+        const mins1w = Number(gwm[String(gw)] || 0);
+        const mins3w = recentGws3.reduce((s, g) => s + Number(gwm[String(g)] || 0), 0);
+        const mins5w = minsLog5.reduce((s, x) => s + x.mins, 0);
+        const gamesPlayedL5 = minsLog5.filter(x => x.mins > 0).length;
+        const starts60L5 = minsLog5.filter(x => x.mins >= 60).length;
+        const minsPctL5 = maxPossibleL5 > 0 ? Math.min(100, (mins5w / maxPossibleL5) * 100) : 0;
+        const minsPctL3 = maxPossibleL3 > 0 ? Math.min(100, (mins3w / maxPossibleL3) * 100) : 0;
+
+        const ppmSeason = seasonPts / cost;
+        const ppm1w = pts1w / cost;
+        const ppm3w = pts3w / cost;
+        const ppm5w = pts5w / cost;
+
+        // Position-specific FDR
+        const cf = clubFdrInfo[p.team] || { next5: [], avgDefRank: 10.5, avgAttRank: 10.5, avgFplDiff: 3.0 };
+        const isAttacker = (pos === 'MID' || pos === 'FWD');
+        const posFdrAvg = isAttacker ? cf.avgDefRank : cf.avgAttRank;
+        const posFdr1 = isAttacker ? cf.def1 : cf.att1;
+        const posFdr3 = isAttacker ? cf.def3 : cf.att3;
+        const posFdr5 = isAttacker ? cf.def5 : cf.att5;
+        const fplFdrAvg = cf.avgFplDiff;
+
+        const fdrScore = state.fdrMode === 'official'
+          ? scaleRange(6 - fplFdrAvg, fdrBounds.fplMin, fdrBounds.fplMax)
+          : (isAttacker
+              ? scaleRange(posFdrAvg, fdrBounds.defMin, fdrBounds.defMax)
+              : scaleRange(posFdrAvg, fdrBounds.attMin, fdrBounds.attMax));
+
+        const minsScore = clamp(0.75 * minsPctL5 + 0.25 * minsPctL3, 0, 100);
+
+        // Availability
+        const status = p.status || 'a';
+        const chance = p.chance_of_playing;
+        const isOut = status === 'i' || status === 's' || status === 'u' || chance === 0;
+        const isDoubt = !isOut && (status === 'd' || (chance != null && chance < 100));
+
+        // Mini-league ownership
+        const ownersById = ownership.byId[p.id];
+        const ownersByKey = ownership.byKey[`${(p.web_name || '').toLowerCase()}|${(p.team || '').toUpperCase()}`];
+        const owners = ownersById || ownersByKey || [];
+
+        players.push({
+          id: p.id,
+          name: p.web_name,
+          fullName: p.full_name || p.web_name,
+          team: p.team,
+          pos,
+          cost,
+          seasonPts,
+          seasonMins,
+          pts1w,
+          pts3w,
+          pts5w,
+          ppmSeason,
+          ppm1w,
+          ppm3w,
+          ppm5w,
+          mins1w,
+          mins3w,
+          mins5w,
+          minsPctL5,
+          minsPctL3,
+          gamesPlayedL5,
+          starts60L5,
+          minsLog5,
+          posFdrAvg,
+          posFdr1,
+          posFdr3,
+          posFdr5,
+          fplFdrAvg,
+          fdrScore,
+          minsScore,
+          next5: cf.next5 || [],
+          status,
+          chance,
+          news: p.news || '',
+          isOut,
+          isDoubt,
+          selectedBy: Number(p.selected_by_percent || 0),
+          goals: Number(p.goals_scored || 0),
+          assists: Number(p.assists || 0),
+          cleanSheets: Number(p.clean_sheets || 0),
+          owners,
+          ownerCount: owners.length
+        });
+      });
+
+      // Normalize Season Pts/£m and Recent 1W/3W/5W Pts/£m strictly within each position
+      const mix = RECENT_MIXES[state.recentMix] || RECENT_MIXES.balanced;
+      const wSum = (state.weights.season + state.weights.recent + state.weights.mins + state.weights.fdr) || 1;
+      const nw = {
+        season: state.weights.season / wSum,
+        recent: state.weights.recent / wSum,
+        mins:   state.weights.mins / wSum,
+        fdr:    state.weights.fdr / wSum
+      };
+
+      const byPos = { GKP: [], DEF: [], MID: [], FWD: [] };
+      players.forEach(p => byPos[p.pos].push(p));
+
+      const posMaxStats = {};
+
+      POSITIONS.forEach(pos => {
+        const list = byPos[pos];
+        // Use active players (>= 90m in L5 or >= 180 season mins) to compute fair normalization caps
+        const pool = list.filter(p => p.mins5w >= 90 || p.seasonMins >= 180);
+        const ref = pool.length >= 5 ? pool : list;
+
+        const maxSeasonPpm = Math.max(0.1, ...ref.map(p => Math.max(0, p.ppmSeason)));
+        const max1wPpm     = Math.max(0.1, ...ref.map(p => Math.max(0, p.ppm1w)));
+        const max3wPpm     = Math.max(0.1, ...ref.map(p => Math.max(0, p.ppm3w)));
+        const max5wPpm     = Math.max(0.1, ...ref.map(p => Math.max(0, p.ppm5w)));
+
+        posMaxStats[pos] = { maxSeasonPpm, max1wPpm, max3wPpm, max5wPpm };
+
+        list.forEach(p => {
+          const sSeason = clamp((Math.max(0, p.ppmSeason) / maxSeasonPpm) * 100, 0, 100);
+          const s1w = clamp((Math.max(0, p.ppm1w) / max1wPpm) * 100, 0, 100);
+          const s3w = clamp((Math.max(0, p.ppm3w) / max3wPpm) * 100, 0, 100);
+          const s5w = clamp((Math.max(0, p.ppm5w) / max5wPpm) * 100, 0, 100);
+          const sRecent = clamp(mix.w1 * s1w + mix.w3 * s3w + mix.w5 * s5w, 0, 100);
+
+          const powerScore =
+            nw.season * sSeason +
+            nw.recent * sRecent +
+            nw.mins   * p.minsScore +
+            nw.fdr    * p.fdrScore;
+
+          p.seasonScore = sSeason;
+          p.recentScore = sRecent;
+          p.s1w = s1w;
+          p.s3w = s3w;
+          p.s5w = s5w;
+          p.powerScore = powerScore;
+          p.contrib = {
+            season: nw.season * sSeason,
+            recent: nw.recent * sRecent,
+            mins:   nw.mins   * p.minsScore,
+            fdr:    nw.fdr    * p.fdrScore
+          };
+          p.posMax = posMaxStats[pos];
+        });
+
+        // Assign canonical Position Power Rank (after minMins & hideOut eligibility so #1 is always a true contender)
+        const eligible = list.filter(p => p.mins5w >= state.minMins && (!state.hideOut || !p.isOut));
+        eligible.sort((a, b) =>
+          (b.powerScore - a.powerScore) ||
+          (b.ppm3w - a.ppm3w) ||
+          (b.seasonPts - a.seasonPts)
+        );
+        eligible.forEach((p, idx) => { p.posRank = idx + 1; });
+        list.filter(p => p.posRank == null).forEach(p => { p.posRank = 999; });
+      });
+
+      state.lastComputedByPos = byPos;
+      state.lastComputedAll = players;
+      state.startUpcomingGw = startGw;
+      state.leagueManagers = ownership.managers;
+    }
+
+    function applyFilters(list) {
+      const q = state.search.trim().toLowerCase();
+      return list.filter(p => {
+        if (p.mins5w < state.minMins) return false;
+        if (state.hideOut && p.isOut) return false;
+        if (p.cost > state.maxPrice + 0.001) return false;
+        if (state.club !== 'ALL' && p.team !== state.club) return false;
+        if (state.leagueFilter === 'FREE' && p.ownerCount > 0) return false;
+        if (state.leagueFilter === 'OWNED' && p.ownerCount === 0) return false;
+        if (state.leagueFilter.startsWith('MGR:')) {
+          const targetMgr = state.leagueFilter.slice(4);
+          if (!p.owners.includes(targetMgr)) return false;
+        }
+        if (q) {
+          const hay = `${p.name} ${p.fullName} ${p.team} ${p.pos}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function sortPlayers(list) {
+      const key = state.sortKey;
+      const dir = state.sortAsc ? 1 : -1;
+      return [...list].sort((a, b) => {
+        if (key === 'name' || key === 'team' || key === 'pos') {
+          return dir * String(a[key]).localeCompare(String(b[key]));
+        }
+        const av = key === 'fdrMetric'
+          ? (state.fdrMode === 'official' ? -a.fplFdrAvg : a.posFdrAvg)
+          : Number(a[key] ?? 0);
+        const bv = key === 'fdrMetric'
+          ? (state.fdrMode === 'official' ? -b.fplFdrAvg : b.posFdrAvg)
+          : Number(b[key] ?? 0);
+        if (av !== bv) return dir * (av - bv);
+        return (b.powerScore - a.powerScore) || (b.seasonPts - a.seasonPts);
+      });
+    }
+
+    function renderStatusAndLegend() {
+      const raw = state.raw;
+      const cur = Number(raw.current_gw || 1);
+      const nextGw = state.startUpcomingGw;
+      const finLabel = (state.selectedGw === cur && !raw.current_gw_finished) ? 'Live' : 'Final';
+      document.getElementById('data-status-text').textContent =
+        `GW ${state.selectedGw} (${finLabel}) · Fixtures GW ${nextGw}–${Math.min(38, nextGw + state.horizon - 1)}`;
+
+      const leg = document.getElementById('fdr-legend-group');
+      if (state.fdrMode === 'official') {
+        leg.innerHTML = `
+          <span style="font-weight:700; color:var(--text-primary);">Official FPL FDR:</span>
+          <span class="fx-chip fx-1">1 Very Easy</span>
+          <span class="fx-chip fx-2">2 Easy</span>
+          <span class="fx-chip fx-3">3 Moderate</span>
+          <span class="fx-chip fx-4">4 Tough</span>
+          <span class="fx-chip fx-5">5 Hardest</span>
+        `;
+      } else {
+        leg.innerHTML = `
+          <span style="font-weight:700; color:var(--text-primary);">Position FDR (Opp Att/Def Rank):</span>
+          <span class="fx-chip fx-2">#17–20 Easiest</span>
+          <span class="fx-chip fx-1">#12–16 Favorable</span>
+          <span class="fx-chip fx-3">#7–11 Moderate</span>
+          <span class="fx-chip fx-4">#4–6 Tough</span>
+          <span class="fx-chip fx-5">#1–3 Hardest</span>
+        `;
+      }
+    }
+
+    function renderLeadersStrip() {
+      const container = document.getElementById('leaders-grid');
+      container.innerHTML = POSITIONS.map(pos => {
+        const meta = POS_META[pos];
+        const filtered = applyFilters(state.lastComputedByPos[pos] || []);
+        const top3 = [...filtered].sort((a, b) => b.powerScore - a.powerScore).slice(0, 3);
+        const rowsHtml = top3.length
+          ? top3.map((p, idx) => {
+              const fdrTxt = state.fdrMode === 'official'
+                ? `FDR ${p.fplFdrAvg.toFixed(1)}`
+                : `FDR ${p.posFdrAvg.toFixed(1)}`;
+              return `
+                <div class="leader-row ${idx === 0 ? 'rank-1' : ''}">
+                  <div class="leader-rank-num">#${idx + 1}</div>
+                  <div class="leader-name-block">
+                    <div class="leader-player-name">
+                      <span>${esc(p.name)}</span>
+                      <span style="font-size:0.68rem; color:var(--text-muted); font-family:var(--font-mono);">${esc(p.team)} · £${p.cost.toFixed(1)}m</span>
+                    </div>
+                    <div class="leader-player-sub">
+                      3W: ${p.ppm3w.toFixed(2)}/£ · L5: ${p.mins5w}m · ${fdrTxt}
+                    </div>
+                  </div>
+                  <div class="leader-score-pill">${p.powerScore.toFixed(1)}</div>
+                </div>
+              `;
+            }).join('')
+          : `<div style="font-size:0.78rem; color:var(--text-muted); padding:14px 4px; text-align:center;">No matching ${pos} players</div>`;
+
+        return `
+          <div class="leader-card pos-card-${pos}" data-focus-pos="${pos}" title="Click to view ${meta.label}">
+            <div class="leader-card-head">
+              <div class="leader-card-title">
+                <span class="pos-badge pos-${pos}">${pos}</span>
+                <span>${meta.label}</span>
+              </div>
+              <span class="leader-card-meta" style="white-space:nowrap;">${filtered.length} · ${meta.fdrLabel.replace('FDR ', '')}</span>
+            </div>
+            <div class="leader-top3">${rowsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.leader-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const pos = card.dataset.focusPos;
+          if (state.view === 'SPLIT') {
+            const sec = document.getElementById('pos-section-' + pos);
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            setView(pos);
+          }
+        });
+      });
+    }
+
+    function renderMinsBarsHtml(p) {
+      const bars = p.minsLog5.map(item => {
+        const h = item.mins <= 0 ? 2 : Math.max(4, Math.round((item.mins / 90) * 18));
+        let cls = 'zero';
+        if (item.mins >= 75) cls = 'full';
+        else if (item.mins >= 45) cls = 'good';
+        else if (item.mins > 0) cls = 'part';
+        return `<span class="mbar ${cls}" style="height:${h}px" title="GW ${item.gw}: ${item.mins} mins (${item.pts} pts)"></span>`;
+      }).join('');
+      const tooltip = p.minsLog5.map(x => `GW${x.gw}: ${x.mins}m (${x.pts}pts)`).join(' · ');
+      return `
+        <div class="mins-cell" title="${esc(tooltip)}">
+          <div class="mins-bars">${bars}</div>
+          <div class="mins-text">
+            <span class="mins-total">${p.mins5w}m <span style="color:var(--text-muted); font-weight:600;">(${Math.round(p.minsPctL5)}%)</span></span>
+            <span class="mins-sub">L1:${p.mins1w} · L3:${p.mins3w} · ${p.gamesPlayedL5}/${p.minsLog5.length} app</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFixturesHtml(p) {
+      const isAtt = (p.pos === 'MID' || p.pos === 'FWD');
+      const chips = p.next5.map((fx, idx) => {
+        const horizonCls = idx < state.horizon ? 'in-horizon' : 'out-horizon';
+        if (fx.blank) {
+          return `<span class="fx-chip fx-none ${horizonCls}" title="GW ${fx.gw}: Blank">BGW</span>`;
+        }
+        const rankVal = isAtt ? fx.defRank : fx.attRank;
+        const cls = state.fdrMode === 'official' ? fplDiffToFxClass(fx.fplDiff) : rankToFxClass(rankVal);
+        const statTxt = isAtt
+          ? `Opp Def Rank #${fx.defRank}/20${fx.gaPerGame != null ? ` (${fx.gaPerGame.toFixed(2)} GA/G)` : ''} ${fx.defLabel ? '· ' + fx.defLabel : ''}`
+          : `Opp Att Rank #${fx.attRank}/20${fx.gfPerGame != null ? ` (${fx.gfPerGame.toFixed(2)} GF/G)` : ''} ${fx.attLabel ? '· ' + fx.attLabel : ''}`;
+        const tip = `GW ${fx.gw}: ${fx.oppName} (${fx.venue}) | ${statTxt} | FPL FDR ${fx.fplDiff}`;
+        return `<span class="fx-chip ${cls} ${horizonCls}" title="${esc(tip)}">${esc(fx.label)}</span>`;
+      }).join('');
+      return `<div class="fx-strip">${chips}</div>`;
+    }
+
+    function renderDetailDrawerHtml(p, colSpan) {
+      const isAtt = (p.pos === 'MID' || p.pos === 'FWD');
+      const logCards = p.minsLog5.map(x => {
+        const ptColor = x.pts >= 8 ? 'var(--accent-mint)' : (x.pts >= 5 ? 'var(--accent-blue)' : (x.pts <= 1 ? 'var(--text-muted)' : 'var(--text-primary)'));
+        const minColor = x.mins >= 75 ? 'var(--accent-mint)' : (x.mins >= 45 ? 'var(--accent-blue)' : (x.mins > 0 ? 'var(--accent-gold)' : 'var(--accent-red)'));
+        return `
+          <div class="gw-log-card">
+            <div class="gw-log-gw">GW ${x.gw}</div>
+            <div class="gw-log-pts" style="color:${ptColor}">${x.pts} pts</div>
+            <div class="gw-log-mins" style="color:${minColor}">${x.mins}'</div>
+          </div>
+        `;
+      }).join('');
+
+      const pillars = [
+        { label: `Season Pts/£m (${p.ppmSeason.toFixed(2)})`, score: p.seasonScore, color: 'var(--pillar-season)', w: state.weights.season },
+        { label: `Recent Pts/£m (1W ${p.ppm1w.toFixed(2)} · 3W ${p.ppm3w.toFixed(2)} · 5W ${p.ppm5w.toFixed(2)})`, score: p.recentScore, color: 'var(--pillar-recent)', w: state.weights.recent },
+        { label: `Minutes Security (${Math.round(p.minsPctL5)}% L5 · ${Math.round(p.minsPctL3)}% L3)`, score: p.minsScore, color: 'var(--pillar-mins)', w: state.weights.mins },
+        { label: `${isAtt ? 'Pos FDR vs Def' : 'Pos FDR vs Att'} (${p.posFdrAvg.toFixed(1)} avg)`, score: p.fdrScore, color: 'var(--pillar-fdr)', w: state.weights.fdr }
+      ];
+
+      const pillarHtml = pillars.map(pl => `
+        <div class="pillar-item">
+          <div class="pillar-item-top">
+            <span style="color:var(--text-secondary)">${esc(pl.label)}</span>
+            <span class="mono-strong" style="color:${pl.color}">${pl.score.toFixed(1)}</span>
+          </div>
+          <div class="pillar-track">
+            <div class="pillar-fill" style="width:${pl.score.toFixed(1)}%; background:${pl.color}"></div>
+          </div>
+        </div>
+      `).join('');
+
+      const fixRows = p.next5.map(fx => {
+        if (fx.blank) {
+          return `<div class="fixture-detail-item"><span>GW ${fx.gw}</span><span style="color:var(--text-muted)">Blank Gameweek</span></div>`;
+        }
+        const rankVal = isAtt ? fx.defRank : fx.attRank;
+        const cls = state.fdrMode === 'official' ? fplDiffToFxClass(fx.fplDiff) : rankToFxClass(rankVal);
+        const detailMetric = isAtt
+          ? `Def #${fx.defRank} (${fx.gaPerGame != null ? fx.gaPerGame.toFixed(2) + ' GA/G' : '—'})`
+          : `Att #${fx.attRank} (${fx.gfPerGame != null ? fx.gfPerGame.toFixed(2) + ' GF/G' : '—'})`;
+        return `
+          <div class="fixture-detail-item">
+            <span style="font-family:var(--font-mono); color:var(--text-muted);">GW ${fx.gw}</span>
+            <span class="fx-chip ${cls}" style="min-width:54px;">${esc(fx.label)}</span>
+            <span style="color:var(--text-primary); font-family:var(--font-mono); font-size:0.72rem;">${esc(detailMetric)}</span>
+            <span style="color:var(--text-muted); font-size:0.7rem;">FPL ${fx.fplDiff}</span>
+          </div>
+        `;
+      }).join('');
+
+      const ownersHtml = p.owners.length
+        ? p.owners.map(m => `<span class="owner-chip">${esc(m)}</span>`).join('')
+        : `<span class="league-tag free" style="font-size:0.72rem; padding:3px 8px;">Unowned Free Agent in Blue Square</span>`;
+
+      const newsHtml = p.news
+        ? `<div style="margin-top:6px; padding:6px 8px; border-radius:6px; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.28); color:#fbbf24; font-size:0.74rem;"><i class="fa-solid fa-triangle-exclamation"></i> ${esc(p.news)}</div>`
+        : '';
+
+      return `
+        <tr class="detail-row">
+          <td colspan="${colSpan}">
+            <div class="detail-panel">
+              <div class="detail-box">
+                <div class="detail-box-title">
+                  <span>Recent 5-GW Log · ${esc(p.fullName)}</span>
+                  <span style="font-family:var(--font-mono); color:var(--text-primary);">Season: ${p.seasonPts} pts · ${p.seasonMins}'</span>
+                </div>
+                <div class="gw-log-grid">${logCards}</div>
+                <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:0.74rem; color:var(--text-secondary); margin-top:4px; font-family:var(--font-mono);">
+                  <span>G: <strong style="color:var(--text-primary)">${p.goals}</strong></span>
+                  <span>A: <strong style="color:var(--text-primary)">${p.assists}</strong></span>
+                  <span>CS: <strong style="color:var(--text-primary)">${p.cleanSheets}</strong></span>
+                  <span>FPL Owned: <strong style="color:var(--text-primary)">${p.selectedBy.toFixed(1)}%</strong></span>
+                </div>
+                <div style="margin-top:4px;">
+                  <div style="font-size:0.69rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Blue Square Ownership (${p.ownerCount})</div>
+                  <div class="owners-wrap">${ownersHtml}</div>
+                </div>
+                ${newsHtml}
+              </div>
+
+              <div class="detail-box">
+                <div class="detail-box-title">
+                  <span>Power Score Breakdown (Within ${p.pos})</span>
+                  <span style="font-family:var(--font-mono); color:var(--accent-mint);">${p.powerScore.toFixed(1)} / 100</span>
+                </div>
+                <div class="pillar-list">${pillarHtml}</div>
+              </div>
+
+              <div class="detail-box">
+                <div class="detail-box-title">
+                  <span>Upcoming Fixtures (${isAtt ? 'vs Opp Defense' : 'vs Opp Attack'})</span>
+                  <span style="font-family:var(--font-mono); color:var(--accent-purple);">
+                    1W:${p.posFdr1 != null ? p.posFdr1.toFixed(0) : '—'} · 3W:${p.posFdr3 != null ? p.posFdr3.toFixed(1) : '—'} · 5W:${p.posFdr5 != null ? p.posFdr5.toFixed(1) : '—'}
+                  </span>
+                </div>
+                <div class="fixture-detail-list">${fixRows}</div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      `;
+    }
+
+    function renderTableBlock({ id, title, subtitle, posCode, rows, totalCount, showPosCol, limit }) {
+      const colSpan = showPosCol ? 13 : 12;
+      const sliced = limit && rows.length > limit ? rows.slice(0, limit) : rows;
+      const meta = posCode ? POS_META[posCode] : null;
+      const fdrColLabel = state.fdrMode === 'official'
+        ? `FPL FDR (${state.horizon}W)`
+        : (posCode ? `${meta.fdrLabel.replace('FDR ', '')} (${state.horizon}W)` : `Pos FDR (${state.horizon}W)`);
+
+      const th = (key, label, align = '') => {
+        const active = state.sortKey === key;
+        const ind = active ? (state.sortAsc ? ' ▲' : ' ▼') : '';
+        return `<th class="${align} ${active ? 'sorted' : ''}" data-sort="${key}">${label}${ind}</th>`;
+      };
+
+      const bodyHtml = sliced.length
+        ? sliced.map((p, idx) => {
+            const rankDisplay = showPosCol ? (idx + 1) : p.posRank;
+            const rankCls = rankDisplay === 1 ? 'r1' : (rankDisplay === 2 ? 'r2' : (rankDisplay === 3 ? 'r3' : ''));
+            const isExp = state.expandedIds.has(p.id);
+
+            const statusBadge = p.isOut
+              ? `<span class="status-flag out" title="${esc(p.news || 'Unavailable')}">OUT</span>`
+              : (p.isDoubt
+                  ? `<span class="status-flag doubt" title="${esc(p.news || 'Doubtful')}">${p.chance != null ? p.chance + '%' : '!'}</span>`
+                  : '');
+
+            const leagueBadge = p.ownerCount > 0
+              ? `<span class="league-tag owned" title="Owned by: ${esc(p.owners.join(', '))}">BS:${p.ownerCount}</span>`
+              : `<span class="league-tag free" title="Unowned Free Agent in Blue Square">FREE</span>`;
+
+            const fdrPillVal = state.fdrMode === 'official' ? p.fplFdrAvg.toFixed(2) : p.posFdrAvg.toFixed(1);
+            const fdrPillCls = state.fdrMode === 'official'
+              ? fplDiffToFxClass(Math.round(p.fplFdrAvg))
+              : rankToFxClass(p.posFdrAvg);
+
+            const fdrSub = state.fdrMode === 'official'
+              ? `1W:${p.fplFdrAvg != null ? (p.next5[0] && !p.next5[0].blank ? p.next5[0].fplDiff : '—') : '—'}`
+              : `1W:${p.posFdr1 != null ? p.posFdr1.toFixed(0) : '—'} · 3W:${p.posFdr3 != null ? p.posFdr3.toFixed(1) : '—'}`;
+
+            const posMax = p.posMax || { maxSeasonPpm: 15, max1wPpm: 2, max3wPpm: 5, max5wPpm: 7 };
+
+            const mainRow = `
+              <tr class="player-row ${isExp ? 'expanded' : ''}" data-pid="${p.id}">
+                <td class="center"><span class="rank-badge ${rankCls}">${rankDisplay}</span></td>
+                ${showPosCol ? `<td class="center"><span class="pos-badge pos-${p.pos}">${p.pos}</span></td>` : ''}
+                <td>
+                  <div class="player-cell">
+                    <span class="club-pill">${esc(p.team)}</span>
+                    <div class="player-meta-wrap">
+                      <div class="player-name-line">
+                        <span>${esc(p.name)}</span>
+                        ${statusBadge}
+                      </div>
+                      <div class="player-sub-line">
+                        <span>${p.selectedBy.toFixed(1)}% FPL</span>
+                        ${leagueBadge}
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td class="num mono-strong">£${p.cost.toFixed(1)}m</td>
+                <td>
+                  <div class="power-cell" title="Season: ${p.seasonScore.toFixed(0)} | Recent: ${p.recentScore.toFixed(0)} | Mins: ${p.minsScore.toFixed(0)} | FDR: ${p.fdrScore.toFixed(0)}">
+                    <div class="power-score-row">
+                      <span class="power-num" style="color:${powerColor(p.powerScore)}">${p.powerScore.toFixed(1)}</span>
+                      <span style="font-size:0.65rem; color:var(--text-muted); font-family:var(--font-mono);">/100</span>
+                    </div>
+                    <div class="power-bar">
+                      <div class="pb-seg pb-season" style="width:${p.contrib.season.toFixed(1)}%"></div>
+                      <div class="pb-seg pb-recent" style="width:${p.contrib.recent.toFixed(1)}%"></div>
+                      <div class="pb-seg pb-mins"   style="width:${p.contrib.mins.toFixed(1)}%"></div>
+                      <div class="pb-seg pb-fdr"    style="width:${p.contrib.fdr.toFixed(1)}%"></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="num">
+                  <div class="metric-cell">
+                    <span class="metric-main ${valHeatClass(p.ppmSeason, posMax.maxSeasonPpm)}">${p.ppmSeason.toFixed(2)}</span>
+                    <span class="metric-sub">${p.seasonPts} pts</span>
+                  </div>
+                </td>
+                <td class="num">
+                  <div class="metric-cell">
+                    <span class="metric-main ${valHeatClass(p.ppm1w, posMax.max1wPpm)}">${p.ppm1w.toFixed(2)}</span>
+                    <span class="metric-sub">${p.pts1w} pts</span>
+                  </div>
+                </td>
+                <td class="num">
+                  <div class="metric-cell">
+                    <span class="metric-main ${valHeatClass(p.ppm3w, posMax.max3wPpm)}">${p.ppm3w.toFixed(2)}</span>
+                    <span class="metric-sub">${p.pts3w} pts</span>
+                  </div>
+                </td>
+                <td class="num">
+                  <div class="metric-cell">
+                    <span class="metric-main ${valHeatClass(p.ppm5w, posMax.max5wPpm)}">${p.ppm5w.toFixed(2)}</span>
+                    <span class="metric-sub">${p.pts5w} pts</span>
+                  </div>
+                </td>
+                <td>${renderMinsBarsHtml(p)}</td>
+                <td class="center">
+                  <div style="display:flex; flex-direction:column; align-items:center; gap:2px;">
+                    <span class="fdr-score-pill ${fdrPillCls}">${fdrPillVal}</span>
+                    <span class="metric-sub">${fdrSub}</span>
+                  </div>
+                </td>
+                <td>${renderFixturesHtml(p)}</td>
+                <td class="center"><i class="fa-solid fa-chevron-down expand-chevron"></i></td>
+              </tr>
+            `;
+
+            return isExp ? (mainRow + renderDetailDrawerHtml(p, colSpan)) : mainRow;
+          }).join('')
+        : `<tr><td colspan="${colSpan}" class="empty-state">No players match your current filters. Try lowering the Min Mins filter or broadening your search.</td></tr>`;
+
+      const showMoreBtn = (posCode && rows.length > sliced.length)
+        ? `<button class="btn-action" data-expand-pos="${posCode}">Show All ${rows.length} ${posCode} <i class="fa-solid fa-arrow-down"></i></button>`
+        : (posCode && state.perPosLimitOverride[posCode]
+            ? `<button class="btn-action" data-collapse-pos="${posCode}">Show Top ${state.splitLimit}</button>`
+            : '');
+
+      const focusBtn = (posCode && state.view === 'SPLIT')
+        ? `<button class="btn-action" data-isolate-pos="${posCode}">Focus ${posCode} <i class="fa-solid fa-expand"></i></button>`
+        : '';
+
+      return `
+        <section class="card-panel ${posCode ? 'pos-section-' + posCode : ''}" id="${id}">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="panel-title">
+                ${posCode ? `<span class="pos-badge pos-${posCode}">${posCode}</span>` : `<i class="fa-solid fa-ranking-star" style="color:var(--accent-mint)"></i>`}
+                <span>${esc(title)}</span>
+                <span style="font-size:0.76rem; color:var(--text-muted); font-family:var(--font-mono); font-weight:600;">(${rows.length} qualifying)</span>
+              </h2>
+              <span class="panel-subtitle">${esc(subtitle)}</span>
+            </div>
+            <div class="panel-actions">
+              ${posCode ? `<span class="fdr-basis-tag"><i class="fa-solid fa-crosshairs"></i> ${meta.fdrLabel}</span>` : ''}
+              ${focusBtn}
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="pr-table">
+              <thead>
+                <tr class="group-row">
+                  <th colspan="${showPosCol ? 5 : 4}">Player &amp; Composite Power</th>
+                  <th colspan="4" class="center grp-val">Points Per Cost (Pts / £m)</th>
+                  <th class="grp-mins">Recent Pitch Time</th>
+                  <th colspan="3" class="grp-fdr">Upcoming Position-Based Fixtures (GW ${state.startUpcomingGw}–${Math.min(38, state.startUpcomingGw + 4)})</th>
+                </tr>
+                <tr>
+                  ${th('posRank', '#', 'center')}
+                  ${showPosCol ? th('pos', 'Pos', 'center') : ''}
+                  ${th('name', 'Player')}
+                  ${th('cost', 'Price', 'num')}
+                  ${th('powerScore', 'Power')}
+                  ${th('ppmSeason', 'Season/£', 'num')}
+                  ${th('ppm1w', '1W/£', 'num')}
+                  ${th('ppm3w', '3W/£', 'num')}
+                  ${th('ppm5w', '5W/£', 'num')}
+                  ${th('mins5w', 'Mins (L5)')}
+                  ${th('fdrMetric', fdrColLabel, 'center')}
+                  <th style="cursor:default;">Next 5 Fixtures</th>
+                  <th style="cursor:default;"></th>
+                </tr>
+              </thead>
+              <tbody>${bodyHtml}</tbody>
+            </table>
+          </div>
+
+          <div class="section-footer">
+            <span>Showing <strong>${sliced.length}</strong> of <strong>${rows.length}</strong> qualifying ${posCode || ''} players (out of ${totalCount} total) · Click any row to expand match log &amp; pillar breakdown</span>
+            <div style="display:flex; gap:8px;">${showMoreBtn}</div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderRankings() {
+      const container = document.getElementById('rankings-container');
+      document.getElementById('split-limit-wrap').style.display = state.view === 'SPLIT' ? 'inline-flex' : 'none';
+
+      let html = '';
+      if (state.view === 'SPLIT') {
+        html = POSITIONS.map(pos => {
+          const allPos = state.lastComputedByPos[pos] || [];
+          const rows = sortPlayers(applyFilters(allPos));
+          const limit = state.perPosLimitOverride[pos] ? 999 : state.splitLimit;
+          return renderTableBlock({
+            id: 'pos-section-' + pos,
+            title: `${POS_META[pos].label} Power Rankings`,
+            subtitle: POS_META[pos].fdrDesc,
+            posCode: pos,
+            rows,
+            totalCount: allPos.length,
+            showPosCol: false,
+            limit
+          });
+        }).join('');
+      } else if (POSITIONS.includes(state.view)) {
+        const pos = state.view;
+        const allPos = state.lastComputedByPos[pos] || [];
+        const rows = sortPlayers(applyFilters(allPos));
+        html = renderTableBlock({
+          id: 'pos-section-' + pos,
+          title: `${POS_META[pos].label} Power Rankings`,
+          subtitle: POS_META[pos].fdrDesc,
+          posCode: pos,
+          rows,
+          totalCount: allPos.length,
+          showPosCol: false,
+          limit: 999
+        });
+      } else {
+        const allPlayers = state.lastComputedAll || [];
+        const rows = sortPlayers(applyFilters(allPlayers));
+        html = renderTableBlock({
+          id: 'pos-section-ALL',
+          title: 'All Positions Combined Power Rankings',
+          subtitle: 'Each player\'s Power Score is normalized within their own position; FDR reflects Opp Attack for GKP/DEF and Opp Defense for MID/FWD',
+          posCode: null,
+          rows,
+          totalCount: allPlayers.length,
+          showPosCol: true,
+          limit: 999
+        });
+      }
+
+      container.innerHTML = html;
+
+      // Bind sort headers
+      container.querySelectorAll('thead th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.sort;
+          if (state.sortKey === key) {
+            state.sortAsc = !state.sortAsc;
+          } else {
+            state.sortKey = key;
+            state.sortAsc = (key === 'posRank' || key === 'name' || key === 'cost');
+          }
+          renderRankings();
+        });
+      });
+
+      // Bind expandable player rows
+      container.querySelectorAll('tbody tr.player-row').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const pid = Number(tr.dataset.pid);
+          if (state.expandedIds.has(pid)) state.expandedIds.delete(pid);
+          else state.expandedIds.add(pid);
+          renderRankings();
+        });
+      });
+
+      // Bind Show All / Collapse / Focus buttons
+      container.querySelectorAll('[data-expand-pos]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.perPosLimitOverride[btn.dataset.expandPos] = true;
+          renderRankings();
+        });
+      });
+      container.querySelectorAll('[data-collapse-pos]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          delete state.perPosLimitOverride[btn.dataset.collapsePos];
+          renderRankings();
+        });
+      });
+      container.querySelectorAll('[data-isolate-pos]').forEach(btn => {
+        btn.addEventListener('click', () => setView(btn.dataset.isolatePos));
+      });
+    }
+
+    function syncWeightLabels() {
+      const wSum = (state.weights.season + state.weights.recent + state.weights.mins + state.weights.fdr) || 1;
+      ['season', 'recent', 'mins', 'fdr'].forEach(k => {
+        document.getElementById('w-' + k).value = String(state.weights[k]);
+        const pct = Math.round((state.weights[k] / wSum) * 100);
+        document.getElementById('lbl-w-' + k).textContent = `${pct}%`;
+      });
+    }
+
+    function setView(view) {
+      state.view = view;
+      document.querySelectorAll('#pos-view-tabs .tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === view);
+      });
+      renderRankings();
+    }
+
+    function renderAll() {
+      computeAllPlayers();
+      syncWeightLabels();
+      renderStatusAndLegend();
+      renderLeadersStrip();
+      renderRankings();
+    }
+
+    function exportCsv() {
+      const rows = (state.view === 'SPLIT' || state.view === 'ALL')
+        ? POSITIONS.flatMap(pos => sortPlayers(applyFilters(state.lastComputedByPos[pos] || [])))
+        : sortPlayers(applyFilters(state.lastComputedByPos[state.view] || []));
+
+      const header = [
+        'Position', 'Pos_Rank', 'Player', 'Full_Name', 'Club', 'Price_m', 'Power_Score',
+        'Season_Pts', 'Season_Pts_Per_Cost',
+        '1W_Pts', '1W_Pts_Per_Cost',
+        '3W_Pts', '3W_Pts_Per_Cost',
+        '5W_Pts', '5W_Pts_Per_Cost',
+        'Mins_L1', 'Mins_L3', 'Mins_L5', 'Mins_L5_Pct', 'Season_Mins',
+        `Pos_FDR_Next_${state.horizon}W`, `FPL_FDR_Next_${state.horizon}W`,
+        'Next_5_Fixtures', 'FPL_Selected_Pct', 'Blue_Square_Owners'
+      ];
+
+      const csvEscape = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [header.join(',')];
+      rows.forEach(p => {
+        const fxList = p.next5.map(f => f.blank ? 'BGW' : f.label).join(' | ');
+        lines.push([
+          p.pos, p.posRank, p.name, p.fullName, p.team, p.cost.toFixed(1), p.powerScore.toFixed(2),
+          p.seasonPts, p.ppmSeason.toFixed(3),
+          p.pts1w, p.ppm1w.toFixed(3),
+          p.pts3w, p.ppm3w.toFixed(3),
+          p.pts5w, p.ppm5w.toFixed(3),
+          p.mins1w, p.mins3w, p.mins5w, p.minsPctL5.toFixed(1), p.seasonMins,
+          p.posFdrAvg.toFixed(2), p.fplFdrAvg.toFixed(2),
+          fxList, p.selectedBy.toFixed(1), p.owners.join('; ')
+        ].map(csvEscape).join(','));
+      });
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `fpl_player_power_rankings_gw${state.selectedGw}_${state.view.toLowerCase()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function populateDropdowns() {
+      const raw = state.raw;
+      const curGw = Number(raw.current_gw || 1);
+      const gwSel = document.getElementById('select-gw');
+      const gws = [];
+      for (let g = curGw; g >= 1; g--) gws.push(g);
+      gwSel.innerHTML = gws.map(g =>
+        `<option value="${g}">GW ${g}${g === curGw ? ' (Latest)' : ''}</option>`
+      ).join('');
+      state.selectedGw = curGw;
+      gwSel.value = String(curGw);
+
+      // Clubs
+      const clubs = Object.keys(raw.team_fixtures_fdr || {}).sort();
+      const clubSel = document.getElementById('filter-club');
+      clubSel.innerHTML = `<option value="ALL">All Clubs (${clubs.length})</option>` +
+        clubs.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+
+      // League managers
+      const ownership = buildLeagueOwnershipMap(raw, curGw);
+      const lgSel = document.getElementById('filter-league');
+      lgSel.innerHTML = `
+        <option value="ALL">All Players</option>
+        <option value="FREE">Free Agents (Unowned)</option>
+        <option value="OWNED">Owned in Blue Square</option>
+        <optgroup label="Filter by Manager Squad">
+          ${ownership.managers.map(m => `<option value="MGR:${esc(m)}">${esc(m)}</option>`).join('')}
+        </optgroup>
+      `;
+    }
+
+    function bindEvents() {
+      document.getElementById('select-gw').addEventListener('change', e => {
+        state.selectedGw = Number(e.target.value);
+        state.expandedIds.clear();
+        renderAll();
+      });
+
+      document.querySelectorAll('#pos-view-tabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => setView(btn.dataset.view));
+      });
+
+      document.querySelectorAll('[data-jump-pos]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pos = btn.dataset.jumpPos;
+          if (state.view === 'SPLIT') {
+            const sec = document.getElementById('pos-section-' + pos);
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            setView(pos);
+          }
+        });
+      });
+
+      document.getElementById('input-search').addEventListener('input', e => {
+        state.search = e.target.value;
+        renderLeadersStrip();
+        renderRankings();
+      });
+
+      document.getElementById('filter-club').addEventListener('change', e => {
+        state.club = e.target.value;
+        renderLeadersStrip();
+        renderRankings();
+      });
+
+      document.getElementById('filter-price').addEventListener('change', e => {
+        state.maxPrice = Number(e.target.value);
+        renderLeadersStrip();
+        renderRankings();
+      });
+
+      document.getElementById('filter-mins').addEventListener('change', e => {
+        state.minMins = Number(e.target.value);
+        renderAll();
+      });
+
+      document.getElementById('filter-horizon').addEventListener('change', e => {
+        state.horizon = Number(e.target.value);
+        renderAll();
+      });
+
+      document.getElementById('filter-league').addEventListener('change', e => {
+        state.leagueFilter = e.target.value;
+        renderLeadersStrip();
+        renderRankings();
+      });
+
+      document.getElementById('filter-limit').addEventListener('change', e => {
+        state.splitLimit = Number(e.target.value);
+        state.perPosLimitOverride = {};
+        renderRankings();
+      });
+
+      document.getElementById('filter-hide-out').addEventListener('change', e => {
+        state.hideOut = e.target.checked;
+        renderAll();
+      });
+
+      document.getElementById('btn-toggle-tuner').addEventListener('click', () => {
+        const drawer = document.getElementById('tuner-drawer');
+        const open = drawer.classList.toggle('open');
+        document.querySelector('#btn-toggle-tuner span').textContent = open ? 'Hide Weights' : 'Tune Weights';
+      });
+
+      document.querySelectorAll('#preset-pills .preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          state.weights = { ...p };
+          document.querySelectorAll('#preset-pills .preset-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderAll();
+        });
+      });
+
+      ['season', 'recent', 'mins', 'fdr'].forEach(k => {
+        document.getElementById('w-' + k).addEventListener('input', e => {
+          state.weights[k] = Number(e.target.value);
+          document.querySelectorAll('#preset-pills .preset-btn').forEach(b => b.classList.remove('active'));
+          renderAll();
+        });
+      });
+
+      document.getElementById('opt-recent-mix').addEventListener('change', e => {
+        state.recentMix = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('opt-fdr-mode').addEventListener('change', e => {
+        state.fdrMode = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        state.weights = { ...PRESETS.balanced };
+        state.recentMix = 'balanced';
+        state.fdrMode = 'position';
+        state.horizon = 5;
+        state.minMins = 180;
+        state.maxPrice = 20;
+        state.club = 'ALL';
+        state.leagueFilter = 'ALL';
+        state.search = '';
+        state.hideOut = true;
+        state.sortKey = 'powerScore';
+        state.sortAsc = false;
+        state.perPosLimitOverride = {};
+
+        document.getElementById('opt-recent-mix').value = 'balanced';
+        document.getElementById('opt-fdr-mode').value = 'position';
+        document.getElementById('filter-horizon').value = '5';
+        document.getElementById('filter-mins').value = '180';
+        document.getElementById('filter-price').value = '20';
+        document.getElementById('filter-club').value = 'ALL';
+        document.getElementById('filter-league').value = 'ALL';
+        document.getElementById('input-search').value = '';
+        document.getElementById('filter-hide-out').checked = true;
+        document.querySelectorAll('#preset-pills .preset-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.preset === 'balanced');
+        });
+        renderAll();
+      });
+
+      document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('visualizer_data.json?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        state.raw = await res.json();
+      } catch (err) {
+        document.getElementById('data-status-text').textContent = 'Failed to load data';
+        document.getElementById('rankings-container').innerHTML =
+          `<div class="card-panel"><div class="empty-state">Could not load visualizer_data.json (${esc(err.message)}).</div></div>`;
+        return;
+      }
+
+      populateDropdowns();
+      bindEvents();
+      renderAll();
+    }
+
+    init();
+  </script>
+</body>
+</html>
