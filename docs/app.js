@@ -540,7 +540,9 @@ function updateLeagueRibbon() {
 }
 
 /**
- * Calculate upcoming 3-week and 5-week fixture difficulty ratings and ranks for all managers
+ * Calculate position-weighted GW, upcoming 3-week, and 5-week fixture difficulty ratings and ranks for all managers.
+ * - Attackers (MID, FWD) are evaluated against opponent defensive rank (def_rank: higher = leakier defense = easier).
+ * - Defenders & Goalkeepers (GKP, DEF) are evaluated against opponent attacking rank (att_rank: higher = weaker attack = easier).
  */
 function calculateManagerFdrRatings(gwNum) {
   const result = {
@@ -550,6 +552,9 @@ function calculateManagerFdrRatings(gwNum) {
     ranks3: {},
     scores5: {},
     ranks5: {},
+    breakdownGw: {},
+    breakdown3: {},
+    breakdown5: {},
     startGw: 1,
     endGw3: 3,
     endGw5: 5
@@ -583,43 +588,79 @@ function calculateManagerFdrRatings(gwNum) {
   for (let g = startGw; g <= endGw5; g++) gws5.push(g.toString());
 
   const pls = appData.premier_league_standings;
-  const standingsMap = (pls && pls.ranks_by_gw?.[gwNum.toString()]) 
-    || (pls && pls.latest_ranks) 
+  const standingsMap = (pls && pls.ranks_by_gw?.[gwNum.toString()])
+    || (pls && pls.latest_ranks)
+    || {};
+  const teamRecords = (pls && pls.team_records_by_gw?.[gwNum.toString()])
+    || (pls && pls.latest_records)
     || {};
 
-  // Compute average opponent Premier League standing for each manager:
+  function getPositionOpponentRank(playerPos, oppShort) {
+    if (!oppShort) return { rank: undefined, group: 'other' };
+    const pos = String(playerPos || '').toUpperCase();
+    const rec = teamRecords[oppShort];
+    const fallback = standingsMap[oppShort];
+
+    if (pos === 'MID' || pos === 'FWD') {
+      const rank = (rec && rec.def_rank !== undefined) ? rec.def_rank : fallback;
+      return { rank, group: 'attack' };
+    }
+    if (pos === 'GKP' || pos === 'GK' || pos === 'DEF') {
+      const rank = (rec && rec.att_rank !== undefined) ? rec.att_rank : fallback;
+      return { rank, group: 'defense' };
+    }
+    return { rank: fallback, group: 'other' };
+  }
+
+  // Compute position-weighted average opponent rank for each manager:
   // 1. Target Gameweek (gwFdrTarget)
   // 2. Upcoming 3 Weeks
   // 3. Upcoming 5 Weeks
   Object.keys(gwData.lineups).forEach(mgr => {
     const lineup = gwData.lineups[mgr] || [];
-    let sumGw = 0, countGw = 0;
-    let sum3 = 0, count3 = 0;
-    let sum5 = 0, count5 = 0;
+    let sumGw = 0, countGw = 0, attSumGw = 0, attCountGw = 0, defSumGw = 0, defCountGw = 0;
+    let sum3 = 0, count3 = 0, attSum3 = 0, attCount3 = 0, defSum3 = 0, defCount3 = 0;
+    let sum5 = 0, count5 = 0, attSum5 = 0, attCount5 = 0, defSum5 = 0, defCount5 = 0;
 
     lineup.forEach(p => {
       const club = p.club;
+      const pos = p.position || p.pos;
       if (club && fdr[club]) {
         // Target Gameweek Matchup
         const fixGw = fdr[club][gwFdrTarget.toString()];
-        if (fixGw && fixGw.opponent_short && standingsMap[fixGw.opponent_short] !== undefined) {
-          sumGw += standingsMap[fixGw.opponent_short];
-          countGw++;
+        if (fixGw && fixGw.opponent_short) {
+          const { rank, group } = getPositionOpponentRank(pos, fixGw.opponent_short);
+          if (rank !== undefined) {
+            sumGw += rank;
+            countGw++;
+            if (group === 'attack') { attSumGw += rank; attCountGw++; }
+            else if (group === 'defense') { defSumGw += rank; defCountGw++; }
+          }
         }
         // Upcoming 3 GWs
         gws3.forEach(g => {
           const fix = fdr[club][g];
-          if (fix && fix.opponent_short && standingsMap[fix.opponent_short] !== undefined) {
-            sum3 += standingsMap[fix.opponent_short];
-            count3++;
+          if (fix && fix.opponent_short) {
+            const { rank, group } = getPositionOpponentRank(pos, fix.opponent_short);
+            if (rank !== undefined) {
+              sum3 += rank;
+              count3++;
+              if (group === 'attack') { attSum3 += rank; attCount3++; }
+              else if (group === 'defense') { defSum3 += rank; defCount3++; }
+            }
           }
         });
         // Upcoming 5 GWs
         gws5.forEach(g => {
           const fix = fdr[club][g];
-          if (fix && fix.opponent_short && standingsMap[fix.opponent_short] !== undefined) {
-            sum5 += standingsMap[fix.opponent_short];
-            count5++;
+          if (fix && fix.opponent_short) {
+            const { rank, group } = getPositionOpponentRank(pos, fix.opponent_short);
+            if (rank !== undefined) {
+              sum5 += rank;
+              count5++;
+              if (group === 'attack') { attSum5 += rank; attCount5++; }
+              else if (group === 'defense') { defSum5 += rank; defCount5++; }
+            }
           }
         });
       }
@@ -628,9 +669,22 @@ function calculateManagerFdrRatings(gwNum) {
     result.scoresGw[mgr] = countGw > 0 ? Number((sumGw / countGw).toFixed(2)) : 10.0;
     result.scores3[mgr] = count3 > 0 ? Number((sum3 / count3).toFixed(2)) : 10.0;
     result.scores5[mgr] = count5 > 0 ? Number((sum5 / count5).toFixed(2)) : 10.0;
+
+    result.breakdownGw[mgr] = {
+      attAvg: attCountGw > 0 ? Number((attSumGw / attCountGw).toFixed(2)) : null,
+      defAvg: defCountGw > 0 ? Number((defSumGw / defCountGw).toFixed(2)) : null
+    };
+    result.breakdown3[mgr] = {
+      attAvg: attCount3 > 0 ? Number((attSum3 / attCount3).toFixed(2)) : null,
+      defAvg: defCount3 > 0 ? Number((defSum3 / defCount3).toFixed(2)) : null
+    };
+    result.breakdown5[mgr] = {
+      attAvg: attCount5 > 0 ? Number((attSum5 / attCount5).toFixed(2)) : null,
+      defAvg: defCount5 > 0 ? Number((defSum5 / defCount5).toFixed(2)) : null
+    };
   });
 
-  // Assign Current GW ranks (Higher standing = facing worse teams = easier matchup = Rank #1)
+  // Assign Current GW ranks (Higher score = facing leakier defenses for MID/FWD & weaker attacks for GKP/DEF = Rank #1)
   const sortedGw = Object.keys(result.scoresGw).sort((a, b) => result.scoresGw[b] - result.scoresGw[a]);
   sortedGw.forEach((mgr, i) => {
     if (i > 0 && result.scoresGw[mgr] === result.scoresGw[sortedGw[i - 1]]) {
@@ -640,7 +694,7 @@ function calculateManagerFdrRatings(gwNum) {
     }
   });
 
-  // Assign 3W ranks (Higher opponent standing = facing worse teams = easier schedule = Rank #1)
+  // Assign 3W ranks (Higher score = easier position-matched schedule = Rank #1)
   const sorted3 = Object.keys(result.scores3).sort((a, b) => result.scores3[b] - result.scores3[a]);
   sorted3.forEach((mgr, i) => {
     if (i > 0 && result.scores3[mgr] === result.scores3[sorted3[i - 1]]) {
@@ -650,7 +704,7 @@ function calculateManagerFdrRatings(gwNum) {
     }
   });
 
-  // Assign 5W ranks (Higher opponent standing = facing worse teams = easier schedule = Rank #1)
+  // Assign 5W ranks (Higher score = easier position-matched schedule = Rank #1)
   const sorted5 = Object.keys(result.scores5).sort((a, b) => result.scores5[b] - result.scores5[a]);
   sorted5.forEach((mgr, i) => {
     if (i > 0 && result.scores5[mgr] === result.scores5[sorted5[i - 1]]) {
@@ -760,6 +814,7 @@ function sortStandingsByActiveMetric(standingsList, fdrMetrics, stackedTransfers
  */
 function renderGameweekTotals() {
   if (!elTotalsTableBody || !appData || !appData.gameweeks) return;
+  if (elTooltip) elTooltip.classList.add('hidden');
   elTotalsTableBody.innerHTML = '';
 
   const gwData = appData.gameweeks[currentGW.toString()];
@@ -857,25 +912,28 @@ function renderGameweekTotals() {
     else if (ftCount === 3) ftBadgeClass = 'ft-med';
     else if (ftCount === 2) ftBadgeClass = 'ft-low';
 
-    // Current GW FDR Metric & Rank (Premier League Opponent Standing: Higher is easiest)
+    // Current GW Position-Weighted FDR Metric & Rank (MID/FWD vs Opp Def, GKP/DEF vs Opp Att; higher = easier)
     const fdrGwRank = fdrMetrics.ranksGw[mgr.manager] ?? '-';
     const fdrGwScore = fdrMetrics.scoresGw[mgr.manager] ?? 10.0;
+    const fdrGwBreak = fdrMetrics.breakdownGw[mgr.manager] || {};
     let rankGwBadgeClass = 'rank-mid';
     if (fdrGwRank === 1) rankGwBadgeClass = 'rank-top';
     else if (fdrGwRank <= 3) rankGwBadgeClass = 'rank-good';
     else if (fdrGwRank >= 9) rankGwBadgeClass = 'rank-tough';
 
-    // 3W FDR Metric & Rank (Premier League Opponent Standing: Higher is easiest)
+    // 3W Position-Weighted FDR Metric & Rank
     const fdr3Rank = fdrMetrics.ranks3[mgr.manager] ?? '-';
     const fdr3Score = fdrMetrics.scores3[mgr.manager] ?? 10.0;
+    const fdr3Break = fdrMetrics.breakdown3[mgr.manager] || {};
     let rank3BadgeClass = 'rank-mid';
     if (fdr3Rank === 1) rank3BadgeClass = 'rank-top';
     else if (fdr3Rank <= 3) rank3BadgeClass = 'rank-good';
     else if (fdr3Rank >= 9) rank3BadgeClass = 'rank-tough';
 
-    // 5W FDR Metric & Rank (Premier League Opponent Standing: Higher is easiest)
+    // 5W Position-Weighted FDR Metric & Rank
     const fdr5Rank = fdrMetrics.ranks5[mgr.manager] ?? '-';
     const fdr5Score = fdrMetrics.scores5[mgr.manager] ?? 10.0;
+    const fdr5Break = fdrMetrics.breakdown5[mgr.manager] || {};
     let rank5BadgeClass = 'rank-mid';
     if (fdr5Rank === 1) rank5BadgeClass = 'rank-top';
     else if (fdr5Rank <= 3) rank5BadgeClass = 'rank-good';
@@ -908,6 +966,14 @@ function renderGameweekTotals() {
     const teamVal = mgr.team_value ? `£${mgr.team_value.toFixed(1)}m` : '—';
     const bankVal = mgr.bank ? `£${mgr.bank.toFixed(1)}m` : '£0.0m';
 
+    const gwLabel = `GW ${fdrMetrics.gwFdrTarget || currentGW}`;
+    const gw3Label = fdrMetrics.startGw === fdrMetrics.endGw3
+      ? `GW ${fdrMetrics.startGw} (3W)`
+      : `GW ${fdrMetrics.startGw}–${fdrMetrics.endGw3} (3W)`;
+    const gw5Label = fdrMetrics.startGw === fdrMetrics.endGw5
+      ? `GW ${fdrMetrics.startGw} (5W)`
+      : `GW ${fdrMetrics.startGw}–${fdrMetrics.endGw5} (5W)`;
+
     tr.innerHTML = `
       <td class="col-rank">
         <span class="${rankBadgeClass}">${rankContent}</span>
@@ -933,19 +999,37 @@ function renderGameweekTotals() {
       <td class="col-ft text-center" title="${mgr.manager} has ${ftCount} free transfer${ftCount > 1 ? 's' : ''} stacked up for upcoming deadline (max 5)">
         <span class="ft-stacked-badge ${ftBadgeClass}">${ftCount} FT</span>
       </td>
-      <td class="col-fdr-gw text-center" title="Gameweek ${fdrMetrics.gwFdrTarget || currentGW} Schedule · Avg Opponent Standing: ${fdrGwScore.toFixed(2)} (Higher is easiest matchup · #${fdrGwRank} in league)">
+      <td class="col-fdr-gw text-center fdr-totals-trigger"
+          data-manager="${escapeHtmlAttr(mgr.manager)}"
+          data-horizon="${escapeHtmlAttr(gwLabel)}"
+          data-score="${fdrGwScore.toFixed(2)}"
+          data-rank="${fdrGwRank}"
+          data-att-avg="${fdrGwBreak.attAvg !== null && fdrGwBreak.attAvg !== undefined ? fdrGwBreak.attAvg.toFixed(2) : ''}"
+          data-def-avg="${fdrGwBreak.defAvg !== null && fdrGwBreak.defAvg !== undefined ? fdrGwBreak.defAvg.toFixed(2) : ''}">
         <div class="fdr-mgr-cell">
           <span class="fdr-rank-badge ${rankGwBadgeClass}">#${fdrGwRank}</span>
           <span class="fdr-sub-num">${fdrGwScore.toFixed(2)}</span>
         </div>
       </td>
-      <td class="col-fdr-3w text-center" title="Upcoming 3-GW Schedule (GW ${fdrMetrics.startGw}–${fdrMetrics.endGw3}) · Avg Opponent Standing: ${fdr3Score.toFixed(2)} (Higher is easiest schedule · #${fdr3Rank} in league)">
+      <td class="col-fdr-3w text-center fdr-totals-trigger"
+          data-manager="${escapeHtmlAttr(mgr.manager)}"
+          data-horizon="${escapeHtmlAttr(gw3Label)}"
+          data-score="${fdr3Score.toFixed(2)}"
+          data-rank="${fdr3Rank}"
+          data-att-avg="${fdr3Break.attAvg !== null && fdr3Break.attAvg !== undefined ? fdr3Break.attAvg.toFixed(2) : ''}"
+          data-def-avg="${fdr3Break.defAvg !== null && fdr3Break.defAvg !== undefined ? fdr3Break.defAvg.toFixed(2) : ''}">
         <div class="fdr-mgr-cell">
           <span class="fdr-rank-badge ${rank3BadgeClass}">#${fdr3Rank}</span>
           <span class="fdr-sub-num">${fdr3Score.toFixed(2)}</span>
         </div>
       </td>
-      <td class="col-fdr-5w text-center" title="Upcoming 5-GW Schedule (GW ${fdrMetrics.startGw}–${fdrMetrics.endGw5}) · Avg Opponent Standing: ${fdr5Score.toFixed(2)} (Higher is easiest schedule · #${fdr5Rank} in league)">
+      <td class="col-fdr-5w text-center fdr-totals-trigger"
+          data-manager="${escapeHtmlAttr(mgr.manager)}"
+          data-horizon="${escapeHtmlAttr(gw5Label)}"
+          data-score="${fdr5Score.toFixed(2)}"
+          data-rank="${fdr5Rank}"
+          data-att-avg="${fdr5Break.attAvg !== null && fdr5Break.attAvg !== undefined ? fdr5Break.attAvg.toFixed(2) : ''}"
+          data-def-avg="${fdr5Break.defAvg !== null && fdr5Break.defAvg !== undefined ? fdr5Break.defAvg.toFixed(2) : ''}">
         <div class="fdr-mgr-cell">
           <span class="fdr-rank-badge ${rank5BadgeClass}">#${fdr5Rank}</span>
           <span class="fdr-sub-num">${fdr5Score.toFixed(2)}</span>
@@ -968,6 +1052,47 @@ function renderGameweekTotals() {
     });
 
     elTotalsTableBody.appendChild(tr);
+  });
+
+  attachTotalsFdrTooltipListeners();
+}
+
+/**
+ * Attach floating tooltip listeners to GW / 3W / 5W position-weighted FDR cells in the standings table
+ */
+function attachTotalsFdrTooltipListeners() {
+  if (!elTotalsTableBody || !elTooltip) return;
+  const cells = elTotalsTableBody.querySelectorAll('.fdr-totals-trigger');
+  cells.forEach(cell => {
+    cell.addEventListener('mouseenter', (e) => {
+      const manager = cell.dataset.manager || '';
+      const horizon = cell.dataset.horizon || '';
+      const score = cell.dataset.score || '—';
+      const rank = cell.dataset.rank || '—';
+      const attAvg = cell.dataset.attAvg;
+      const defAvg = cell.dataset.defAvg;
+
+      const attLine = attAvg
+        ? `<br><span style="font-size: 0.71rem; color: var(--text-primary);">MID/FWD vs Opp Def: <strong style="color: var(--accent-mint);">${attAvg}</strong></span>`
+        : '';
+      const defLine = defAvg
+        ? `<br><span style="font-size: 0.71rem; color: var(--text-primary);">GKP/DEF vs Opp Att: <strong style="color: var(--accent-blue);">${defAvg}</strong></span>`
+        : '';
+
+      elTooltip.innerHTML = `
+        <strong>${escapeHtmlAttr(manager)} · ${escapeHtmlAttr(horizon)}</strong><br>
+        <span style="font-size: 0.72rem; color: var(--accent-gold); font-weight: 700;">Position-Weighted FDR: ${escapeHtmlAttr(score)} (#${escapeHtmlAttr(rank)} in league)</span>
+        ${attLine}
+        ${defLine}
+        <br><span style="font-size: 0.67rem; color: var(--text-secondary);">Higher = leakier opp defenses (MID/FWD) &amp; weaker opp attacks (GKP/DEF)</span>
+      `;
+      elTooltip.classList.remove('hidden');
+      positionFdrTooltip(e);
+    });
+
+    cell.addEventListener('mouseleave', () => {
+      elTooltip.classList.add('hidden');
+    });
   });
 }
 
