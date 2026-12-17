@@ -378,6 +378,46 @@ function escapeHtmlAttr(str) {
     .replace(/>/g, '&gt;');
 }
 
+const GW_SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const GW_SHORT_WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+function getGwStartDateIso(gw) {
+  return appData?.gameweek_dates?.[String(gw)] || '';
+}
+
+function parseIsoDateUtc(isoDate) {
+  if (!isoDate || typeof isoDate !== 'string') return null;
+  const parts = isoDate.slice(0, 10).split('-').map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+  return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+}
+
+function formatGwShortDate(gw) {
+  const d = parseIsoDateUtc(getGwStartDateIso(gw));
+  if (!d) return '';
+  return `${GW_SHORT_MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
+}
+
+function formatGwFullDate(gw) {
+  const d = parseIsoDateUtc(getGwStartDateIso(gw));
+  if (!d) return '';
+  return `${GW_SHORT_WEEKDAYS[d.getUTCDay()]}, ${GW_SHORT_MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+}
+
+function formatGwWithDate(gw) {
+  const shortDate = formatGwShortDate(gw);
+  return shortDate ? `GW ${gw} (${shortDate})` : `GW ${gw}`;
+}
+
+function formatGwRangeWithDate(startGw, endGw) {
+  if (startGw === endGw) return formatGwWithDate(startGw);
+  const startDate = formatGwShortDate(startGw);
+  const endDate = formatGwShortDate(endGw);
+  if (startDate && endDate) return `GW ${startGw}–${endGw} (${startDate} – ${endDate})`;
+  if (startDate) return `GW ${startGw}–${endGw} (from ${startDate})`;
+  return `GW ${startGw}–${endGw}`;
+}
+
 /**
  * Load visualizer data JSON file
  */
@@ -936,6 +976,50 @@ function renderGameweekTotals() {
 
   // Calculate upcoming FDR ratings & ranks for each manager
   const fdrMetrics = calculateManagerFdrRatings(currentGW);
+
+  // Update Panel 1 FDR column header sub-labels with gameweek start dates
+  if (elTotalsTableHeadRow) {
+    const gwTarget = fdrMetrics.gwFdrTarget || currentGW;
+    const gwStartDate = formatGwShortDate(gwTarget);
+    const gwFullDate = formatGwFullDate(gwTarget);
+    const start35 = fdrMetrics.startGw || gwTarget;
+    const start35Date = formatGwShortDate(start35);
+    const start35Full = formatGwFullDate(start35);
+
+    const setFdrHeaderSub = (selector, subText, titleText) => {
+      const th = elTotalsTableHeadRow.querySelector(selector);
+      if (!th) return;
+      let sub = th.querySelector('.th-gw-date');
+      if (subText) {
+        if (!sub) {
+          sub = document.createElement('span');
+          sub.className = 'th-gw-date';
+          th.appendChild(sub);
+        }
+        sub.textContent = subText;
+      } else if (sub) {
+        sub.remove();
+      }
+      if (titleText) th.title = titleText;
+    };
+
+    setFdrHeaderSub(
+      'th.col-fdr-gw',
+      gwStartDate ? `GW ${gwTarget} · ${gwStartDate}` : `GW ${gwTarget}`,
+      `Sort by ${formatGwWithDate(gwTarget)}${gwFullDate ? ` (Starts ${gwFullDate})` : ''} Position-Weighted FDR: MID/FWD vs Opp Defense, GKP/DEF vs Opp Attack (Higher is easier)`
+    );
+    setFdrHeaderSub(
+      'th.col-fdr-3w',
+      start35Date ? `GW ${start35}–${fdrMetrics.endGw3} · ${start35Date}` : `GW ${start35}–${fdrMetrics.endGw3}`,
+      `Sort by 3-Week Position-Weighted FDR (${formatGwRangeWithDate(start35, fdrMetrics.endGw3)})${start35Full ? ` — Starts ${start35Full}` : ''}`
+    );
+    setFdrHeaderSub(
+      'th.col-fdr-5w',
+      start35Date ? `GW ${start35}–${fdrMetrics.endGw5} · ${start35Date}` : `GW ${start35}–${fdrMetrics.endGw5}`,
+      `Sort by 5-Week Position-Weighted FDR (${formatGwRangeWithDate(start35, fdrMetrics.endGw5)})${start35Full ? ` — Starts ${start35Full}` : ''}`
+    );
+  }
+
   // Calculate stacked free transfers for each manager
   const stackedTransfers = calculateStackedTransfers(currentGW);
 
@@ -1049,13 +1133,9 @@ function renderGameweekTotals() {
     const teamVal = mgr.team_value ? `£${mgr.team_value.toFixed(1)}m` : '—';
     const bankVal = mgr.bank ? `£${mgr.bank.toFixed(1)}m` : '£0.0m';
 
-    const gwLabel = `GW ${fdrMetrics.gwFdrTarget || currentGW}`;
-    const gw3Label = fdrMetrics.startGw === fdrMetrics.endGw3
-      ? `GW ${fdrMetrics.startGw} (3W)`
-      : `GW ${fdrMetrics.startGw}–${fdrMetrics.endGw3} (3W)`;
-    const gw5Label = fdrMetrics.startGw === fdrMetrics.endGw5
-      ? `GW ${fdrMetrics.startGw} (5W)`
-      : `GW ${fdrMetrics.startGw}–${fdrMetrics.endGw5} (5W)`;
+    const gwLabel = formatGwWithDate(fdrMetrics.gwFdrTarget || currentGW);
+    const gw3Label = `${formatGwRangeWithDate(fdrMetrics.startGw, fdrMetrics.endGw3)} (3W)`;
+    const gw5Label = `${formatGwRangeWithDate(fdrMetrics.startGw, fdrMetrics.endGw5)} (5W)`;
 
     tr.innerHTML = `
       <td class="col-rank">
@@ -1600,15 +1680,16 @@ function renderFdrGrid() {
   }
 
   // Header tooltips & mode label based on active metric mode
-  let avgTooltip = `Average opponent Premier League standing over GW ${startGW}–${endGW} (Higher = Easiest run). Click to sort.`;
+  const fdrRangeLabel = formatGwRangeWithDate(startGW, endGW);
+  let avgTooltip = `Average opponent Premier League standing over ${fdrRangeLabel} (Higher = Easiest run). Click to sort.`;
   let teamHeaderTooltip = 'Club & Overall Premier League Table Standing (#1–20). Click to sort by club rank.';
   let modeHeaderLabel = 'Overall';
   if (fdrMetricMode === 'attack') {
-    avgTooltip = `Average opponent Defense rank over GW ${startGW}–${endGW} (Higher = Leakier defenses / Easiest for attackers). Click to sort.`;
+    avgTooltip = `Average opponent Defense rank over ${fdrRangeLabel} (Higher = Leakier defenses / Easiest for attackers). Click to sort.`;
     teamHeaderTooltip = 'Club & Attack Rank (#1–20 by goals scored per match). Click to sort by club Attack rank.';
     modeHeaderLabel = 'Attack';
   } else if (fdrMetricMode === 'defense') {
-    avgTooltip = `Average opponent Attack rank over GW ${startGW}–${endGW} (Higher = Weaker attacks / Best clean sheet odds). Click to sort.`;
+    avgTooltip = `Average opponent Attack rank over ${fdrRangeLabel} (Higher = Weaker attacks / Best clean sheet odds). Click to sort.`;
     teamHeaderTooltip = 'Club & Defense Rank (#1–20 by fewest goals conceded per match). Click to sort by club Defense rank.';
     modeHeaderLabel = 'Defense';
   }
@@ -1645,7 +1726,14 @@ function renderFdrGrid() {
     const highlightGW = fdrHorizon === 38 ? fdrBaseGW : startGW;
     horizonGWs.forEach(gw => {
       const th = document.createElement('th');
-      th.innerText = `GW ${gw}`;
+      const shortDate = formatGwShortDate(gw);
+      const fullDate = formatGwFullDate(gw);
+      if (shortDate) {
+        th.innerHTML = `<div class="fdr-gw-th"><span class="fdr-gw-th-num">GW ${gw}</span><span class="fdr-gw-th-date">${escapeHtmlAttr(shortDate)}</span></div>`;
+        th.title = `GW ${gw} · Starts ${fullDate}`;
+      } else {
+        th.innerText = `GW ${gw}`;
+      }
       if (gw === highlightGW) th.classList.add('gw-current-header');
       elFdrTableHeadRow.appendChild(th);
     });
@@ -1834,7 +1922,7 @@ function renderFdrGrid() {
                 ? `${oppRec.goals_against} GA`
                 : (fdrMetricMode === 'defense' ? `${oppRec.goals_for} GF` : `${oppRec.points} pts`))
             : '';
-          runMatchupLines.push(`GW ${gw}: ${oppCode} (${fix.venue || '?'}) · ${m.tag}${shortStat ? ` (${shortStat})` : ''}`);
+          runMatchupLines.push(`${formatGwWithDate(gw)}: ${oppCode} (${fix.venue || '?'}) · ${m.tag}${shortStat ? ` (${shortStat})` : ''}`);
         }
       }
     });
@@ -1981,7 +2069,7 @@ function renderFdrGrid() {
       <td class="sticky-col-2">
         <span class="fdr-avg-pill ${avgColorClass}"
               data-club-name="${t.fullName}"
-              data-gw-range="${startGW === endGW ? `GW ${startGW}` : `GW ${startGW}–${endGW}`}"
+              data-gw-range="${escapeHtmlAttr(fdrRangeLabel)}"
               data-avg-val="${roundedAvg}"
               data-stat-summary="${t.runStatSummary}"
               data-matchup-lines="${t.runMatchupLines.join('|')}">${roundedAvg}</span>
@@ -1998,11 +2086,13 @@ function renderFdrGrid() {
 
       const oppCode = fix.opponent_short;
       const m = getOpponentFixtureMetric(oppCode);
+      const gwFullDate = formatGwFullDate(gw);
 
       rowHtml += `
         <td>
           <div class="fdr-cell ${m.fdrClass}" 
                data-gw="${gw}"
+               data-gw-date="${escapeHtmlAttr(gwFullDate)}"
                data-team="${t.fullName}"
                data-team-tag="${cm.shortTag}"
                data-opp="${fix.opponent_name || fix.opponent_short}"
@@ -2146,6 +2236,7 @@ function attachFdrTooltipListeners() {
     cell.addEventListener('mouseenter', (e) => {
       if (!elTooltip) return;
       const gw = cell.dataset.gw;
+      const gwDate = cell.dataset.gwDate || '';
       const team = cell.dataset.team;
       const teamTag = cell.dataset.teamTag;
       const opp = cell.dataset.opp;
@@ -2166,8 +2257,12 @@ function attachFdrTooltipListeners() {
         ? `<br><span style="font-size: 0.70rem; color: var(--text-secondary);">${detail}</span>` 
         : '';
 
+      const gwDateHtml = gwDate
+        ? `<br><span style="font-size: 0.69rem; color: var(--accent-blue); font-weight: 600;">Starts ${escapeHtmlAttr(gwDate)}</span>`
+        : '';
+
       elTooltip.innerHTML = `
-        <strong>GW ${gw} Matchup · ${modeHeading}</strong><br>
+        <strong>GW ${gw} Matchup · ${modeHeading}</strong>${gwDateHtml}<br>
         <span>${team} (${teamTag}) vs ${opp} (${venue})</span><br>
         <span style="font-size: 0.72rem; color: var(--accent-gold); font-weight: 700;">${metricTypeTitle}: #${rank} (${label})</span>
         ${detailHtml}
@@ -2245,16 +2340,18 @@ function renderSquadMatchupsGrid() {
   const activeGwSet = new Set(horizonGWs);
 
   const isSingleGw = horizonGWs.length === 1;
-  const gwRangeLabel = isSingleGw
-    ? `GW ${horizonGWs[0]}`
-    : `GW ${horizonGWs[0]}–${horizonGWs[horizonGWs.length - 1]}`;
+  const gwRangeLabel = formatGwRangeWithDate(horizonGWs[0], horizonGWs[horizonGWs.length - 1]);
+  const startFullDate = formatGwFullDate(horizonGWs[0]);
 
   if (elSquadMatchupsSubtitle) {
     const scopeText = matchupsScope === 'xi' ? 'Starting XI' : 'All 15 squad players';
     const posText = matchupsPosFilter === 'att'
       ? 'MID/FWD vs Opp Defense'
       : (matchupsPosFilter === 'def' ? 'GKP/DEF vs Opp Attack' : 'MID/FWD vs Opp Defense · GKP/DEF vs Opp Attack');
-    elSquadMatchupsSubtitle.innerText = `${gwRangeLabel} (${scopeText}) · ${posText}`;
+    const gwHead = isSingleGw
+      ? `GW ${horizonGWs[0]}${startFullDate ? ` · Starts ${startFullDate}` : ''}`
+      : `${gwRangeLabel}`;
+    elSquadMatchupsSubtitle.innerText = `${gwHead} · ${scopeText} · ${posText}`;
   }
 
   // Update legend scale for 1-GW vs multi-GW averages
@@ -2395,6 +2492,7 @@ function renderSquadMatchupsGrid() {
           }
           previewFixtures.push({
             gw,
+            date: formatGwShortDate(gw),
             opp,
             venue: fix.venue || '?',
             rank: rankVal,
@@ -2765,6 +2863,7 @@ function attachSquadMatchupTooltipListeners() {
           ? `<div class="tooltip-fixtures-list">${fixtures.map(f => `
               <div class="tooltip-fixture-row${f.inHorizon ? ' is-active-gw' : ''}">
                 <span class="tooltip-fix-gw">GW ${escapeHtmlAttr(f.gw)}</span>
+                ${f.date ? `<span class="tooltip-fix-date">${escapeHtmlAttr(f.date)}</span>` : ''}
                 <span class="tooltip-fix-opp">${escapeHtmlAttr(f.opp)} (${escapeHtmlAttr(f.venue)})</span>
                 <span class="tooltip-fix-badge ${escapeHtmlAttr(f.fdrClass)}">${escapeHtmlAttr(f.metricTag)}</span>
                 ${f.statStr ? `<span class="tooltip-fix-stat">${escapeHtmlAttr(f.statStr)}</span>` : ''}

@@ -9,11 +9,24 @@ import json
 import csv
 import sys
 import argparse
+from datetime import datetime, timezone
 from pathlib import Path
+
+def format_gw_short_date(data, gw):
+    iso = (data.get("gameweek_dates") or {}).get(str(gw), "")
+    if not iso:
+        return ""
+    try:
+        dt = datetime.strptime(iso[:10], "%Y-%m-%d")
+        return f"{dt.strftime('%b')} {dt.day}"
+    except Exception:
+        return ""
 
 def build_suggested_lineup_section(data, mgr_name, current_gw, next_gw, lineup, fixtures_fdr, team_records, pl_ranks, player_summaries):
     lines = []
-    lines.append(f"## 1. Suggested Starting Lineup & Captaincy (Gameweek {next_gw})\n")
+    next_dt = format_gw_short_date(data, next_gw)
+    next_gw_lbl = f"Gameweek {next_gw} ({next_dt})" if next_dt else f"Gameweek {next_gw}"
+    lines.append(f"## 1. Suggested Starting Lineup & Captaincy ({next_gw_lbl})\n")
 
     # Algorithmic evaluator for any manager based on actual squad and upcoming GW fixtures
     scored = []
@@ -273,12 +286,14 @@ def generate_report_for_manager(data, mgr_name, root, write_default_squad=True):
         })
 
     # Prepare Markdown Report Content
-    from datetime import datetime, timezone
     now_str = datetime.now(timezone.utc).strftime("%B %Y")
+    start_dt = format_gw_short_date(data, next_5_gws[0]) if next_5_gws else ""
+    end_dt = format_gw_short_date(data, next_5_gws[-1]) if next_5_gws else ""
+    gw_date_span = f" ({start_dt} – {end_dt})" if (start_dt and end_dt) else ""
     md_lines = []
     md_lines.append(f"# Squad Next 5 Opponents & Defensive Records Report")
     md_lines.append(f"**Manager**: {mgr_name} ({team_name})  ")
-    md_lines.append(f"**Gameweeks Analyzed**: GW {next_5_gws[0]} – GW {next_5_gws[-1]} (Current: GW {current_gw})  ")
+    md_lines.append(f"**Gameweeks Analyzed**: GW {next_5_gws[0]} – GW {next_5_gws[-1]}{gw_date_span} (Current: GW {current_gw})  ")
     md_lines.append(f"**Generated**: {now_str}  \n")
 
     # Section 1: Suggested Starting Lineup & Captaincy
@@ -318,7 +333,11 @@ def generate_report_for_manager(data, mgr_name, root, write_default_squad=True):
     md_lines.append("---")
     md_lines.append("## 3. Squad Next 5 Fixtures & Opponent Breakdown\n")
     md_lines.append("> Shows opponent defensive ranking (Def # / Goals Conceded) and goals scored ranking (Att # / Goals Scored) for every upcoming match.\n")
-    md_lines.append("| Player | Pos | Club | Status | " + " | ".join([f"GW {g}" for g in next_5_gws]) + " | Opp GA/m (Def) | Opp GF/m (Att) | Avg FDR | Matchup Outlook |")
+    gw_col_headers = [
+        f"GW {g}<br><small>{format_gw_short_date(data, g)}</small>" if format_gw_short_date(data, g) else f"GW {g}"
+        for g in next_5_gws
+    ]
+    md_lines.append("| Player | Pos | Club | Status | " + " | ".join(gw_col_headers) + " | Opp GA/m (Def) | Opp GF/m (Att) | Avg FDR | Matchup Outlook |")
     md_lines.append("|:---|:---:|:---:|:---:| " + " | ".join([":---:" for _ in next_5_gws]) + " |:---:|:---:|:---:|:---|")
 
     for p in player_summaries:

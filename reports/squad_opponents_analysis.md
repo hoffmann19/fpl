@@ -1,10 +1,10 @@
 # Squad Next 5 Opponents & Defensive Records Report
 **Manager**: Arsene Wenger (Set Piece Champions)  
-**Gameweeks Analyzed**: GW 16 – GW 20 (Current: GW 15)  
+**Gameweeks Analyzed**: GW 16 – GW 20 (Dec 19 – Jan 5) (Current: GW 15)  
 **Generated**: December 2026  
 
 ---
-## 1. Suggested Starting Lineup & Captaincy (Gameweek 16)
+## 1. Suggested Starting Lineup & Captaincy (Gameweek 16 (Dec 19))
 
 > **Optimal Formation**: **4-4-2**  
 > **Focus**: Aligning squad with lowest opponent difficulty and highest expected return matchups for GW 16.
@@ -53,7 +53,7 @@
 
 > Shows opponent defensive ranking (Def # / Goals Conceded) and goals scored ranking (Att # / Goals Scored) for every upcoming match.
 
-| Player | Pos | Club | Status | GW 16 | GW 17 | GW 18 | GW 19 | GW 20 | Opp GA/m (Def) | Opp GF/m (Att) | Avg FDR | Matchup Outlook |
+| Player | Pos | Club | Status | GW 16<br><small>Dec 19</small> | GW 17<br><small>Dec 26</small> | GW 18<br><small>Dec 29</small> | GW 19<br><small>Jan 1</small> | GW 20<br><small>Jan 5</small> | Opp GA/m (Def) | Opp GF/m (Att) | Avg FDR | Matchup Outlook |
 |:---|:---:|:---:|:---:| :---: | :---: | :---: | :---: | :---: |:---:|:---:|:---:|:---|
 | **Verbruggen** | GKP | BHA | Starting XI | **IPS** (H)<br><small>Def #17 (31 GA)<br>Att #14 (18 GF) · FDR 2</small> | **FUL** (A)<br><small>Def #11 (20 GA)<br>Att #19 (15 GF) · FDR 2</small> | **TOT** (A)<br><small>Def #7 (15 GA)<br>Att #16 (16 GF) · FDR 3</small> | **MUN** (H)<br><small>Def #18 (32 GA)<br>Att #13 (19 GF) · FDR 2</small> | **BOU** (H)<br><small>Def #12 (21 GA)<br>Att #10 (21 GF) · FDR 3</small> | **1.59** | **1.19** | 2.4 | ⚖️ Moderate Clean Sheet Odds |
 | **Calafiori** | DEF | ARS | Starting XI | **MUN** (H)<br><small>Def #18 (32 GA)<br>Att #13 (19 GF) · FDR 2</small> | **CRY** (A)<br><small>Def #20 (36 GA)<br>Att #11 (20 GF) · FDR 2</small> | **FUL** (A)<br><small>Def #11 (20 GA)<br>Att #19 (15 GF) · FDR 2</small> | **IPS** (H)<br><small>Def #17 (31 GA)<br>Att #14 (18 GF) · FDR 2</small> | **BRE** (H)<br><small>Def #4 (13 GA)<br>Att #4 (28 GF) · FDR 3</small> | **1.76** | **1.33** | 2.2 | ⚖️ Moderate Clean Sheet Odds |

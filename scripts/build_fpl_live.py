@@ -1412,6 +1412,28 @@ def main():
                 "difficulty": ta_diff
             }
 
+    # Build gameweek start dates (YYYY-MM-DD of first fixture kickoff, fallback to deadline_time)
+    gw_kickoffs = {}
+    for f in all_fixtures:
+        ev = f.get("event")
+        ko = f.get("kickoff_time")
+        if ev and ko:
+            ev_key = str(ev)
+            ko_date = str(ko)[:10]
+            if ev_key not in gw_kickoffs or ko_date < gw_kickoffs[ev_key]:
+                gw_kickoffs[ev_key] = ko_date
+
+    gameweek_dates = {}
+    for e in events:
+        ev_id = e.get("id")
+        if not ev_id:
+            continue
+        ev_key = str(ev_id)
+        if ev_key in gw_kickoffs:
+            gameweek_dates[ev_key] = gw_kickoffs[ev_key]
+        elif e.get("deadline_time"):
+            gameweek_dates[ev_key] = str(e["deadline_time"])[:10]
+
     # Build Premier League standings and rankings by gameweek
     pl_standings_by_gw = {}
     pl_ranks_by_gw = {}
@@ -1513,6 +1535,7 @@ def main():
         "managers": {m: {"team": meta["team"], "color": meta["color"]} for m, meta in managers_meta.items()},
         "players": players_catalog,
         "gameweeks": gameweeks_dict,
+        "gameweek_dates": gameweek_dates,
         "team_fixtures_fdr": team_fixtures_fdr,
         "premier_league_standings": {
             "by_gw": pl_standings_by_gw,
