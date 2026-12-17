@@ -1041,13 +1041,30 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 40px;
-      padding: 2px 7px;
+      min-width: 38px;
+      padding: 2px 6px;
       border-radius: 6px;
       font-family: var(--font-mono);
       font-weight: 800;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
+
+    /* Club Overall & Club Power Rank Pills */
+    .club-rank-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.75rem;
+    }
+    .cr-top4  { background: rgba(0, 255, 135, 0.14); color: #00ff87; border: 1px solid rgba(0, 255, 135, 0.3); }
+    .cr-top10 { background: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.28); }
+    .cr-mid   { background: rgba(148, 163, 184, 0.12); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.22); }
+    .cr-bot5  { background: rgba(244, 63, 94, 0.15); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3); }
 
     .fx-strip {
       display: inline-flex;
@@ -1062,10 +1079,10 @@
       padding: 3px 4px;
       border-radius: 5px;
       font-family: var(--font-mono);
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 800;
       letter-spacing: 0.1px;
-      min-width: 44px;
+      min-width: 42px;
       text-align: center;
     }
 
@@ -1738,6 +1755,128 @@
       return { byId, byKey, managers };
     }
 
+    function clubRankTierClass(rank) {
+      if (rank == null) return 'cr-mid';
+      if (rank <= 4) return 'cr-top4';
+      if (rank <= 10) return 'cr-top10';
+      if (rank <= 15) return 'cr-mid';
+      return 'cr-bot5';
+    }
+
+    function computeClubPowerRanks(raw, targetGw) {
+      // Exact match to Club Power Rankings (power_rankings.html) Equal Ensemble (25/25/25/25):
+      // 25% PL Table Position, 25% L3 PPG Form, 25% PPG vs Top 6, 25% Next-5 Opp Table Rank.
+      const pls = raw.premier_league_standings || {};
+      const byGw = pls.by_gw || {};
+      const fdrMap = raw.team_fixtures_fdr || {};
+      const G = Number(targetGw || raw.current_gw || 1);
+      const standingsAtG = byGw[String(G)] || [];
+      if (!standingsAtG.length) return {};
+
+      const rankMap = {};
+      standingsAtG.forEach(r => { rankMap[r.team_short] = Number(r.position); });
+      const topSet = new Set(standingsAtG.filter(r => Number(r.position) <= 6).map(r => r.team_short));
+
+      const gwMatches = {};
+      standingsAtG.forEach(r => { gwMatches[r.team_short] = {}; });
+
+      const prev = {};
+      for (let g = 1; g <= G; g++) {
+        const rows = byGw[String(g)] || [];
+        rows.forEach(r => {
+          const short = r.team_short;
+          const p = Number(r.played || 0);
+          const pts = Number(r.points || 0);
+          const pr = prev[short] || { p: 0, pts: 0 };
+          const dp = p - pr.p;
+          const dpts = pts - pr.pts;
+          const fx = fdrMap[short] && fdrMap[short][String(g)];
+          if (!gwMatches[short]) gwMatches[short] = {};
+          gwMatches[short][g] = {
+            played: dp,
+            pts: dpts,
+            opp: fx ? fx.opponent_short : null
+          };
+          prev[short] = { p, pts };
+        });
+      }
+
+      const startNextGw = getStartUpcomingGw(raw, G);
+      const l3Start = Math.max(1, G - 2);
+
+      const clubs = standingsAtG.map(r => {
+        const short = r.team_short;
+        const tablePos = Number(r.position);
+        let l3Pts = 0, l3Played = 0;
+        for (let g = l3Start; g <= G; g++) {
+          const m = gwMatches[short] && gwMatches[short][g];
+          if (m) { l3Pts += m.pts; l3Played += m.played; }
+        }
+        const l3Ppg = l3Played > 0 ? l3Pts / l3Played : 0;
+
+        let topPts = 0, topPlayed = 0;
+        for (let g = 1; g <= G; g++) {
+          const m = gwMatches[short] && gwMatches[short][g];
+          if (m && m.played > 0 && m.opp && topSet.has(m.opp)) {
+            topPts += m.pts;
+            topPlayed += m.played;
+          }
+        }
+        const topPpg = topPlayed > 0 ? topPts / topPlayed : null;
+
+        let sumOpp = 0, cntOpp = 0;
+        for (let g = startNextGw; g < Math.min(39, startNextGw + 5); g++) {
+          const fx = fdrMap[short] && fdrMap[short][String(g)];
+          if (fx && fx.opponent_short) {
+            sumOpp += rankMap[fx.opponent_short] || 10;
+            cntOpp++;
+          }
+        }
+        const avgOppRank = cntOpp > 0 ? sumOpp / cntOpp : 10.5;
+
+        return {
+          short,
+          name: r.team_name || short,
+          tablePos,
+          pts: Number(r.points || 0),
+          gd: Number(r.goal_difference != null ? r.goal_difference : (Number(r.goals_for || 0) - Number(r.goals_against || 0))),
+          won: Number(r.won || 0),
+          drawn: Number(r.drawn || 0),
+          lost: Number(r.lost || 0),
+          l3Ppg,
+          topPpg,
+          avgOppRank
+        };
+      });
+
+      const minMax = (vals, v) => {
+        const fin = vals.filter(x => Number.isFinite(x));
+        if (!fin.length) return 50;
+        const lo = Math.min(...fin), hi = Math.max(...fin);
+        return hi === lo ? 50 : ((v - lo) / (hi - lo)) * 100;
+      };
+
+      const l3Vals = clubs.map(c => c.l3Ppg);
+      const topVals = clubs.map(c => c.topPpg).filter(v => v !== null);
+      const fixVals = clubs.map(c => c.avgOppRank);
+
+      clubs.forEach(c => {
+        const sTable = ((20 - c.tablePos) / 19) * 100;
+        const sForm  = minMax(l3Vals, c.l3Ppg);
+        const sTop   = c.topPpg === null ? 50 : minMax(topVals, c.topPpg);
+        const sFix   = minMax(fixVals, c.avgOppRank);
+        c.powerScore = 0.25 * sTable + 0.25 * sForm + 0.25 * sTop + 0.25 * sFix;
+      });
+
+      clubs.sort((a, b) => (b.powerScore - a.powerScore) || (a.tablePos - b.tablePos));
+      const out = {};
+      clubs.forEach((c, idx) => {
+        c.powerRank = idx + 1;
+        out[c.short] = c;
+      });
+      return out;
+    }
+
     function computeAllPlayers() {
       const raw = state.raw;
       if (!raw) return;
@@ -1750,6 +1889,8 @@
       const standingsMap = (pls.ranks_by_gw && pls.ranks_by_gw[String(gw)]) || pls.latest_ranks || {};
       const fdrMap = raw.team_fixtures_fdr || {};
       const ownership = buildLeagueOwnershipMap(raw, gw);
+      const clubRanksMap = computeClubPowerRanks(raw, gw);
+      state.clubRanksMap = clubRanksMap;
 
       const recentGws5 = [];
       for (let g = Math.max(1, gw - 4); g <= gw; g++) recentGws5.push(g);
@@ -1918,11 +2059,24 @@
         const ownersByKey = ownership.byKey[`${(p.web_name || '').toLowerCase()}|${(p.team || '').toUpperCase()}`];
         const owners = ownersById || ownersByKey || [];
 
+        // Club Overall & Club Power Rank
+        const cInfo = clubRanksMap[p.team] || {};
+        const clubTableRank = cInfo.tablePos != null ? cInfo.tablePos : (standingsMap[p.team] != null ? Number(standingsMap[p.team]) : 20);
+        const clubPowerRank = cInfo.powerRank != null ? cInfo.powerRank : clubTableRank;
+        const clubPowerScore = cInfo.powerScore != null ? cInfo.powerScore : 50;
+
         players.push({
           id: p.id,
           name: p.web_name,
           fullName: p.full_name || p.web_name,
           team: p.team,
+          clubName: cInfo.name || p.team,
+          clubTableRank,
+          clubPowerRank,
+          clubPowerScore,
+          clubPts: cInfo.pts != null ? cInfo.pts : null,
+          clubGd: cInfo.gd != null ? cInfo.gd : null,
+          clubRecord: cInfo.won != null ? `${cInfo.won}W-${cInfo.drawn}D-${cInfo.lost}L` : '',
           pos,
           cost,
           seasonPts,
@@ -2123,7 +2277,7 @@
                   <div class="leader-name-block">
                     <div class="leader-player-name">
                       <span>${esc(p.name)}</span>
-                      <span style="font-size:0.68rem; color:var(--text-muted); font-family:var(--font-mono);">${esc(p.team)} · £${p.cost.toFixed(1)}m</span>
+                      <span style="font-size:0.66rem; color:var(--text-muted); font-family:var(--font-mono);">${esc(p.team)} (PL#${p.clubTableRank}/PR#${p.clubPowerRank}) · £${p.cost.toFixed(1)}m</span>
                     </div>
                     <div class="leader-player-sub">
                       3W: ${p.ppm3w.toFixed(2)}/£ · L5: ${p.mins5w}m · ${fdrTxt}
@@ -2261,6 +2415,22 @@
         ? `<div style="margin-top:6px; padding:6px 8px; border-radius:6px; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.28); color:#fbbf24; font-size:0.74rem;"><i class="fa-solid fa-triangle-exclamation"></i> ${esc(p.news)}</div>`
         : '';
 
+      const gdStr = p.clubGd != null ? (p.clubGd > 0 ? `+${p.clubGd}` : `${p.clubGd}`) : '—';
+      const clubMetaHtml = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:6px 9px; border-radius:7px; background:var(--bg-surface); border:1px solid var(--border-subtle); font-size:0.73rem;">
+          <span style="color:var(--text-secondary);">
+            <strong style="color:var(--text-primary);">${esc(p.clubName)}</strong>
+            ${p.clubRecord ? ` · ${esc(p.clubRecord)}` : ''}${p.clubPts != null ? ` (${p.clubPts} pts, ${gdStr} GD)` : ''}
+          </span>
+          <span style="display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono);">
+            <span class="club-rank-pill ${clubRankTierClass(p.clubTableRank)}" style="font-size:0.7rem;">PL #${p.clubTableRank}</span>
+            <a href="power_rankings.html" style="text-decoration:none;" title="Open Club Power Rankings">
+              <span class="club-rank-pill ${clubRankTierClass(p.clubPowerRank)}" style="font-size:0.7rem;">PR #${p.clubPowerRank} (${p.clubPowerScore.toFixed(1)})</span>
+            </a>
+          </span>
+        </div>
+      `;
+
       return `
         <tr class="detail-row">
           <td colspan="${colSpan}">
@@ -2270,6 +2440,7 @@
                   <span>Recent 5-GW Log · ${esc(p.fullName)}</span>
                   <span style="font-family:var(--font-mono); color:var(--text-primary);">Season: ${p.seasonPts} pts · ${p.seasonMins}'</span>
                 </div>
+                ${clubMetaHtml}
                 <div class="gw-log-grid">${logCards}</div>
                 <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:0.74rem; color:var(--text-secondary); margin-top:4px; font-family:var(--font-mono);">
                   <span>G: <strong style="color:var(--text-primary)">${p.goals}</strong></span>
@@ -2308,7 +2479,7 @@
     }
 
     function renderTableBlock({ id, title, subtitle, posCode, rows, totalCount, showPosCol, limit }) {
-      const colSpan = showPosCol ? 13 : 12;
+      const colSpan = showPosCol ? 15 : 14;
       const sliced = limit && rows.length > limit ? rows.slice(0, limit) : rows;
       const meta = posCode ? POS_META[posCode] : null;
       const fdrColLabel = state.fdrMode === 'official'
@@ -2347,6 +2518,7 @@
               : `1W:${p.posFdr1 != null ? p.posFdr1.toFixed(0) : '—'} · 3W:${p.posFdr3 != null ? p.posFdr3.toFixed(1) : '—'}`;
 
             const posMax = p.posMax || { maxSeasonPpm: 15, max1wPpm: 2, max3wPpm: 5, max5wPpm: 7 };
+            const clubTip = `${p.clubName} · PL Overall: #${p.clubTableRank}${p.clubPts != null ? ` (${p.clubPts} pts)` : ''} · Club Power Rank: #${p.clubPowerRank} (${p.clubPowerScore.toFixed(1)}/100)`;
 
             const mainRow = `
               <tr class="player-row ${isExp ? 'expanded' : ''}" data-pid="${p.id}">
@@ -2354,18 +2526,24 @@
                 ${showPosCol ? `<td class="center"><span class="pos-badge pos-${p.pos}">${p.pos}</span></td>` : ''}
                 <td>
                   <div class="player-cell">
-                    <span class="club-pill">${esc(p.team)}</span>
+                    <span class="club-pill" title="${esc(clubTip)}">${esc(p.team)}</span>
                     <div class="player-meta-wrap">
                       <div class="player-name-line">
                         <span>${esc(p.name)}</span>
                         ${statusBadge}
                       </div>
                       <div class="player-sub-line">
-                        <span>${p.selectedBy.toFixed(1)}% FPL</span>
+                        <span>${p.selectedBy.toFixed(1)}%</span>
                         ${leagueBadge}
                       </div>
                     </div>
                   </div>
+                </td>
+                <td class="center" title="${esc(clubTip)}">
+                  <span class="club-rank-pill ${clubRankTierClass(p.clubTableRank)}">#${p.clubTableRank}</span>
+                </td>
+                <td class="center" title="${esc(clubTip)}">
+                  <span class="club-rank-pill ${clubRankTierClass(p.clubPowerRank)}">#${p.clubPowerRank}</span>
                 </td>
                 <td class="num mono-strong">£${p.cost.toFixed(1)}m</td>
                 <td>
@@ -2453,7 +2631,7 @@
             <table class="pr-table">
               <thead>
                 <tr class="group-row">
-                  <th colspan="${showPosCol ? 5 : 4}">Player &amp; Composite Power</th>
+                  <th colspan="${showPosCol ? 7 : 6}">Player, Club Ranks &amp; Composite Power</th>
                   <th colspan="4" class="center grp-val">Points Per Cost (Pts / £m)</th>
                   <th class="grp-mins">Recent Pitch Time</th>
                   <th colspan="3" class="grp-fdr">Upcoming Position-Based Fixtures (GW ${state.startUpcomingGw}–${Math.min(38, state.startUpcomingGw + 4)})</th>
@@ -2462,6 +2640,8 @@
                   ${th('posRank', '#', 'center')}
                   ${showPosCol ? th('pos', 'Pos', 'center') : ''}
                   ${th('name', 'Player')}
+                  ${th('clubTableRank', 'PL #', 'center')}
+                  ${th('clubPowerRank', 'Club PR', 'center')}
                   ${th('cost', 'Price', 'num')}
                   ${th('powerScore', 'Power')}
                   ${th('ppmSeason', 'Season/£', 'num')}
@@ -2546,7 +2726,7 @@
             state.sortAsc = !state.sortAsc;
           } else {
             state.sortKey = key;
-            state.sortAsc = (key === 'posRank' || key === 'name' || key === 'cost');
+            state.sortAsc = (key === 'posRank' || key === 'name' || key === 'cost' || key === 'clubTableRank' || key === 'clubPowerRank');
           }
           renderRankings();
         });
@@ -2597,8 +2777,23 @@
       renderRankings();
     }
 
+    function syncClubDropdownLabels() {
+      const clubSel = document.getElementById('filter-club');
+      if (!clubSel || !state.clubRanksMap) return;
+      const currentVal = clubSel.value || 'ALL';
+      const clubs = Object.keys(state.raw.team_fixtures_fdr || {}).sort();
+      clubSel.innerHTML = `<option value="ALL">All Clubs (${clubs.length})</option>` +
+        clubs.map(c => {
+          const info = state.clubRanksMap[c];
+          const lbl = info ? `${c} (PL#${info.tablePos} · PR#${info.powerRank})` : c;
+          return `<option value="${esc(c)}">${esc(lbl)}</option>`;
+        }).join('');
+      clubSel.value = currentVal;
+    }
+
     function renderAll() {
       computeAllPlayers();
+      syncClubDropdownLabels();
       syncWeightLabels();
       renderStatusAndLegend();
       renderLeadersStrip();
@@ -2611,7 +2806,8 @@
         : sortPlayers(applyFilters(state.lastComputedByPos[state.view] || []));
 
       const header = [
-        'Position', 'Pos_Rank', 'Player', 'Full_Name', 'Club', 'Price_m', 'Power_Score',
+        'Position', 'Pos_Rank', 'Player', 'Full_Name', 'Club', 'Club_Overall_Rank', 'Club_Power_Rank', 'Club_Power_Score',
+        'Price_m', 'Power_Score',
         'Season_Pts', 'Season_Pts_Per_Cost',
         '1W_Pts', '1W_Pts_Per_Cost',
         '3W_Pts', '3W_Pts_Per_Cost',
@@ -2626,7 +2822,8 @@
       rows.forEach(p => {
         const fxList = p.next5.map(f => f.blank ? 'BGW' : f.label).join(' | ');
         lines.push([
-          p.pos, p.posRank, p.name, p.fullName, p.team, p.cost.toFixed(1), p.powerScore.toFixed(2),
+          p.pos, p.posRank, p.name, p.fullName, p.team, p.clubTableRank, p.clubPowerRank, p.clubPowerScore.toFixed(1),
+          p.cost.toFixed(1), p.powerScore.toFixed(2),
           p.seasonPts, p.ppmSeason.toFixed(3),
           p.pts1w, p.ppm1w.toFixed(3),
           p.pts3w, p.ppm3w.toFixed(3),
