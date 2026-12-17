@@ -852,7 +852,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      min-width: 132px;
+      min-width: 112px;
     }
 
     .club-pill {
@@ -2515,7 +2515,7 @@
     }
 
     function renderTableBlock({ id, title, subtitle, posCode, rows, totalCount, showPosCol, limit }) {
-      const colSpan = showPosCol ? 16 : 15;
+      const colSpan = showPosCol ? 17 : 16;
       const sliced = limit && rows.length > limit ? rows.slice(0, limit) : rows;
       const meta = posCode ? POS_META[posCode] : null;
       const fdrColLabel = state.fdrMode === 'official'
@@ -2527,6 +2527,8 @@
         const ind = active ? (state.sortAsc ? ' ▲' : ' ▼') : '';
         return `<th class="${align} ${active ? 'sorted' : ''}" data-sort="${key}">${label}${ind}</th>`;
       };
+
+      const totalManagers = (state.leagueManagers && state.leagueManagers.length) || 11;
 
       const bodyHtml = sliced.length
         ? sliced.map((p, idx) => {
@@ -2541,8 +2543,16 @@
                   : '');
 
             const leagueBadge = p.ownerCount > 0
-              ? `<span class="league-tag owned" title="Owned by: ${esc(p.owners.join(', '))}">BS:${p.ownerCount}</span>`
+              ? `<span class="league-tag owned" title="Owned in Blue Square (${p.ownerCount}/${totalManagers}): ${esc(p.owners.join(', '))}">${p.ownerCount}/${totalManagers} BS</span>`
               : `<span class="league-tag free" title="Unowned Free Agent in Blue Square">FREE</span>`;
+
+            const ownTip = p.ownerCount > 0
+              ? `FPL Global: ${p.selectedBy.toFixed(1)}% · Blue Square (${p.ownerCount}/${totalManagers}): ${p.owners.join(', ')}`
+              : `FPL Global: ${p.selectedBy.toFixed(1)}% · Unowned Free Agent in Blue Square`;
+
+            const ownColor = p.selectedBy >= 25
+              ? 'var(--accent-blue)'
+              : (p.selectedBy >= 10 ? 'var(--text-primary)' : 'var(--text-secondary)');
 
             const fdrPillVal = state.fdrMode === 'official' ? p.fplFdrAvg.toFixed(2) : p.posFdrAvg.toFixed(1);
             const fdrPillCls = state.fdrMode === 'official'
@@ -2564,13 +2574,9 @@
                   <div class="player-cell">
                     <span class="club-pill" title="${esc(clubTip)}">${esc(p.team)}</span>
                     <div class="player-meta-wrap">
-                      <div class="player-name-line">
+                      <div class="player-name-line" title="${esc(p.fullName)}">
                         <span>${esc(p.name)}</span>
                         ${statusBadge}
-                      </div>
-                      <div class="player-sub-line">
-                        <span>${p.selectedBy.toFixed(1)}%</span>
-                        ${leagueBadge}
                       </div>
                     </div>
                   </div>
@@ -2582,6 +2588,12 @@
                   <span class="club-rank-pill ${clubRankTierClass(p.clubPowerRank)}">#${p.clubPowerRank}</span>
                 </td>
                 <td class="num mono-strong">£${p.cost.toFixed(1)}m</td>
+                <td class="num" title="${esc(ownTip)}">
+                  <div class="metric-cell">
+                    <span class="metric-main" style="color:${ownColor}">${p.selectedBy.toFixed(1)}%</span>
+                    <span class="metric-sub" style="margin-top:1px;">${leagueBadge}</span>
+                  </div>
+                </td>
                 <td class="num">
                   <div class="metric-cell">
                     <span class="metric-main" style="color:${p.totalScore >= 75 ? 'var(--pillar-total)' : 'var(--text-primary)'}">${p.seasonPts}</span>
@@ -2674,7 +2686,7 @@
             <table class="pr-table">
               <thead>
                 <tr class="group-row">
-                  <th colspan="${showPosCol ? 8 : 7}">Player, Club Ranks, Total Pts &amp; Power</th>
+                  <th colspan="${showPosCol ? 9 : 8}">Player, Club Ranks, Ownership &amp; Power</th>
                   <th colspan="4" class="center grp-val">Points Per Cost (Pts / £m)</th>
                   <th class="grp-mins">Recent Pitch Time</th>
                   <th colspan="3" class="grp-fdr">Upcoming Position-Based Fixtures (GW ${state.startUpcomingGw}–${Math.min(38, state.startUpcomingGw + 4)})</th>
@@ -2686,6 +2698,7 @@
                   ${th('clubTableRank', 'PL #', 'center')}
                   ${th('clubPowerRank', 'Club PR', 'center')}
                   ${th('cost', 'Price', 'num')}
+                  ${th('selectedBy', 'Own %', 'num')}
                   ${th('seasonPts', 'Tot Pts', 'num')}
                   ${th('powerScore', 'Power')}
                   ${th('ppmSeason', 'Season/£', 'num')}
