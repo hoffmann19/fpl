@@ -228,73 +228,6 @@
       gap: 18px;
     }
 
-    /* ===== HERO KPI CARDS ===== */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .kpi-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .kpi-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: var(--kpi-accent, var(--accent-mint));
-      opacity: 0.85;
-    }
-
-    .kpi-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--text-secondary);
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .kpi-main {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .kpi-club {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      letter-spacing: -0.2px;
-    }
-
-    .kpi-metric {
-      font-family: var(--font-mono);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--kpi-accent, var(--accent-mint));
-    }
-
-    .kpi-sub {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-    }
-
     /* ===== CARD PANELS ===== */
     .card-panel {
       background: var(--bg-panel);
@@ -1505,7 +1438,6 @@
     }
 
     @media (max-width: 1024px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .rankings-workspace { grid-template-columns: 1fr; }
       .tuner-pane { position: static; max-height: none; order: -1; }
       .tuner-pane .sliders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1517,10 +1449,6 @@
 
     @media (max-width: 640px) {
       .page-container { padding: 12px 12px 36px; gap: 12px; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .kpi-card { padding: 11px 12px; }
-      .kpi-club { font-size: 1.02rem; }
-      .kpi-metric { font-size: 1.02rem; }
       .tuner-pane .sliders-grid { grid-template-columns: 1fr; }
       .tuner-pane .options-strip { grid-template-columns: 1fr; }
       .tuner-pane .preset-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1574,9 +1502,6 @@
   </header>
 
   <main class="page-container">
-
-    <!-- Executive KPI Strip -->
-    <section class="kpi-grid" id="kpi-grid"></section>
 
     <!-- Split Workspace: Power Rankings Table (Left) + Ensemble Sliders Pane (Right) -->
     <div class="rankings-workspace" id="rankings-workspace">
@@ -2524,7 +2449,6 @@
       document.getElementById('lbl-hist-max-gw').textContent = String(d.current_gw);
 
       const clubs = computeRankings();
-      renderKpis(clubs);
       renderTableOnly();
       renderGwFdrPanel();
       renderBudgetValueSection();
@@ -3007,56 +2931,6 @@
           renderHistoryMatrix();
         });
       });
-    }
-
-    function renderKpis(clubs) {
-      const top1 = clubs[0];
-      const top2 = clubs[1];
-      const biggestRiser = [...clubs].sort((a, b) => (b.rankDelta - a.rankDelta) || (b.powerScore - a.powerScore))[0];
-      const hottestForm = [...clubs].sort((a, b) => (b.l3Ppg - a.l3Ppg) || (b.l3Gd - a.l3Gd) || (b.powerScore - a.powerScore))[0];
-      const easiestRun = [...clubs].sort((a, b) => (b.fixEaseRaw - a.fixEaseRaw) || (b.powerScore - a.powerScore))[0];
-
-      const easeValText = state.easeMode === 'fdr'
-        ? `${easiestRun.avgFdr.toFixed(2)} FDR`
-        : `#${easiestRun.avgOppRank.toFixed(1)} Opp`;
-
-      document.getElementById('kpi-grid').innerHTML = `
-        <div class="kpi-card" style="--kpi-accent: var(--accent-mint)">
-          <div class="kpi-label"><span>#1 Power Ranked</span><i class="fa-solid fa-crown"></i></div>
-          <div class="kpi-main">
-            <span class="kpi-club">${top1.name}</span>
-            <span class="kpi-metric">${top1.powerScore.toFixed(1)}</span>
-          </div>
-          <div class="kpi-sub">Table #${top1.tablePos} (${top1.pts} pts) · Leads #2 ${top2.name} by +${(top1.powerScore - top2.powerScore).toFixed(1)}</div>
-        </div>
-
-        <div class="kpi-card" style="--kpi-accent: var(--accent-blue)">
-          <div class="kpi-label"><span>Biggest Power Riser</span><i class="fa-solid fa-arrow-trend-up"></i></div>
-          <div class="kpi-main">
-            <span class="kpi-club">${biggestRiser.name}</span>
-            <span class="kpi-metric">+${biggestRiser.rankDelta} spots</span>
-          </div>
-          <div class="kpi-sub">#${biggestRiser.tablePos} in Table → #${biggestRiser.powerRank} in Power Rankings (${biggestRiser.powerScore.toFixed(1)})</div>
-        </div>
-
-        <div class="kpi-card" style="--kpi-accent: var(--accent-gold)">
-          <div class="kpi-label"><span>Hottest 3-Week Form</span><i class="fa-solid fa-fire"></i></div>
-          <div class="kpi-main">
-            <span class="kpi-club">${hottestForm.name}</span>
-            <span class="kpi-metric">${hottestForm.l3Pts}/${hottestForm.l3Played * 3} pts</span>
-          </div>
-          <div class="kpi-sub">Last 3 GW GD: ${hottestForm.l3Gd >= 0 ? '+' : ''}${hottestForm.l3Gd} · ${hottestForm.l3List.map(m => m.res).join('-')}</div>
-        </div>
-
-        <div class="kpi-card" style="--kpi-accent: var(--accent-purple)">
-          <div class="kpi-label"><span>Easiest Next ${state.horizon} Fixtures</span><i class="fa-solid fa-calendar-check"></i></div>
-          <div class="kpi-main">
-            <span class="kpi-club">${easiestRun.name}</span>
-            <span class="kpi-metric">${easeValText}</span>
-          </div>
-          <div class="kpi-sub">${easiestRun.nextFixtures.slice(0, 5).map(f => `${f.opp}(${f.venue})`).join(' · ')}</div>
-        </div>
-      `;
     }
 
     function renderTableOnly() {
