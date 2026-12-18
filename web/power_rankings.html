@@ -1577,6 +1577,31 @@
         </div>
 
         <div class="tuner-body" id="tuner-body">
+          <!-- Quick Presets -->
+          <div class="pane-section">
+            <div class="pane-section-label">
+              <span>Presets</span>
+            </div>
+            <div class="preset-pills" id="preset-pills">
+              <button class="preset-btn active" data-preset="equal">
+                <span>Equal Ensemble</span>
+                <span class="preset-weights">25 / 25 / 25 / 25</span>
+              </button>
+              <button class="preset-btn" data-preset="fpl">
+                <span>FPL Target</span>
+                <span class="preset-weights">20 / 30 / 15 / 35</span>
+              </button>
+              <button class="preset-btn" data-preset="strength">
+                <span>True Strength</span>
+                <span class="preset-weights">35 / 25 / 30 / 10</span>
+              </button>
+              <button class="preset-btn" data-preset="momentum">
+                <span>Form &amp; Fixtures</span>
+                <span class="preset-weights">10 / 40 / 10 / 40</span>
+              </button>
+            </div>
+          </div>
+
           <!-- Pillar Weight Sliders -->
           <div class="pane-section">
             <div class="pane-section-label">
@@ -1619,31 +1644,6 @@
                 <input type="range" id="w-fix" class="slider-input" min="0" max="100" value="25" style="--slider-color: var(--pillar-fix)">
                 <span class="slider-desc">Upcoming <span id="lbl-horizon-desc">5</span>-GW schedule difficulty</span>
               </div>
-            </div>
-          </div>
-
-          <!-- Quick Presets -->
-          <div class="pane-section">
-            <div class="pane-section-label">
-              <span>Presets</span>
-            </div>
-            <div class="preset-pills" id="preset-pills">
-              <button class="preset-btn active" data-preset="equal">
-                <span>Equal Ensemble</span>
-                <span class="preset-weights">25 / 25 / 25 / 25</span>
-              </button>
-              <button class="preset-btn" data-preset="fpl">
-                <span>FPL Target</span>
-                <span class="preset-weights">20 / 30 / 15 / 35</span>
-              </button>
-              <button class="preset-btn" data-preset="strength">
-                <span>True Strength</span>
-                <span class="preset-weights">35 / 25 / 30 / 10</span>
-              </button>
-              <button class="preset-btn" data-preset="momentum">
-                <span>Form &amp; Fixtures</span>
-                <span class="preset-weights">10 / 40 / 10 / 40</span>
-              </button>
             </div>
           </div>
 
