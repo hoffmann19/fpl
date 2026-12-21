@@ -18,6 +18,11 @@ let fdrMetricMode = 'overall';  // 'overall', 'attack', 'defense'
 let fdrSearchQuery = '';
 let fdrSquadFilterOnly = false;
 let allTransfersExpanded = false;
+let lineupsLayout = 'cards';       // 'cards' or 'pitch'
+let lineupsScope = 'all';          // 'all' or 'xi'
+let lineupsSortMode = 'gw_net';    // 'gw_net', 'rank', 'bench_pts', 'alpha'
+let lineupsSearchQuery = '';
+let lineupsSelectedOnly = false;
 let matchupsLayout = 'pitch';      // 'pitch' or 'tiers'
 let matchupsHorizon = 1;           // 1, 3, or 5
 let matchupsScope = 'all';         // 'all' or 'xi'
@@ -56,6 +61,9 @@ let elSelectionBar, elSelectedMgrName, elSelectedTeamName, elBtnClearSelection;
 let elTotalsTableBody, elTotalsTableHeadRow, elInputTotalsSearch, elBtnResetTotalsSort;
 let elTransfersCardsContainer, elTransfersTotalMoves, elTransfersTotalHits, elTransfersBestMove, elTransfersSubtitle;
 let elBtnToggleAllTx, elLblToggleAllTx, elIconToggleAllTx;
+let elLineupsGwBadge, elLineupsPanelSubtitle, elLineupsJumpCurrentWrap, elBtnLineupsCurrentGw, elLblLineupsCurrentGw;
+let elLineupsLayoutGroup, elLineupsScopeGroup, elSelectLineupsSort, elInputLineupsSearch;
+let elBtnLineupsSelectedOnly, elLblLineupsSelectedBtn, elLineupsCardsGrid, elLineupsPitchList;
 let elFdrHorizonGroup, elFdrMetricGroup, elSelectFdrSort, elInputFdrSearch, elBtnFdrSquadOnly, elLblFdrSquadBtn;
 let elFdrTableHeadRow, elFdrMatrixBody, elTooltip, elFdrLegendTitle, elFdrLegendItems, elFdrPanelSubtitle;
 let elMatchupsLayoutGroup, elMatchupsHorizonGroup, elMatchupsScopeGroup, elMatchupsPosGroup, elSelectMatchupsSort, elInputMatchupsSearch;
@@ -102,6 +110,20 @@ function cacheDomElements() {
   elBtnToggleAllTx = document.getElementById('btn-toggle-all-transfers');
   elLblToggleAllTx = document.getElementById('lbl-toggle-all-tx');
   elIconToggleAllTx = document.getElementById('icon-toggle-all-tx');
+
+  elLineupsGwBadge = document.getElementById('lineups-gw-badge');
+  elLineupsPanelSubtitle = document.getElementById('lineups-panel-subtitle');
+  elLineupsJumpCurrentWrap = document.getElementById('lineups-jump-current-wrap');
+  elBtnLineupsCurrentGw = document.getElementById('btn-lineups-current-gw');
+  elLblLineupsCurrentGw = document.getElementById('lbl-lineups-current-gw');
+  elLineupsLayoutGroup = document.getElementById('lineups-layout-group');
+  elLineupsScopeGroup = document.getElementById('lineups-scope-group');
+  elSelectLineupsSort = document.getElementById('select-lineups-sort');
+  elInputLineupsSearch = document.getElementById('input-lineups-search');
+  elBtnLineupsSelectedOnly = document.getElementById('btn-lineups-selected-only');
+  elLblLineupsSelectedBtn = document.getElementById('lbl-lineups-selected-btn');
+  elLineupsCardsGrid = document.getElementById('lineups-cards-grid');
+  elLineupsPitchList = document.getElementById('lineups-pitch-list');
 
   elFdrHorizonGroup = document.getElementById('fdr-horizon-group');
   elFdrMetricGroup = document.getElementById('fdr-metric-group');
@@ -229,6 +251,58 @@ function bindEventListeners() {
       accordions.forEach(acc => {
         acc.classList.toggle('expanded', allTransfersExpanded);
       });
+    });
+  }
+
+  // Gameweek Lineups Panel Controls
+  if (elBtnLineupsCurrentGw) {
+    elBtnLineupsCurrentGw.addEventListener('click', () => {
+      setGameweek(latestGW);
+    });
+  }
+
+  if (elLineupsLayoutGroup) {
+    elLineupsLayoutGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('.toggle-btn');
+      if (!btn) return;
+      elLineupsLayoutGroup.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      lineupsLayout = btn.dataset.layout;
+      renderGameweekLineups();
+    });
+  }
+
+  if (elLineupsScopeGroup) {
+    elLineupsScopeGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('.toggle-btn');
+      if (!btn) return;
+      elLineupsScopeGroup.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      lineupsScope = btn.dataset.scope;
+      renderGameweekLineups();
+    });
+  }
+
+  if (elSelectLineupsSort) {
+    elSelectLineupsSort.addEventListener('change', (e) => {
+      lineupsSortMode = e.target.value;
+      renderGameweekLineups();
+    });
+  }
+
+  if (elInputLineupsSearch) {
+    elInputLineupsSearch.addEventListener('input', (e) => {
+      lineupsSearchQuery = e.target.value.trim().toLowerCase();
+      renderGameweekLineups();
+    });
+  }
+
+  if (elBtnLineupsSelectedOnly) {
+    elBtnLineupsSelectedOnly.addEventListener('click', () => {
+      if (!selectedManager) return;
+      lineupsSelectedOnly = !lineupsSelectedOnly;
+      elBtnLineupsSelectedOnly.classList.toggle('active', lineupsSelectedOnly);
+      renderGameweekLineups();
     });
   }
 
@@ -515,7 +589,7 @@ function scrollTransferCardIntoContainer(card) {
 }
 
 /**
- * Select a Manager across all 3 panels
+ * Select a Manager across all panels
  */
 function selectManager(managerName) {
   if (selectedManager === managerName) {
@@ -525,6 +599,7 @@ function selectManager(managerName) {
   selectedManager = managerName;
   updateSelectionBar();
   renderGameweekTotals();
+  renderGameweekLineups();
   renderFdrGrid();
   renderSquadMatchupsGrid();
 
@@ -547,9 +622,12 @@ function selectManager(managerName) {
 function clearManagerSelection() {
   selectedManager = null;
   fdrSquadFilterOnly = false;
+  lineupsSelectedOnly = false;
   if (elBtnFdrSquadOnly) elBtnFdrSquadOnly.classList.remove('active');
+  if (elBtnLineupsSelectedOnly) elBtnLineupsSelectedOnly.classList.remove('active');
   updateSelectionBar();
   renderGameweekTotals();
+  renderGameweekLineups();
   renderFdrGrid();
   renderSquadMatchupsGrid();
 
@@ -575,12 +653,24 @@ function updateSelectionBar() {
       elBtnFdrSquadOnly.disabled = false;
       elBtnFdrSquadOnly.title = `Filter to Premier League teams in ${selectedManager}'s squad`;
     }
+    if (elLblLineupsSelectedBtn) elLblLineupsSelectedBtn.innerText = `Only ${selectedManager}`;
+    if (elBtnLineupsSelectedOnly) {
+      elBtnLineupsSelectedOnly.disabled = false;
+      elBtnLineupsSelectedOnly.title = `Show only ${selectedManager}'s Gameweek ${currentGW} lineup`;
+    }
   } else {
     elSelectionBar.classList.add('hidden');
     if (elLblFdrSquadBtn) elLblFdrSquadBtn.innerText = 'Filter to Squad Clubs';
     if (elBtnFdrSquadOnly) {
       elBtnFdrSquadOnly.disabled = true;
       elBtnFdrSquadOnly.title = 'Select a manager in the standings table to filter to their clubs';
+    }
+    lineupsSelectedOnly = false;
+    if (elLblLineupsSelectedBtn) elLblLineupsSelectedBtn.innerText = 'Selected Only';
+    if (elBtnLineupsSelectedOnly) {
+      elBtnLineupsSelectedOnly.disabled = true;
+      elBtnLineupsSelectedOnly.classList.remove('active');
+      elBtnLineupsSelectedOnly.title = 'Select a manager to filter to only their lineup';
     }
   }
 }
@@ -599,11 +689,15 @@ function renderAll() {
   if (elLblCurrentGwNum) {
     elLblCurrentGwNum.innerText = latestGW;
   }
+  if (elLblLineupsCurrentGw) {
+    elLblLineupsCurrentGw.innerText = latestGW;
+  }
 
   updateLeagueRibbon();
   updateSelectionBar();
   renderGameweekTotals();
   renderTransfers();
+  renderGameweekLineups();
   updateFdrSortOptions();
   updateFdrLegend();
   renderFdrGrid();
@@ -1534,12 +1628,17 @@ function renderTransfers() {
       // Sync manager selection with other panels
       if (selectedManager === s.manager) {
         selectedManager = null;
+        lineupsSelectedOnly = false;
+        fdrSquadFilterOnly = false;
+        if (elBtnLineupsSelectedOnly) elBtnLineupsSelectedOnly.classList.remove('active');
+        if (elBtnFdrSquadOnly) elBtnFdrSquadOnly.classList.remove('active');
       } else {
         selectedManager = s.manager;
       }
 
       updateSelectionBar();
       renderGameweekTotals();
+      renderGameweekLineups();
       renderFdrGrid();
       renderSquadMatchupsGrid();
 
@@ -1561,6 +1660,612 @@ function renderTransfers() {
       }, 50);
     }
   }
+}
+
+/**
+ * --------------------------------------------------------------------------
+ * PANEL 2B: GAMEWEEK LINEUPS (EVERY MANAGER'S STARTING XI & BENCH)
+ * --------------------------------------------------------------------------
+ */
+function renderGameweekLineups() {
+  if ((!elLineupsCardsGrid && !elLineupsPitchList) || !appData) return;
+  if (elTooltip) elTooltip.classList.add('hidden');
+  if (elLineupsCardsGrid) elLineupsCardsGrid.innerHTML = '';
+  if (elLineupsPitchList) elLineupsPitchList.innerHTML = '';
+
+  const isPitchLayout = lineupsLayout === 'pitch';
+  if (elLineupsCardsGrid) elLineupsCardsGrid.classList.toggle('hidden', isPitchLayout);
+  if (elLineupsPitchList) elLineupsPitchList.classList.toggle('hidden', !isPitchLayout);
+
+  const isCurrentGw = currentGW === latestGW;
+  const isUnplayedGw = currentGW > latestGW;
+  const isLiveUnfinished = isCurrentGw && appData.current_gw_finished === false;
+
+  if (elLineupsGwBadge) {
+    if (isLiveUnfinished) {
+      elLineupsGwBadge.textContent = 'CURRENT GW · LIVE';
+      elLineupsGwBadge.className = 'lineups-gw-badge badge-live';
+    } else if (isCurrentGw) {
+      elLineupsGwBadge.textContent = 'CURRENT GW';
+      elLineupsGwBadge.className = 'lineups-gw-badge badge-current';
+    } else if (isUnplayedGw) {
+      elLineupsGwBadge.textContent = 'PROJECTED';
+      elLineupsGwBadge.className = 'lineups-gw-badge badge-projected';
+    } else {
+      elLineupsGwBadge.textContent = `GW ${currentGW} FINAL`;
+      elLineupsGwBadge.className = 'lineups-gw-badge badge-past';
+    }
+  }
+
+  if (elLineupsJumpCurrentWrap) {
+    elLineupsJumpCurrentWrap.classList.toggle('hidden', isCurrentGw);
+  }
+  if (elLblLineupsCurrentGw) {
+    elLblLineupsCurrentGw.textContent = latestGW;
+  }
+
+  const gwData = appData.gameweeks?.[currentGW.toString()];
+  if (!gwData || !gwData.lineups || Object.keys(gwData.lineups).length === 0) {
+    const emptyHtml = `
+      <div class="lu-empty-state">
+        <i class="fa-solid fa-shirt"></i>
+        <p>No lineup data available for Gameweek ${currentGW}.</p>
+      </div>
+    `;
+    if (isPitchLayout && elLineupsPitchList) elLineupsPitchList.innerHTML = emptyHtml;
+    else if (elLineupsCardsGrid) elLineupsCardsGrid.innerHTML = emptyHtml;
+    return;
+  }
+
+  // Index GW standings by manager
+  const standingsByMgr = {};
+  (gwData.standings || []).forEach(s => {
+    standingsByMgr[s.manager] = s;
+  });
+
+  // Index GW activity_feed events by player_name + club for hover breakdowns
+  const activityByPlayer = {};
+  (gwData.activity_feed || []).forEach(ev => {
+    const key = `${ev.player_name}__${ev.club}`;
+    if (!activityByPlayer[key]) activityByPlayer[key] = [];
+    activityByPlayer[key].push({
+      type: ev.type || '',
+      label: ev.label || '',
+      icon: ev.icon || '',
+      pts: ev.total_points ?? 0
+    });
+  });
+
+  const managerKeys = Object.keys(gwData.lineups);
+  const gwDateLabel = formatGwWithDate(currentGW);
+  const scopeLabel = lineupsScope === 'xi' ? 'Starting XI' : 'Starting XI & Bench';
+  if (elLineupsPanelSubtitle) {
+    if (isUnplayedGw) {
+      elLineupsPanelSubtitle.textContent = `${gwDateLabel} · Projected squads from GW ${latestGW} · ${scopeLabel}`;
+    } else {
+      elLineupsPanelSubtitle.textContent = `${gwDateLabel} · ${managerKeys.length} managers · ${scopeLabel} with GW points · Click a manager to cross-filter`;
+    }
+  }
+
+  function getLineupPtsClass(pts) {
+    if (isUnplayedGw) return 'lu-pts-unplayed';
+    if (pts >= 10) return 'lu-pts-haul';
+    if (pts >= 6) return 'lu-pts-good';
+    if (pts >= 2) return 'lu-pts-mid';
+    if (pts === 1) return 'lu-pts-low';
+    if (pts === 0) return 'lu-pts-zero';
+    return 'lu-pts-neg';
+  }
+
+  function formatChipBadgeHtml(chipRaw) {
+    if (!chipRaw || chipRaw === 'None') return '';
+    const chipLower = chipRaw.toLowerCase();
+    let label = chipRaw.toUpperCase();
+    if (chipLower === 'wildcard') label = 'WC';
+    else if (chipLower === 'freehit') label = 'FH';
+    else if (chipLower === 'bboost') label = 'BB';
+    else if (chipLower === '3xc') label = 'TC';
+    return `<span class="chip-pill chip-${escapeHtmlAttr(chipLower)}" title="${escapeHtmlAttr(chipRaw)} chip active">${escapeHtmlAttr(label)}</span>`;
+  }
+
+  const managerRows = managerKeys.map(mgr => {
+    const rawLineup = gwData.lineups[mgr] || [];
+    const standing = standingsByMgr[mgr] || {};
+    const mgrMeta = appData.managers?.[mgr] || { team: standing.team || '—', color: '#38bdf8' };
+    const chipRaw = standing.chip && standing.chip !== 'None' ? standing.chip : '';
+    const chipLower = chipRaw.toLowerCase();
+    const isTripleCap = chipLower === '3xc';
+    const isBenchBoost = chipLower === 'bboost';
+
+    const startersByPos = { GKP: [], DEF: [], MID: [], FWD: [] };
+    const bench = [];
+    let starterPts = 0;
+    let benchPts = 0;
+    let captainInfo = null;
+
+    rawLineup.forEach((p, idx) => {
+      const posRaw = String(p.position || p.pos || '').toUpperCase();
+      const normPos = posRaw === 'GK' ? 'GKP' : (posRaw || 'MID');
+      const isBench = p.starting === false;
+      const pts = Number(p.points || 0);
+      const club = p.club || '—';
+      const opp = p.opponent || '';
+      const oppName = p.opponent_name || '';
+      const events = activityByPlayer[`${p.name}__${club}`] || [];
+
+      const item = {
+        name: p.name || '—',
+        pos: normPos,
+        club,
+        clubFull: PL_TEAM_NAMES[club] || club,
+        opp,
+        oppName,
+        points: pts,
+        ptsClass: getLineupPtsClass(pts),
+        isBench,
+        benchSlot: 0,
+        isCaptain: !!p.captain,
+        isVice: !!p.vice_captain,
+        isTripleCap: !!p.captain && isTripleCap,
+        isSubIn: !!p.sub_in,
+        isSubOut: !!p.sub_out,
+        form: typeof p.form === 'number' ? p.form : null,
+        events,
+        rawIdx: idx
+      };
+
+      if (item.isCaptain) {
+        captainInfo = { name: item.name, points: item.points, isTripleCap };
+      }
+
+      if (isBench) {
+        bench.push(item);
+        benchPts += pts;
+      } else {
+        if (!startersByPos[normPos]) startersByPos[normPos] = [];
+        startersByPos[normPos].push(item);
+        starterPts += pts;
+      }
+    });
+
+    // Label bench slot indices (GK, 1, 2, 3) preserving exact FPL bench priority order
+    let outfieldSubNum = 0;
+    bench.forEach(b => {
+      if (b.pos === 'GKP' && outfieldSubNum === 0) {
+        b.benchLabel = 'GK';
+      } else {
+        outfieldSubNum++;
+        b.benchLabel = `S${outfieldSubNum}`;
+      }
+    });
+
+    const orderedStarters = [
+      ...startersByPos.GKP,
+      ...startersByPos.DEF,
+      ...startersByPos.MID,
+      ...startersByPos.FWD
+    ];
+    const formation = `${startersByPos.DEF.length}-${startersByPos.MID.length}-${startersByPos.FWD.length}`;
+    const gwHits = Math.abs(standing.gw_hits || 0);
+    const gwNetPoints = standing.gw_net_points !== undefined
+      ? standing.gw_net_points
+      : (starterPts + (isBenchBoost ? benchPts : 0) - gwHits);
+
+    return {
+      manager: mgr,
+      team: standing.team || mgrMeta.team || '—',
+      color: mgrMeta.color || '#38bdf8',
+      leagueRank: standing.rank ?? 99,
+      overallPoints: standing.overall_points ?? 0,
+      gwNetPoints,
+      gwHits,
+      starterPts,
+      benchPts,
+      chipRaw,
+      isTripleCap,
+      isBenchBoost,
+      formation,
+      captainInfo,
+      startersByPos,
+      orderedStarters,
+      bench,
+      allPlayers: [...orderedStarters, ...bench]
+    };
+  });
+
+  const maxGwNet = !isUnplayedGw && managerRows.length > 0
+    ? Math.max(...managerRows.map(r => r.gwNetPoints))
+    : null;
+
+  // Filter managers
+  let filteredRows = managerRows;
+  if (lineupsSelectedOnly && selectedManager) {
+    filteredRows = filteredRows.filter(r => r.manager === selectedManager);
+  }
+  if (lineupsSearchQuery) {
+    filteredRows = filteredRows.filter(r => {
+      if (r.manager.toLowerCase().includes(lineupsSearchQuery)) return true;
+      if ((r.team || '').toLowerCase().includes(lineupsSearchQuery)) return true;
+      return r.allPlayers.some(p =>
+        p.name.toLowerCase().includes(lineupsSearchQuery) ||
+        p.club.toLowerCase().includes(lineupsSearchQuery) ||
+        p.opp.toLowerCase().includes(lineupsSearchQuery)
+      );
+    });
+  }
+
+  // Sort managers
+  filteredRows.sort((a, b) => {
+    if (lineupsSortMode === 'rank') {
+      return a.leagueRank - b.leagueRank || b.gwNetPoints - a.gwNetPoints;
+    } else if (lineupsSortMode === 'bench_pts') {
+      return b.benchPts - a.benchPts || b.gwNetPoints - a.gwNetPoints;
+    } else if (lineupsSortMode === 'alpha') {
+      return a.manager.localeCompare(b.manager);
+    }
+    return b.gwNetPoints - a.gwNetPoints || a.leagueRank - b.leagueRank;
+  });
+
+  if (filteredRows.length === 0) {
+    const noMatchHtml = `
+      <div class="lu-empty-state">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <p>No managers or players found matching "${escapeHtmlAttr(lineupsSearchQuery)}".</p>
+      </div>
+    `;
+    if (isPitchLayout && elLineupsPitchList) elLineupsPitchList.innerHTML = noMatchHtml;
+    else if (elLineupsCardsGrid) elLineupsCardsGrid.innerHTML = noMatchHtml;
+    return;
+  }
+
+  function isPlayerSearchHit(p) {
+    if (!lineupsSearchQuery) return false;
+    return (
+      p.name.toLowerCase().includes(lineupsSearchQuery) ||
+      p.club.toLowerCase().includes(lineupsSearchQuery) ||
+      p.opp.toLowerCase().includes(lineupsSearchQuery)
+    );
+  }
+
+  function buildLineupPlayerTooltipAttrs(p, row) {
+    let roleLabel = '';
+    if (p.isCaptain) roleLabel = p.isTripleCap ? 'Triple Captain (3×)' : 'Captain (2×)';
+    else if (p.isVice) roleLabel = 'Vice-Captain';
+
+    return `
+      data-manager="${escapeHtmlAttr(row.manager)}"
+      data-player="${escapeHtmlAttr(p.name)}"
+      data-pos="${escapeHtmlAttr(p.pos)}"
+      data-club="${escapeHtmlAttr(p.clubFull)}"
+      data-opp="${escapeHtmlAttr(p.opp)}"
+      data-opp-name="${escapeHtmlAttr(p.oppName)}"
+      data-pts="${isUnplayedGw ? '' : p.points}"
+      data-bench="${p.isBench ? '1' : '0'}"
+      data-bench-label="${escapeHtmlAttr(p.benchLabel || '')}"
+      data-bb="${row.isBenchBoost ? '1' : '0'}"
+      data-role="${escapeHtmlAttr(roleLabel)}"
+      data-sub-in="${p.isSubIn ? '1' : '0'}"
+      data-sub-out="${p.isSubOut ? '1' : '0'}"
+      data-form="${p.form !== null ? p.form.toFixed(1) : ''}"
+      data-events="${escapeHtmlAttr(JSON.stringify(p.events || []))}"
+    `;
+  }
+
+  function renderRoleBadgeHtml(p) {
+    if (p.isCaptain) {
+      return p.isTripleCap
+        ? '<span class="lu-role-badge lu-badge-tc" title="Triple Captain (3×)">TC</span>'
+        : '<span class="lu-role-badge lu-badge-c" title="Captain (2×)">C</span>';
+    }
+    if (p.isVice) {
+      return '<span class="lu-role-badge lu-badge-vc" title="Vice-Captain">VC</span>';
+    }
+    return '';
+  }
+
+  function renderSubBadgeHtml(p) {
+    if (p.isSubIn) {
+      return '<span class="lu-sub-badge lu-sub-in" title="Auto-subbed into Starting XI"><i class="fa-solid fa-arrow-up"></i></span>';
+    }
+    if (p.isSubOut) {
+      return '<span class="lu-sub-badge lu-sub-out" title="Auto-subbed out of Starting XI"><i class="fa-solid fa-arrow-down"></i></span>';
+    }
+    return '';
+  }
+
+  const showBench = lineupsScope !== 'xi';
+
+  // ---- RENDER MODE A: COMPACT CARDS GRID ----
+  if (!isPitchLayout && elLineupsCardsGrid) {
+    function renderCardPlayerRow(p, row) {
+      const hitClass = isPlayerSearchHit(p) ? ' is-match-highlight' : '';
+      const benchClass = p.isBench ? (row.isBenchBoost ? ' is-bench is-bb-active' : ' is-bench') : '';
+      const posClass = `lu-pos-${p.pos.toLowerCase()}`;
+      const matchText = p.opp ? `${p.club} · ${p.opp}` : p.club;
+      const ptsDisplay = isUnplayedGw ? '—' : p.points;
+
+      return `
+        <div class="lu-player-row lu-player-trigger${benchClass}${hitClass}" ${buildLineupPlayerTooltipAttrs(p, row)}>
+          <span class="lu-pos-pill ${posClass}">${escapeHtmlAttr(p.pos)}</span>
+          <div class="lu-player-identity">
+            <span class="lu-player-name">${escapeHtmlAttr(p.name)}</span>
+            ${renderRoleBadgeHtml(p)}
+            ${renderSubBadgeHtml(p)}
+          </div>
+          <span class="lu-player-match">${escapeHtmlAttr(matchText)}</span>
+          <span class="lu-pts-pill ${p.ptsClass}">${ptsDisplay}</span>
+        </div>
+      `;
+    }
+
+    filteredRows.forEach(row => {
+      const card = document.createElement('article');
+      const isSelected = selectedManager === row.manager;
+      const isGwLeader = maxGwNet !== null && maxGwNet > 0 && row.gwNetPoints === maxGwNet;
+      card.className = `lu-manager-card${isSelected ? ' selected-row' : ''}${isGwLeader ? ' is-gw-leader' : ''}`;
+
+      const chipHtml = formatChipBadgeHtml(row.chipRaw);
+      const scoreText = isUnplayedGw ? '—' : `${row.gwNetPoints}`;
+      const hitsHtml = !isUnplayedGw && row.gwHits > 0
+        ? `<span class="lu-score-hit">(-${row.gwHits})</span>`
+        : '';
+      const leaderCrown = isGwLeader ? '<i class="fa-solid fa-crown lu-leader-crown" title="Highest GW Net Score"></i>' : '';
+
+      const benchSectionHtml = showBench
+        ? `
+          <div class="lu-bench-section${row.isBenchBoost ? ' is-bb-active' : ''}">
+            <div class="lu-bench-divider">
+              <span>${row.isBenchBoost ? '<i class="fa-solid fa-bolt"></i> BENCH BOOST' : 'BENCH'}</span>
+              <span class="lu-bench-total">${isUnplayedGw ? '—' : `${row.isBenchBoost ? '+' : ''}${row.benchPts} pts`}</span>
+            </div>
+            <div class="lu-player-list">
+              ${row.bench.map(p => renderCardPlayerRow(p, row)).join('')}
+            </div>
+          </div>
+        `
+        : '';
+
+      card.innerHTML = `
+        <div class="lu-card-header" title="Click to highlight ${escapeHtmlAttr(row.manager)} across dashboard">
+          <div class="lu-card-mgr-left">
+            <div class="lu-card-mgr-top">
+              <span class="mgr-color-dot" style="background-color: ${row.color};"></span>
+              <span class="lu-card-mgr-name">${escapeHtmlAttr(row.manager)}</span>
+              <span class="lu-rank-chip" title="League Rank">#${row.leagueRank}</span>
+            </div>
+            <span class="lu-card-team-name">${escapeHtmlAttr(row.team)}</span>
+          </div>
+          <div class="lu-card-score-right">
+            ${chipHtml}
+            <div class="lu-gw-score-pill${isGwLeader ? ' is-leader' : ''}">
+              ${leaderCrown}
+              <span class="lu-score-val">${scoreText}</span>
+              ${!isUnplayedGw ? '<span class="lu-score-unit">pts</span>' : ''}
+              ${hitsHtml}
+            </div>
+          </div>
+        </div>
+        <div class="lu-card-meta">
+          <span class="sm-pitch-formation">${row.formation}</span>
+          <span class="lu-meta-item">XI: <strong>${isUnplayedGw ? '—' : row.starterPts}</strong></span>
+          <span class="lu-meta-dot">·</span>
+          <span class="lu-meta-item${row.isBenchBoost ? ' is-bb-text' : ''}">Bench: <strong>${isUnplayedGw ? '—' : row.benchPts}</strong></span>
+          ${row.captainInfo ? `<span class="lu-meta-cap" title="Captain">${row.isTripleCap ? 'TC' : 'C'}: ${escapeHtmlAttr(row.captainInfo.name)}${!isUnplayedGw ? ` (${row.captainInfo.points})` : ''}</span>` : ''}
+        </div>
+        <div class="lu-card-body">
+          <div class="lu-player-list">
+            ${row.orderedStarters.map(p => renderCardPlayerRow(p, row)).join('')}
+          </div>
+          ${benchSectionHtml}
+        </div>
+      `;
+
+      const headerEl = card.querySelector('.lu-card-header');
+      if (headerEl) {
+        headerEl.addEventListener('click', () => {
+          selectManager(row.manager);
+        });
+      }
+
+      elLineupsCardsGrid.appendChild(card);
+    });
+  }
+
+  // ---- RENDER MODE B: HORIZONTAL PITCH VIEW (WITH GW POINTS) ----
+  if (isPitchLayout && elLineupsPitchList) {
+    function renderLineupPitchCardHtml(p, row, showPosOnCard) {
+      const hitClass = isPlayerSearchHit(p) ? ' is-match-highlight' : '';
+      const bbClass = p.isBench && row.isBenchBoost ? ' is-bb-active' : '';
+      const leftTag = showPosOnCard ? `${p.pos} · ${p.club}` : p.club;
+      const rightTag = p.opp || (p.isSubIn ? 'SUB IN' : (p.isSubOut ? 'SUB OUT' : ''));
+      const ptsDisplay = isUnplayedGw ? '—' : `${p.points}`;
+
+      return `
+        <div class="sm-pitch-card lu-pitch-card lu-player-trigger ${p.ptsClass}${bbClass}${hitClass}" ${buildLineupPlayerTooltipAttrs(p, row)}>
+          <div class="sm-pitch-card-top">
+            <span class="sm-pitch-player-name">${escapeHtmlAttr(p.name)}</span>
+            <span class="lu-pitch-top-right">
+              ${renderRoleBadgeHtml(p)}
+              ${renderSubBadgeHtml(p)}
+              <span class="lu-pitch-pts">${ptsDisplay}</span>
+            </span>
+          </div>
+          <div class="sm-pitch-card-bottom">
+            <span class="sm-pitch-club">${escapeHtmlAttr(leftTag)}</span>
+            <span class="lu-pitch-opp">${escapeHtmlAttr(rightTag)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    filteredRows.forEach(row => {
+      const pitchRow = document.createElement('div');
+      const isSelected = selectedManager === row.manager;
+      const isGwLeader = maxGwNet !== null && maxGwNet > 0 && row.gwNetPoints === maxGwNet;
+      pitchRow.className = `sm-pitch-row${showBench ? '' : ' no-bench'}${isSelected ? ' selected-row' : ''}`;
+
+      const chipHtml = formatChipBadgeHtml(row.chipRaw);
+      const scoreText = isUnplayedGw ? '—' : `${row.gwNetPoints}`;
+      const hitsHtml = !isUnplayedGw && row.gwHits > 0
+        ? `<span class="lu-score-hit">(-${row.gwHits})</span>`
+        : '';
+      const leaderCrown = isGwLeader ? '<i class="fa-solid fa-crown lu-leader-crown"></i>' : '';
+
+      const benchHtml = showBench
+        ? `
+          <div class="sm-pitch-bench${row.isBenchBoost ? ' lu-pitch-bench-bb' : ''}">
+            <div class="sm-bench-header">${row.isBenchBoost ? `BB +${row.benchPts} pts` : `Bench (${isUnplayedGw ? '—' : `${row.benchPts} pts`})`}</div>
+            ${row.bench.map(p => renderLineupPitchCardHtml(p, row, true)).join('')}
+          </div>
+        `
+        : '';
+
+      pitchRow.innerHTML = `
+        <div class="sm-pitch-sidebar">
+          <div class="sm-pitch-mgr-head">
+            <div class="sm-mgr-top">
+              <span class="mgr-color-dot" style="background-color: ${row.color};"></span>
+              <span class="sm-mgr-name">${escapeHtmlAttr(row.manager)}</span>
+              <span class="lu-rank-chip">#${row.leagueRank}</span>
+            </div>
+            <span class="sm-pitch-mgr-team">${escapeHtmlAttr(row.team)}</span>
+          </div>
+          <div class="sm-pitch-metrics">
+            <div class="lu-gw-score-pill${isGwLeader ? ' is-leader' : ''}">
+              ${leaderCrown}
+              <span class="lu-score-val">${scoreText}</span>
+              ${!isUnplayedGw ? '<span class="lu-score-unit">pts</span>' : ''}
+              ${hitsHtml}
+            </div>
+            ${chipHtml}
+            <span class="sm-pitch-formation">${row.formation}</span>
+          </div>
+          <div class="sm-pitch-counts">
+            <span>XI: <strong style="color: var(--text-primary);">${isUnplayedGw ? '—' : row.starterPts}</strong></span>
+            <span>·</span>
+            <span class="${row.isBenchBoost ? 'is-bb-text' : ''}">Bench: <strong>${isUnplayedGw ? '—' : row.benchPts}</strong></span>
+          </div>
+        </div>
+        <div class="sm-pitch-field">
+          <div class="sm-pitch-center-circle"></div>
+          <div class="sm-pitch-box-left"></div>
+          <div class="sm-pitch-box-right"></div>
+          <div class="sm-pitch-zone">
+            <span class="sm-zone-label">GKP</span>
+            ${row.startersByPos.GKP.map(p => renderLineupPitchCardHtml(p, row, false)).join('')}
+          </div>
+          <div class="sm-pitch-zone">
+            <span class="sm-zone-label">DEF</span>
+            ${row.startersByPos.DEF.map(p => renderLineupPitchCardHtml(p, row, false)).join('')}
+          </div>
+          <div class="sm-pitch-zone">
+            <span class="sm-zone-label">MID</span>
+            ${row.startersByPos.MID.map(p => renderLineupPitchCardHtml(p, row, false)).join('')}
+          </div>
+          <div class="sm-pitch-zone">
+            <span class="sm-zone-label">FWD</span>
+            ${row.startersByPos.FWD.map(p => renderLineupPitchCardHtml(p, row, false)).join('')}
+          </div>
+        </div>
+        ${benchHtml}
+      `;
+
+      pitchRow.addEventListener('click', () => {
+        selectManager(row.manager);
+      });
+
+      elLineupsPitchList.appendChild(pitchRow);
+    });
+  }
+
+  attachLineupsTooltipListeners();
+}
+
+/**
+ * Attach floating GW event breakdown tooltip listeners to players in the Gameweek Lineups panel
+ */
+function attachLineupsTooltipListeners() {
+  if (!elTooltip) return;
+  const containers = [elLineupsCardsGrid, elLineupsPitchList].filter(Boolean);
+  containers.forEach(container => {
+    const triggers = container.querySelectorAll('.lu-player-trigger');
+    triggers.forEach(el => {
+      el.addEventListener('mouseenter', (e) => {
+        const player = el.dataset.player || '';
+        const pos = el.dataset.pos || '';
+        const club = el.dataset.club || '';
+        const manager = el.dataset.manager || '';
+        const opp = el.dataset.opp || '';
+        const oppName = el.dataset.oppName || '';
+        const ptsRaw = el.dataset.pts;
+        const isBench = el.dataset.bench === '1';
+        const benchLabel = el.dataset.benchLabel || '';
+        const isBb = el.dataset.bb === '1';
+        const role = el.dataset.role || '';
+        const isSubIn = el.dataset.subIn === '1';
+        const isSubOut = el.dataset.subOut === '1';
+        const form = el.dataset.form || '';
+
+        let events = [];
+        try {
+          events = JSON.parse(el.dataset.events || '[]');
+        } catch (_) {
+          events = [];
+        }
+
+        const statusBits = [];
+        if (isBench) {
+          statusBits.push(benchLabel ? `Bench (${benchLabel})` : 'Bench');
+          if (isBb) statusBits.push('Bench Boost Active');
+        } else {
+          statusBits.push('Starter');
+        }
+        if (role) statusBits.push(role);
+        if (isSubIn) statusBits.push('Auto-Sub In');
+        if (isSubOut) statusBits.push('Auto-Sub Out');
+
+        const oppLine = opp
+          ? `<br><span style="font-size: 0.71rem; color: var(--text-primary);">GW ${currentGW} Fixture: <strong>${escapeHtmlAttr(oppName ? `${oppName} (${opp})` : opp)}</strong></span>`
+          : '';
+
+        const ptsLine = ptsRaw !== '' && ptsRaw !== undefined
+          ? `<br><span style="font-size: 0.74rem; color: var(--accent-mint); font-weight: 800;">GW ${currentGW} Score: ${escapeHtmlAttr(ptsRaw)} pts</span>`
+          : `<br><span style="font-size: 0.71rem; color: var(--text-secondary);">GW ${currentGW} not played yet</span>`;
+
+        const eventsHtml = events.length > 0
+          ? `<div class="tooltip-fixtures-list">${events.map(ev => {
+              const sign = ev.pts > 0 ? '+' : '';
+              const ptsColor = ev.pts < 0 ? '#fb7185' : 'var(--accent-mint)';
+              return `
+                <div class="tooltip-fixture-row is-active-gw">
+                  <span style="color: var(--text-primary); font-weight: 600;">${escapeHtmlAttr(ev.label)}</span>
+                  <span style="margin-left: auto; font-family: var(--font-mono); font-weight: 800; color: ${ptsColor};">${sign}${ev.pts}</span>
+                </div>
+              `;
+            }).join('')}</div>`
+          : '';
+
+        const formLine = form && parseFloat(form) > 0
+          ? `<br><span style="font-size: 0.68rem; color: var(--text-secondary);">Recent Form: ${escapeHtmlAttr(form)} pts/g</span>`
+          : '';
+
+        elTooltip.innerHTML = `
+          <strong>${escapeHtmlAttr(player)} (${escapeHtmlAttr(pos)} · ${escapeHtmlAttr(club)})</strong><br>
+          <span style="font-size: 0.70rem; color: var(--accent-blue);">${escapeHtmlAttr(manager)} · ${escapeHtmlAttr(statusBits.join(' · '))}</span>
+          ${oppLine}
+          ${ptsLine}
+          ${eventsHtml}
+          ${formLine}
+        `;
+        elTooltip.classList.remove('hidden');
+        positionFdrTooltip(e);
+      });
+
+      el.addEventListener('mouseleave', () => {
+        elTooltip.classList.add('hidden');
+      });
+    });
+  });
 }
 
 /**

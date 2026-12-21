@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- Custom Modern Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261217_gw_dates">
+  <link rel="stylesheet" href="style.css?v=20261221_gw_lineups">
 </head>
 <body>
 
@@ -99,7 +99,7 @@
       <span>Filtering on: <strong id="selected-manager-name">—</strong> (<span id="selected-team-name">—</span>)</span>
     </div>
     <div class="selection-actions">
-      <span class="selection-tip"><i class="fa-solid fa-info-circle"></i> Transfers & FDR grid are synced to this manager</span>
+      <span class="selection-tip"><i class="fa-solid fa-info-circle"></i> Lineups, Transfers &amp; FDR grid are synced to this manager</span>
       <button id="btn-clear-selection" class="btn-clear-mgr">
         <i class="fa-solid fa-xmark"></i> Show All League
       </button>
@@ -120,7 +120,7 @@
               <i class="fa-solid fa-ranking-star icon-gold"></i>
               Gameweek <span class="active-gw-num">7</span> Totals & Standings
             </h2>
-            <span class="panel-subtitle">Click any manager to cross-filter transfers & FDR squad</span>
+            <span class="panel-subtitle">Click any manager to cross-filter lineups, transfers &amp; FDR squad</span>
           </div>
 
           <div class="panel-actions">
@@ -219,6 +219,104 @@
         </div>
       </section>
 
+    </div>
+
+    <!-- Middle Row: Gameweek Lineups (All Managers' Starting XI & Bench) -->
+    <div class="dashboard-bottom-row">
+      <section class="card-panel panel-lineups" id="panel-lineups">
+        <div class="panel-header fdr-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title">
+              <i class="fa-solid fa-shirt icon-mint"></i>
+              Gameweek <span class="active-gw-num">7</span> Lineups
+              <span id="lineups-gw-badge" class="lineups-gw-badge">CURRENT GW</span>
+            </h2>
+            <span class="panel-subtitle" id="lineups-panel-subtitle">Starting XI &amp; Bench for every manager · Hover any player for GW breakdown</span>
+          </div>
+
+          <div class="fdr-toolbar">
+            <!-- Jump back to Current GW (shown when browsing another GW) -->
+            <div class="toolbar-item hidden" id="lineups-jump-current-wrap">
+              <button id="btn-lineups-current-gw" class="btn-lineups-live" title="Jump to Current Gameweek Lineups">
+                <span class="live-dot"></span> Current GW <span id="lbl-lineups-current-gw">7</span>
+              </button>
+            </div>
+
+            <!-- View Mode: Cards vs Pitch -->
+            <div class="toolbar-item">
+              <span class="toolbar-label">View:</span>
+              <div class="toggle-group" id="lineups-layout-group">
+                <button class="toggle-btn active" data-layout="cards" title="Compact grid of all manager lineup cards">
+                  <i class="fa-solid fa-grip"></i> Cards
+                </button>
+                <button class="toggle-btn" data-layout="pitch" title="Horizontal soccer pitch view with GW points scored">
+                  <i class="fa-solid fa-futbol"></i> Pitch
+                </button>
+              </div>
+            </div>
+
+            <!-- Squad Scope -->
+            <div class="toolbar-item">
+              <span class="toolbar-label">Show:</span>
+              <div class="toggle-group" id="lineups-scope-group">
+                <button class="toggle-btn active" data-scope="all" title="Show Starting XI and Bench">All 15</button>
+                <button class="toggle-btn" data-scope="xi" title="Show Starting XI only">Starting XI</button>
+              </div>
+            </div>
+
+            <!-- Sort By -->
+            <div class="toolbar-item">
+              <span class="toolbar-label">Sort:</span>
+              <select id="select-lineups-sort" class="select-pill-sm">
+                <option value="gw_net">GW Net Points (High → Low)</option>
+                <option value="rank">League Rank (#1 → Last)</option>
+                <option value="bench_pts">Bench Points (High → Low)</option>
+                <option value="alpha">Manager Name (A–Z)</option>
+              </select>
+            </div>
+
+            <!-- Search Filter -->
+            <div class="toolbar-item search-wrap">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="input-lineups-search" class="search-input" placeholder="Manager or player...">
+            </div>
+
+            <!-- Selected Manager Only Filter -->
+            <div class="toolbar-item">
+              <button id="btn-lineups-selected-only" class="btn-toggle-squad" disabled title="Select a manager to filter to only their lineup">
+                <i class="fa-solid fa-user-check"></i>
+                <span id="lbl-lineups-selected-btn">Selected Only</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lineups Points Key Bar -->
+        <div class="fdr-legend-bar lineups-legend-bar" id="lineups-legend-bar">
+          <div class="legend-scale-title">GW Points Key:</div>
+          <div class="legend-scale-items">
+            <span class="legend-chip lu-pts-haul">10+ Haul</span>
+            <span class="legend-chip lu-pts-good">6–9 Return</span>
+            <span class="legend-chip lu-pts-mid">2–5 Played</span>
+            <span class="legend-chip lu-pts-low">1 Pt</span>
+            <span class="legend-chip lu-pts-zero">0 Blank</span>
+            <span class="legend-chip lu-pts-neg">&lt;0 Negative</span>
+          </div>
+          <div class="legend-tip">
+            <span><i class="fa-solid fa-circle-info"></i> <strong>C</strong> = Captain (2×), <strong>TC</strong> = Triple Captain (3×), <strong>VC</strong> = Vice-Captain. Hover any player for GW stats.</span>
+          </div>
+        </div>
+
+        <!-- Cards Grid Container (Default) -->
+        <div class="lineups-cards-grid" id="lineups-cards-grid">
+          <!-- Dynamically populated manager lineup cards -->
+        </div>
+
+        <!-- Horizontal Pitch View Container (Optional Toggle) -->
+        <div class="squad-pitch-list lineups-pitch-list hidden" id="lineups-pitch-list">
+          <!-- Dynamically populated horizontal pitch lineup rows -->
+        </div>
+      </section>
     </div>
 
     <!-- Bottom Row: Fixture Difficulty Rating (FDR) Grid -->
@@ -444,6 +542,6 @@
   <div id="fdr-tooltip" class="floating-tooltip hidden"></div>
 
   <!-- Core Visualizer Application Script -->
-  <script src="app.js?v=20261217_gw_dates"></script>
+  <script src="app.js?v=20261221_gw_lineups"></script>
 </body>
 </html>
