@@ -56,6 +56,11 @@ const PL_TEAM_NAMES = {
 
 // DOM Element References
 let elSelectSeason, elSelectGw, elBtnPrevGw, elBtnNextGw, elBtnCurrentGw, elLblCurrentGwNum;
+let elBtnRefreshData, elIconRefreshData, elLblLastUpdated;
+let lastFetchAtMs = 0;
+let lastLoadedTimestamp = null;
+let autoRefreshTimerId = null;
+const AUTO_REFRESH_INTERVAL_MS = 3 * 60 * 1000; // 3 minutes
 let elStatLeader, elStatGwTop, elStatGwAvg, elStatGwTransfers;
 let elSelectionBar, elSelectedMgrName, elSelectedTeamName, elBtnClearSelection;
 let elTotalsTableBody, elTotalsTableHeadRow, elInputTotalsSearch, elBtnResetTotalsSort;
@@ -74,6 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
   cacheDomElements();
   bindEventListeners();
   loadSeasonData(activeSeason);
+  startAutoRefresh();
 });
 
 /**
@@ -86,6 +92,9 @@ function cacheDomElements() {
   elBtnNextGw = document.getElementById('btn-next-gw');
   elBtnCurrentGw = document.getElementById('btn-current-gw');
   elLblCurrentGwNum = document.getElementById('lbl-current-gw-num');
+  elBtnRefreshData = document.getElementById('btn-refresh-data');
+  elIconRefreshData = document.getElementById('icon-refresh-data');
+  elLblLastUpdated = document.getElementById('lbl-last-updated');
 
   elStatLeader = document.getElementById('stat-leader-val');
   elStatGwTop = document.getElementById('stat-gw-top-val');
@@ -160,7 +169,15 @@ function bindEventListeners() {
   if (elSelectSeason) {
     elSelectSeason.addEventListener('change', (e) => {
       activeSeason = e.target.value;
+      lastLoadedTimestamp = null;
       loadSeasonData(activeSeason);
+    });
+  }
+
+  // Manual Refresh Button
+  if (elBtnRefreshData) {
+    elBtnRefreshData.addEventListener('click', () => {
+      loadSeasonData(activeSeason, { preserveView: true, forceRender: true });
     });
   }
 
@@ -492,18 +509,84 @@ function formatGwRangeWithDate(startGw, endGw) {
   return `GW ${startGw}–${endGw}`;
 }
 
+function formatRelativeUpdated(isoTs) {
+  if (!isoTs) return 'Synced';
+  const dt = new Date(isoTs);
+  if (Number.isNaN(dt.getTime())) return 'Synced';
+  const diffSec = Math.max(0, Math.floor((Date.now() - dt.getTime()) / 1000));
+  if (diffSec < 60) return 'Updated just now';
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `Updated ${diffMin}m ago`;
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return `Updated ${diffHr}h ago`;
+  const diffDay = Math.floor(diffHr / 24);
+  return `Updated ${diffDay}d ago`;
+}
+
+function updateFreshnessIndicator() {
+  if (!elLblLastUpdated || !elBtnRefreshData) return;
+  const ts = appData && appData.last_updated ? appData.last_updated : null;
+  if (activeSeason === '2025_26') {
+    elLblLastUpdated.innerText = '2025/26 Archive';
+    elBtnRefreshData.title = 'Archived 2025/26 season data (click to reload)';
+    return;
+  }
+  elLblLastUpdated.innerText = formatRelativeUpdated(ts);
+  if (ts) {
+    const dt = new Date(ts);
+    const exactLocal = Number.isNaN(dt.getTime()) ? ts : dt.toLocaleString();
+    elBtnRefreshData.title = `Last FPL data sync: ${exactLocal} · Auto-refreshes every 3 min (click to refresh now)`;
+  } else {
+    elBtnRefreshData.title = 'Auto-refreshes every 3 min (click to refresh now)';
+  }
+}
+
+function startAutoRefresh() {
+  if (autoRefreshTimerId) clearInterval(autoRefreshTimerId);
+  autoRefreshTimerId = setInterval(() => {
+    updateFreshnessIndicator();
+    if (document.visibilityState === 'visible' && activeSeason === '2026_27') {
+      loadSeasonData(activeSeason, { preserveView: true, forceRender: false });
+    }
+  }, AUTO_REFRESH_INTERVAL_MS);
+
+  // Keep the relative "Updated Xm ago" text fresh every 30s without network calls
+  setInterval(updateFreshnessIndicator, 30 * 1000);
+
+  // Refresh promptly when switching back to the tab after >= 60s away
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && activeSeason === '2026_27') {
+      updateFreshnessIndicator();
+      if (Date.now() - lastFetchAtMs >= 60 * 1000) {
+        loadSeasonData(activeSeason, { preserveView: true, forceRender: false });
+      }
+    }
+  });
+}
+
 /**
  * Load visualizer data JSON file
  */
-async function loadSeasonData(seasonKey) {
+async function loadSeasonData(seasonKey, options = {}) {
+  const { preserveView = false, forceRender = true } = options;
   const filename = seasonKey === '2025_26' 
     ? 'visualizer_data_2025_26.json' 
     : 'visualizer_data.json';
 
+  if (elBtnRefreshData) elBtnRefreshData.classList.add('is-refreshing');
   try {
-    const res = await fetch(`${filename}?t=${Date.now()}`);
+    const res = await fetch(`${filename}?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-    appData = await res.json();
+    const nextData = await res.json();
+    lastFetchAtMs = Date.now();
+
+    const nextTs = nextData.last_updated || `${nextData.current_gw}:${nextData.current_gw_finished}:${nextData.upcoming_gw}`;
+    const changed = nextTs !== lastLoadedTimestamp;
+    lastLoadedTimestamp = nextTs;
+
+    const prevLatestGW = latestGW;
+    const wasOnLatest = preserveView && currentGW === prevLatestGW;
+    appData = nextData;
 
     // Determine Latest Available Gameweek
     if (appData.current_gw) {
@@ -520,13 +603,21 @@ async function loadSeasonData(seasonKey) {
       }
     }
 
-    currentGW = latestGW;
+    if (!preserveView || wasOnLatest) {
+      currentGW = latestGW;
+    }
     if (elLblCurrentGwNum) elLblCurrentGwNum.innerText = latestGW;
 
-    populateGwDropdown();
-    renderAll();
+    updateFreshnessIndicator();
+
+    if (forceRender || changed) {
+      populateGwDropdown();
+      renderAll();
+    }
   } catch (err) {
     console.error('Failed to load season data:', err);
+  } finally {
+    if (elBtnRefreshData) elBtnRefreshData.classList.remove('is-refreshing');
   }
 }
 

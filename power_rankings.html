@@ -1980,6 +1980,7 @@
 
       return {
         season: raw.season || '2026/27',
+        last_updated: raw.last_updated || null,
         current_gw: maxGw,
         current_gw_finished: !!raw.current_gw_finished,
         upcoming_gw: raw.upcoming_gw || Math.min(38, maxGw + 1),
@@ -2025,14 +2026,34 @@
       return `GW ${startGw}–${endGw}`;
     }
 
-    async function loadData() {
+    let lastFetchAtMs = 0;
+    let eventsBound = false;
+
+    function formatRelativeUpdated(isoTs) {
+      if (!isoTs) return '';
+      const dt = new Date(isoTs);
+      if (Number.isNaN(dt.getTime())) return '';
+      const diffSec = Math.max(0, Math.floor((Date.now() - dt.getTime()) / 1000));
+      if (diffSec < 60) return 'Updated just now';
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `Updated ${diffMin}m ago`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `Updated ${diffHr}h ago`;
+      return `Updated ${Math.floor(diffHr / 24)}d ago`;
+    }
+
+    async function loadData(isRefresh = false) {
+      const prevLatest = state.data ? state.data.current_gw : null;
+      const wasOnLatest = isRefresh && state.selectedGw === prevLatest;
       try {
-        const res = await fetch('visualizer_data.json?t=' + Date.now());
+        const res = await fetch('visualizer_data.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const raw = await res.json();
+        lastFetchAtMs = Date.now();
         state.data = normalizeFromFullJson(raw);
         state.sourceLabel = 'Live Data';
       } catch (err) {
+        if (isRefresh && state.data) return;
         const el = document.getElementById('embedded-snapshot');
         const txt = el ? el.textContent.trim() : '';
         if (txt && txt.startsWith('{')) {
@@ -2045,9 +2066,27 @@
       }
 
       initGwSelector();
-      state.selectedGw = state.data.current_gw;
+      if (!isRefresh || wasOnLatest) {
+        state.selectedGw = state.data.current_gw;
+      }
       document.getElementById('select-gw').value = String(state.selectedGw);
-      bindEvents();
+      if (!eventsBound) {
+        bindEvents();
+        eventsBound = true;
+        const badge = document.getElementById('data-status-badge');
+        if (badge) {
+          badge.style.cursor = 'pointer';
+          badge.addEventListener('click', () => loadData(true));
+        }
+        setInterval(() => {
+          if (document.visibilityState === 'visible') loadData(true);
+        }, 3 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && Date.now() - lastFetchAtMs >= 60 * 1000) {
+            loadData(true);
+          }
+        });
+      }
       renderAll();
     }
 
@@ -2444,8 +2483,13 @@
       const d = state.data;
       const nextGw = state.selectedGw === d.current_gw ? d.upcoming_gw : Math.min(38, state.selectedGw + 1);
       const nextGwDate = formatGwShortDate(nextGw);
+      const updRel = formatRelativeUpdated(d.last_updated);
       document.getElementById('data-status-text').textContent =
-        `${d.season} · GW ${state.selectedGw} (Next: GW ${nextGw}${nextGwDate ? ` · ${nextGwDate}` : ''}) · ${state.sourceLabel}`;
+        `${d.season} · GW ${state.selectedGw} (Next: GW ${nextGw}${nextGwDate ? ` · ${nextGwDate}` : ''}) · ${updRel || state.sourceLabel}`;
+      const statusBadge = document.getElementById('data-status-badge');
+      if (statusBadge && d.last_updated) {
+        statusBadge.title = `Last FPL sync: ${new Date(d.last_updated).toLocaleString()} · Auto-refreshes every 3 min (click to refresh now)`;
+      }
       document.getElementById('lbl-hist-max-gw').textContent = String(d.current_gw);
 
       const clubs = computeRankings();

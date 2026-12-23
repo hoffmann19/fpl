@@ -2265,13 +2265,31 @@
       });
     }
 
+    function formatRelativeUpdated(isoTs) {
+      if (!isoTs) return '';
+      const dt = new Date(isoTs);
+      if (Number.isNaN(dt.getTime())) return '';
+      const diffSec = Math.max(0, Math.floor((Date.now() - dt.getTime()) / 1000));
+      if (diffSec < 60) return 'Updated just now';
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `Updated ${diffMin}m ago`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `Updated ${diffHr}h ago`;
+      return `Updated ${Math.floor(diffHr / 24)}d ago`;
+    }
+
     function renderStatusAndLegend() {
       const raw = state.raw;
       const cur = Number(raw.current_gw || 1);
       const nextGw = state.startUpcomingGw;
       const finLabel = (state.selectedGw === cur && !raw.current_gw_finished) ? 'Live' : 'Final';
+      const updRel = formatRelativeUpdated(raw.last_updated);
       document.getElementById('data-status-text').textContent =
-        `GW ${state.selectedGw} (${finLabel}) · Fixtures GW ${nextGw}–${Math.min(38, nextGw + state.horizon - 1)}`;
+        `GW ${state.selectedGw} (${finLabel}) · Fixtures GW ${nextGw}–${Math.min(38, nextGw + state.horizon - 1)}${updRel ? ` · ${updRel}` : ''}`;
+      const statusBadge = document.getElementById('data-status-badge');
+      if (statusBadge && raw.last_updated) {
+        statusBadge.title = `Last FPL sync: ${new Date(raw.last_updated).toLocaleString()} · Auto-refreshes every 3 min (click to refresh now)`;
+      }
 
       const leg = document.getElementById('fdr-legend-group');
       if (state.fdrMode === 'official') {
@@ -3069,20 +3087,57 @@
       document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
     }
 
-    async function init() {
+    let lastFetchAtMs = 0;
+    let eventsBound = false;
+
+    async function init(isRefresh = false) {
+      const prevLatest = state.raw ? Number(state.raw.current_gw || 1) : null;
+      const wasOnLatest = isRefresh && state.selectedGw === prevLatest;
       try {
-        const res = await fetch('visualizer_data.json?t=' + Date.now());
+        const res = await fetch('visualizer_data.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         state.raw = await res.json();
+        lastFetchAtMs = Date.now();
       } catch (err) {
+        if (isRefresh && state.raw) return;
         document.getElementById('data-status-text').textContent = 'Failed to load data';
         document.getElementById('rankings-container').innerHTML =
           `<div class="card-panel"><div class="empty-state">Could not load visualizer_data.json (${esc(err.message)}).</div></div>`;
         return;
       }
 
-      populateDropdowns();
-      bindEvents();
+      if (!isRefresh) {
+        populateDropdowns();
+      } else {
+        const prevSel = state.selectedGw;
+        populateDropdowns();
+        if (!wasOnLatest && prevSel) {
+          state.selectedGw = prevSel;
+          const sel = document.getElementById('select-gw');
+          if (sel) sel.value = String(prevSel);
+        }
+        const clubSel = document.getElementById('filter-club');
+        if (clubSel && state.club) clubSel.value = state.club;
+        const lgSel = document.getElementById('filter-league');
+        if (lgSel && state.leagueFilter) lgSel.value = state.leagueFilter;
+      }
+      if (!eventsBound) {
+        bindEvents();
+        eventsBound = true;
+        const badge = document.getElementById('data-status-badge');
+        if (badge) {
+          badge.style.cursor = 'pointer';
+          badge.addEventListener('click', () => init(true));
+        }
+        setInterval(() => {
+          if (document.visibilityState === 'visible') init(true);
+        }, 3 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && Date.now() - lastFetchAtMs >= 60 * 1000) {
+            init(true);
+          }
+        });
+      }
       renderAll();
     }
 

@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- Custom Modern Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261221_gw_lineups">
+  <link rel="stylesheet" href="style.css?v=20261223_autorefresh">
 </head>
 <body>
 
@@ -65,6 +65,11 @@
 
         <button id="btn-current-gw" class="btn-live-gw" title="Jump to Current Gameweek">
           <span class="live-dot"></span> LIVE GW <span id="lbl-current-gw-num">7</span>
+        </button>
+
+        <button id="btn-refresh-data" class="btn-refresh-data" title="Click to refresh live FPL data (auto-refreshes every 3 min)">
+          <i class="fa-solid fa-arrows-rotate" id="icon-refresh-data"></i>
+          <span id="lbl-last-updated">Syncing…</span>
         </button>
       </div>
     </div>
@@ -542,6 +547,6 @@
   <div id="fdr-tooltip" class="floating-tooltip hidden"></div>
 
   <!-- Core Visualizer Application Script -->
-  <script src="app.js?v=20261221_gw_lineups"></script>
+  <script src="app.js?v=20261223_autorefresh"></script>
 </body>
 </html>

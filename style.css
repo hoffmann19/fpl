@@ -258,6 +258,39 @@ html, body {
   background: rgba(0, 255, 135, 0.22);
 }
 
+.btn-refresh-data {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: var(--text-secondary);
+  border-radius: 14px;
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-refresh-data:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+.btn-refresh-data.is-refreshing i {
+  animation: fpl-spin 0.8s linear infinite;
+  color: var(--accent-mint);
+}
+
+@keyframes fpl-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 .live-dot {
   width: 7px;
   height: 7px;
