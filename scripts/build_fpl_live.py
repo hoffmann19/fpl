@@ -948,7 +948,7 @@ def main():
     bootstrap = fetch_json("https://fantasy.premierleague.com/api/bootstrap-static/")
     if not bootstrap:
         print("[!] Failed to fetch bootstrap static")
-        return
+        sys.exit(1)
 
     elements = {p["id"]: p for p in bootstrap["elements"]}
     teams = {t["id"]: t for t in bootstrap["teams"]}
@@ -958,12 +958,14 @@ def main():
     # Determine current, finished, and upcoming GWs
     current_gw = 1
     current_gw_finished = False
+    current_gw_data_checked = False
     next_gw = None
     finished_gws = []
     for e in events:
         if e.get("is_current"):
             current_gw = e["id"]
             current_gw_finished = bool(e.get("finished"))
+            current_gw_data_checked = bool(e.get("data_checked"))
         if e.get("is_next"):
             next_gw = e["id"]
         if e.get("finished"):
@@ -977,14 +979,14 @@ def main():
         upcoming_gw = max_gw + 1
     else:
         upcoming_gw = max_gw
-    print(f"[*] Current Gameweek: {current_gw} (finished={current_gw_finished}), Upcoming Gameweek: {upcoming_gw}, Max Gameweek: {max_gw}")
+    print(f"[*] Current Gameweek: {current_gw} (finished={current_gw_finished}, data_checked={current_gw_data_checked}), Upcoming Gameweek: {upcoming_gw}, Max Gameweek: {max_gw}")
 
     # Fetch League Standings
     print(f"[*] Fetching standings for Blue Square mini-league (ID: {LEAGUE_ID})...")
     standings_data = fetch_json(f"https://fantasy.premierleague.com/api/leagues-classic/{LEAGUE_ID}/standings/")
     if not standings_data:
         print("[!] Failed to fetch league standings")
-        return
+        sys.exit(1)
 
     results = standings_data.get("standings", {}).get("results", [])
     print(f"[*] Found {len(results)} managers in Blue Square!")
@@ -1550,10 +1552,15 @@ def main():
             }
         team_records_by_gw[gw] = gw_records
 
+    now_utc = datetime.now(timezone.utc)
+    now_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+
     output_data = {
         "season": "2026/27",
+        "last_updated": now_iso,
         "current_gw": max_gw,
         "current_gw_finished": current_gw_finished,
+        "current_gw_data_checked": current_gw_data_checked,
         "upcoming_gw": upcoming_gw,
         "managers": {m: {"team": meta["team"], "color": meta["color"]} for m, meta in managers_meta.items()},
         "players": players_catalog,
@@ -1574,10 +1581,29 @@ def main():
     out_2026_27 = os.path.join(project_root, "visualizer_data_2026_27.json")
     out_master = os.path.join(project_root, "visualizer_data.json")
 
-    with open(out_2026_27, "w") as f:
+    # Preserve existing last_updated when data payload is unchanged and < 12h old
+    # to avoid noisy timestamp-only commits between kickoffs.
+    if os.path.exists(out_master):
+        try:
+            with open(out_master, "r", encoding="utf-8") as f:
+                existing_data = json.load(f)
+            existing_ts = existing_data.get("last_updated")
+            if existing_ts:
+                prev_dt = datetime.fromisoformat(existing_ts.replace("Z", "+00:00"))
+                age_hours = (now_utc - prev_dt).total_seconds() / 3600.0
+                if age_hours < 12.0:
+                    existing_cmp = {k: v for k, v in existing_data.items() if k != "last_updated"}
+                    new_cmp = {k: v for k, v in output_data.items() if k != "last_updated"}
+                    if existing_cmp == new_cmp:
+                        output_data["last_updated"] = existing_ts
+                        print(f"[*] Data payload unchanged (last_updated {age_hours:.1f}h ago); keeping timestamp.")
+        except Exception as e:
+            print(f"[!] Note: could not compare against existing visualizer_data.json ({e})")
+
+    with open(out_2026_27, "w", encoding="utf-8") as f:
         json.dump(output_data, f, indent=2)
 
-    with open(out_master, "w") as f:
+    with open(out_master, "w", encoding="utf-8") as f:
         json.dump(output_data, f, indent=2)
 
     print(f"[+] Successfully wrote {out_2026_27} and {out_master}!")

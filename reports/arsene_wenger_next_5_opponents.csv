@@ -1,76 +1,76 @@
 Manager,Team,Player,Position,Squad Status,Club,Cost,Points,GW,Opponent,Venue,Opponent PL Rank,Opponent GA,Opponent GA/match,Opponent Def Rank,Opponent GF,Opponent GF/match,Opponent Att Rank,FPL Difficulty (FDR),Defensive Matchup Tier
-Arsene Wenger,Set Piece Champions,Verbruggen,GKP,Starting XI,BHA,4.9,82,16,IPS,H,18,31,2.07,17,18,1.2,14,2,Leaky
-Arsene Wenger,Set Piece Champions,Verbruggen,GKP,Starting XI,BHA,4.9,82,17,FUL,A,16,20,1.33,11,15,1.0,19,2,Average
-Arsene Wenger,Set Piece Champions,Verbruggen,GKP,Starting XI,BHA,4.9,82,18,TOT,A,12,15,1.0,7,16,1.07,16,3,Average
-Arsene Wenger,Set Piece Champions,Verbruggen,GKP,Starting XI,BHA,4.9,82,19,MUN,H,19,32,2.13,18,19,1.27,13,2,Leaky
-Arsene Wenger,Set Piece Champions,Verbruggen,GKP,Starting XI,BHA,4.9,82,20,BOU,H,11,21,1.4,12,21,1.4,10,3,Average
-Arsene Wenger,Set Piece Champions,Calafiori,DEF,Starting XI,ARS,5.6,65,16,MUN,H,19,32,2.13,18,19,1.27,13,2,Leaky
-Arsene Wenger,Set Piece Champions,Calafiori,DEF,Starting XI,ARS,5.6,65,17,CRY,A,20,36,2.4,20,20,1.33,11,2,Leaky
-Arsene Wenger,Set Piece Champions,Calafiori,DEF,Starting XI,ARS,5.6,65,18,FUL,A,16,20,1.33,11,15,1.0,19,2,Average
-Arsene Wenger,Set Piece Champions,Calafiori,DEF,Starting XI,ARS,5.6,65,19,IPS,H,18,31,2.07,17,18,1.2,14,2,Leaky
-Arsene Wenger,Set Piece Champions,Calafiori,DEF,Starting XI,ARS,5.6,65,20,BRE,H,5,13,0.87,4,28,1.87,4,3,Solid
-Arsene Wenger,Set Piece Champions,De Cuyper,DEF,Starting XI,BHA,5.7,91,16,IPS,H,18,31,2.07,17,18,1.2,14,2,Leaky
-Arsene Wenger,Set Piece Champions,De Cuyper,DEF,Starting XI,BHA,5.7,91,17,FUL,A,16,20,1.33,11,15,1.0,19,2,Average
-Arsene Wenger,Set Piece Champions,De Cuyper,DEF,Starting XI,BHA,5.7,91,18,TOT,A,12,15,1.0,7,16,1.07,16,3,Average
-Arsene Wenger,Set Piece Champions,De Cuyper,DEF,Starting XI,BHA,5.7,91,19,MUN,H,19,32,2.13,18,19,1.27,13,2,Leaky
-Arsene Wenger,Set Piece Champions,De Cuyper,DEF,Starting XI,BHA,5.7,91,20,BOU,H,11,21,1.4,12,21,1.4,10,3,Average
-Arsene Wenger,Set Piece Champions,Thomas,DEF,Starting XI,COV,5.5,29,16,BOU,A,11,21,1.4,12,21,1.4,10,3,Average
-Arsene Wenger,Set Piece Champions,Thomas,DEF,Starting XI,COV,5.5,29,17,CHE,H,8,27,1.8,16,30,2.0,2,3,Leaky
-Arsene Wenger,Set Piece Champions,Thomas,DEF,Starting XI,COV,5.5,29,18,BRE,H,5,13,0.87,4,28,1.87,4,3,Solid
-Arsene Wenger,Set Piece Champions,Thomas,DEF,Starting XI,COV,5.5,29,19,LIV,A,4,15,1.0,6,21,1.4,7,4,Solid
-Arsene Wenger,Set Piece Champions,Thomas,DEF,Starting XI,COV,5.5,29,20,IPS,A,18,31,2.07,17,18,1.2,14,2,Leaky
-Arsene Wenger,Set Piece Champions,Groß,MID,Starting XI,BHA,6.3,92,16,IPS,H,18,31,2.07,17,18,1.2,14,2,Leaky
-Arsene Wenger,Set Piece Champions,Groß,MID,Starting XI,BHA,6.3,92,17,FUL,A,16,20,1.33,11,15,1.0,19,2,Average
-Arsene Wenger,Set Piece Champions,Groß,MID,Starting XI,BHA,6.3,92,18,TOT,A,12,15,1.0,7,16,1.07,16,3,Average
-Arsene Wenger,Set Piece Champions,Groß,MID,Starting XI,BHA,6.3,92,19,MUN,H,19,32,2.13,18,19,1.27,13,2,Leaky
-Arsene Wenger,Set Piece Champions,Groß,MID,Starting XI,BHA,6.3,92,20,BOU,H,11,21,1.4,12,21,1.4,10,3,Average
-Arsene Wenger,Set Piece Champions,Mbeumo,MID,Starting XI,MUN,7.6,60,16,ARS,A,1,12,0.8,2,25,1.67,6,5,Solid
-Arsene Wenger,Set Piece Champions,Mbeumo,MID,Starting XI,MUN,7.6,60,17,NFO,H,14,20,1.33,10,15,1.0,18,2,Average
-Arsene Wenger,Set Piece Champions,Mbeumo,MID,Starting XI,MUN,7.6,60,18,SUN,H,17,23,1.53,15,12,0.8,20,2,Leaky
-Arsene Wenger,Set Piece Champions,Mbeumo,MID,Starting XI,MUN,7.6,60,19,BHA,A,3,11,0.73,1,28,1.87,3,4,Solid
-Arsene Wenger,Set Piece Champions,Mbeumo,MID,Starting XI,MUN,7.6,60,20,NEW,H,10,20,1.33,9,21,1.4,9,3,Average
-Arsene Wenger,Set Piece Champions,O.Dango,MID,Starting XI,BRE,6.3,61,16,NEW,H,10,20,1.33,9,21,1.4,9,3,Average
-Arsene Wenger,Set Piece Champions,O.Dango,MID,Starting XI,BRE,6.3,61,17,IPS,A,18,31,2.07,17,18,1.2,14,2,Leaky
-Arsene Wenger,Set Piece Champions,O.Dango,MID,Starting XI,BRE,6.3,61,18,COV,A,15,33,2.2,19,16,1.07,17,2,Leaky
-Arsene Wenger,Set Piece Champions,O.Dango,MID,Starting XI,BRE,6.3,61,19,CRY,H,20,36,2.4,20,20,1.33,11,2,Leaky
-Arsene Wenger,Set Piece Champions,O.Dango,MID,Starting XI,BRE,6.3,61,20,ARS,A,1,12,0.8,2,25,1.67,6,5,Solid
-Arsene Wenger,Set Piece Champions,Palmer,MID,Starting XI,CHE,3.9,0,16,AVL,H,9,23,1.53,14,27,1.8,5,3,Average
-Arsene Wenger,Set Piece Champions,Palmer,MID,Starting XI,CHE,3.9,0,17,COV,A,15,33,2.2,19,16,1.07,17,2,Leaky
-Arsene Wenger,Set Piece Champions,Palmer,MID,Starting XI,CHE,3.9,0,18,IPS,A,18,31,2.07,17,18,1.2,14,2,Leaky
-Arsene Wenger,Set Piece Champions,Palmer,MID,Starting XI,CHE,3.9,0,19,NEW,H,10,20,1.33,9,21,1.4,9,3,Average
-Arsene Wenger,Set Piece Champions,Palmer,MID,Starting XI,CHE,3.9,0,20,CRY,A,20,36,2.4,20,20,1.33,11,2,Leaky
-Arsene Wenger,Set Piece Champions,Ødegaard,MID,Starting XI,ARS,6.6,75,16,MUN,H,19,32,2.13,18,19,1.27,13,2,Leaky
-Arsene Wenger,Set Piece Champions,Ødegaard,MID,Starting XI,ARS,6.6,75,17,CRY,A,20,36,2.4,20,20,1.33,11,2,Leaky
-Arsene Wenger,Set Piece Champions,Ødegaard,MID,Starting XI,ARS,6.6,75,18,FUL,A,16,20,1.33,11,15,1.0,19,2,Average
-Arsene Wenger,Set Piece Champions,Ødegaard,MID,Starting XI,ARS,6.6,75,19,IPS,H,18,31,2.07,17,18,1.2,14,2,Leaky
-Arsene Wenger,Set Piece Champions,Ødegaard,MID,Starting XI,ARS,6.6,75,20,BRE,H,5,13,0.87,4,28,1.87,4,3,Solid
-Arsene Wenger,Set Piece Champions,Haaland,FWD,Starting XI,MCI,15.8,101,16,HUL,H,6,14,0.93,5,21,1.4,8,3,Solid
-Arsene Wenger,Set Piece Champions,Haaland,FWD,Starting XI,MCI,15.8,101,17,NEW,A,10,20,1.33,9,21,1.4,9,3,Average
-Arsene Wenger,Set Piece Champions,Haaland,FWD,Starting XI,MCI,15.8,101,18,EVE,A,13,21,1.4,13,17,1.13,15,3,Average
-Arsene Wenger,Set Piece Champions,Haaland,FWD,Starting XI,MCI,15.8,101,19,TOT,H,12,15,1.0,7,16,1.07,16,3,Average
-Arsene Wenger,Set Piece Champions,Haaland,FWD,Starting XI,MCI,15.8,101,20,LEE,A,7,12,0.8,3,19,1.27,12,4,Solid
-Arsene Wenger,Set Piece Champions,N.Jackson,FWD,Starting XI,AVL,7.1,81,16,CHE,A,8,27,1.8,16,30,2.0,2,4,Leaky
-Arsene Wenger,Set Piece Champions,N.Jackson,FWD,Starting XI,AVL,7.1,81,17,LEE,H,7,12,0.8,3,19,1.27,12,3,Solid
-Arsene Wenger,Set Piece Champions,N.Jackson,FWD,Starting XI,AVL,7.1,81,18,LIV,H,4,15,1.0,6,21,1.4,7,4,Solid
-Arsene Wenger,Set Piece Champions,N.Jackson,FWD,Starting XI,AVL,7.1,81,19,BOU,A,11,21,1.4,12,21,1.4,10,3,Average
-Arsene Wenger,Set Piece Champions,N.Jackson,FWD,Starting XI,AVL,7.1,81,20,EVE,A,13,21,1.4,13,17,1.13,15,3,Average
-Arsene Wenger,Set Piece Champions,Kinsky,GKP,Bench,TOT,4.5,59,16,LIV,A,4,15,1.0,6,21,1.4,7,4,Solid
-Arsene Wenger,Set Piece Champions,Kinsky,GKP,Bench,TOT,4.5,59,17,BOU,H,11,21,1.4,12,21,1.4,10,3,Average
-Arsene Wenger,Set Piece Champions,Kinsky,GKP,Bench,TOT,4.5,59,18,BHA,H,3,11,0.73,1,28,1.87,3,4,Solid
-Arsene Wenger,Set Piece Champions,Kinsky,GKP,Bench,TOT,4.5,59,19,MCI,A,2,20,1.33,8,30,2.0,1,5,Average
-Arsene Wenger,Set Piece Champions,Kinsky,GKP,Bench,TOT,4.5,59,20,FUL,A,16,20,1.33,11,15,1.0,19,2,Average
-Arsene Wenger,Set Piece Champions,Silva,DEF,Bench,BOU,5.2,64,16,COV,H,15,33,2.2,19,16,1.07,17,2,Leaky
-Arsene Wenger,Set Piece Champions,Silva,DEF,Bench,BOU,5.2,64,17,TOT,A,12,15,1.0,7,16,1.07,16,3,Average
-Arsene Wenger,Set Piece Champions,Silva,DEF,Bench,BOU,5.2,64,18,CRY,A,20,36,2.4,20,20,1.33,11,2,Leaky
-Arsene Wenger,Set Piece Champions,Silva,DEF,Bench,BOU,5.2,64,19,AVL,H,9,23,1.53,14,27,1.8,5,3,Average
-Arsene Wenger,Set Piece Champions,Silva,DEF,Bench,BOU,5.2,64,20,BHA,A,3,11,0.73,1,28,1.87,3,4,Solid
-Arsene Wenger,Set Piece Champions,Van Hecke,DEF,Bench,TOT,5.3,72,16,LIV,A,4,15,1.0,6,21,1.4,7,4,Solid
-Arsene Wenger,Set Piece Champions,Van Hecke,DEF,Bench,TOT,5.3,72,17,BOU,H,11,21,1.4,12,21,1.4,10,3,Average
-Arsene Wenger,Set Piece Champions,Van Hecke,DEF,Bench,TOT,5.3,72,18,BHA,H,3,11,0.73,1,28,1.87,3,4,Solid
-Arsene Wenger,Set Piece Champions,Van Hecke,DEF,Bench,TOT,5.3,72,19,MCI,A,2,20,1.33,8,30,2.0,1,5,Average
-Arsene Wenger,Set Piece Champions,Van Hecke,DEF,Bench,TOT,5.3,72,20,FUL,A,16,20,1.33,11,15,1.0,19,2,Average
-Arsene Wenger,Set Piece Champions,Kusi-Asare,FWD,Bench,FUL,4.2,0,16,LEE,A,7,12,0.8,3,19,1.27,12,4,Solid
-Arsene Wenger,Set Piece Champions,Kusi-Asare,FWD,Bench,FUL,4.2,0,17,BHA,H,3,11,0.73,1,28,1.87,3,4,Solid
-Arsene Wenger,Set Piece Champions,Kusi-Asare,FWD,Bench,FUL,4.2,0,18,ARS,H,1,12,0.8,2,25,1.67,6,4,Solid
-Arsene Wenger,Set Piece Champions,Kusi-Asare,FWD,Bench,FUL,4.2,0,19,NFO,A,14,20,1.33,10,15,1.0,18,3,Average
-Arsene Wenger,Set Piece Champions,Kusi-Asare,FWD,Bench,FUL,4.2,0,20,TOT,H,12,15,1.0,7,16,1.07,16,3,Average
+Arsene Wenger,Set Piece Champions,Verbruggen,GKP,Starting XI,BHA,5.0,90,17,FUL,A,17,23,1.44,14,15,0.94,19,2,Average
+Arsene Wenger,Set Piece Champions,Verbruggen,GKP,Starting XI,BHA,5.0,90,18,TOT,A,12,17,1.06,7,17,1.06,16,3,Average
+Arsene Wenger,Set Piece Champions,Verbruggen,GKP,Starting XI,BHA,5.0,90,19,MUN,H,20,35,2.19,19,21,1.31,13,2,Leaky
+Arsene Wenger,Set Piece Champions,Verbruggen,GKP,Starting XI,BHA,5.0,90,20,BOU,H,11,22,1.38,11,22,1.38,11,3,Average
+Arsene Wenger,Set Piece Champions,Verbruggen,GKP,Starting XI,BHA,5.0,90,21,BRE,A,6,17,1.06,6,29,1.81,4,4,Solid
+Arsene Wenger,Set Piece Champions,De Cuyper,DEF,Starting XI,BHA,5.8,105,17,FUL,A,17,23,1.44,14,15,0.94,19,2,Average
+Arsene Wenger,Set Piece Champions,De Cuyper,DEF,Starting XI,BHA,5.8,105,18,TOT,A,12,17,1.06,7,17,1.06,16,3,Average
+Arsene Wenger,Set Piece Champions,De Cuyper,DEF,Starting XI,BHA,5.8,105,19,MUN,H,20,35,2.19,19,21,1.31,13,2,Leaky
+Arsene Wenger,Set Piece Champions,De Cuyper,DEF,Starting XI,BHA,5.8,105,20,BOU,H,11,22,1.38,11,22,1.38,11,3,Average
+Arsene Wenger,Set Piece Champions,De Cuyper,DEF,Starting XI,BHA,5.8,105,21,BRE,A,6,17,1.06,6,29,1.81,4,4,Solid
+Arsene Wenger,Set Piece Champions,Silva,DEF,Starting XI,BOU,5.3,74,17,TOT,A,12,17,1.06,7,17,1.06,16,3,Average
+Arsene Wenger,Set Piece Champions,Silva,DEF,Starting XI,BOU,5.3,74,18,CRY,A,18,38,2.38,20,22,1.38,12,2,Leaky
+Arsene Wenger,Set Piece Champions,Silva,DEF,Starting XI,BOU,5.3,74,19,AVL,H,7,23,1.44,12,29,1.81,5,3,Average
+Arsene Wenger,Set Piece Champions,Silva,DEF,Starting XI,BOU,5.3,74,20,BHA,A,3,11,0.69,1,32,2.0,2,4,Solid
+Arsene Wenger,Set Piece Champions,Silva,DEF,Starting XI,BOU,5.3,74,21,IPS,H,19,35,2.19,18,18,1.12,15,2,Leaky
+Arsene Wenger,Set Piece Champions,Thomas,DEF,Starting XI,COV,3.9,50,17,CHE,H,10,29,1.81,16,30,1.88,3,3,Leaky
+Arsene Wenger,Set Piece Champions,Thomas,DEF,Starting XI,COV,3.9,50,18,BRE,H,6,17,1.06,6,29,1.81,4,3,Solid
+Arsene Wenger,Set Piece Champions,Thomas,DEF,Starting XI,COV,3.9,50,19,LIV,A,4,16,1.0,4,23,1.44,8,4,Solid
+Arsene Wenger,Set Piece Champions,Thomas,DEF,Starting XI,COV,3.9,50,20,IPS,A,19,35,2.19,18,18,1.12,15,2,Leaky
+Arsene Wenger,Set Piece Champions,Thomas,DEF,Starting XI,COV,3.9,50,21,EVE,H,14,23,1.44,13,18,1.12,14,3,Average
+Arsene Wenger,Set Piece Champions,Groß,MID,Starting XI,BHA,6.4,100,17,FUL,A,17,23,1.44,14,15,0.94,19,2,Average
+Arsene Wenger,Set Piece Champions,Groß,MID,Starting XI,BHA,6.4,100,18,TOT,A,12,17,1.06,7,17,1.06,16,3,Average
+Arsene Wenger,Set Piece Champions,Groß,MID,Starting XI,BHA,6.4,100,19,MUN,H,20,35,2.19,19,21,1.31,13,2,Leaky
+Arsene Wenger,Set Piece Champions,Groß,MID,Starting XI,BHA,6.4,100,20,BOU,H,11,22,1.38,11,22,1.38,11,3,Average
+Arsene Wenger,Set Piece Champions,Groß,MID,Starting XI,BHA,6.4,100,21,BRE,A,6,17,1.06,6,29,1.81,4,4,Solid
+Arsene Wenger,Set Piece Champions,O.Dango,MID,Starting XI,BRE,6.4,68,17,IPS,A,19,35,2.19,18,18,1.12,15,2,Leaky
+Arsene Wenger,Set Piece Champions,O.Dango,MID,Starting XI,BRE,6.4,68,18,COV,A,15,34,2.12,17,17,1.06,18,2,Leaky
+Arsene Wenger,Set Piece Champions,O.Dango,MID,Starting XI,BRE,6.4,68,19,CRY,H,18,38,2.38,20,22,1.38,12,2,Leaky
+Arsene Wenger,Set Piece Champions,O.Dango,MID,Starting XI,BRE,6.4,68,20,ARS,A,1,14,0.88,3,28,1.75,6,5,Solid
+Arsene Wenger,Set Piece Champions,O.Dango,MID,Starting XI,BRE,6.4,68,21,BHA,H,3,11,0.69,1,32,2.0,2,4,Solid
+Arsene Wenger,Set Piece Champions,Palmer,MID,Starting XI,CHE,9.5,66,17,COV,A,15,34,2.12,17,17,1.06,18,2,Leaky
+Arsene Wenger,Set Piece Champions,Palmer,MID,Starting XI,CHE,9.5,66,18,IPS,A,19,35,2.19,18,18,1.12,15,2,Leaky
+Arsene Wenger,Set Piece Champions,Palmer,MID,Starting XI,CHE,9.5,66,19,NEW,H,8,21,1.31,9,25,1.56,7,3,Average
+Arsene Wenger,Set Piece Champions,Palmer,MID,Starting XI,CHE,9.5,66,20,CRY,A,18,38,2.38,20,22,1.38,12,2,Leaky
+Arsene Wenger,Set Piece Champions,Palmer,MID,Starting XI,CHE,9.5,66,21,SUN,H,16,25,1.56,15,14,0.88,20,2,Leaky
+Arsene Wenger,Set Piece Champions,Rogers,MID,Starting XI,CHE,8.0,76,17,COV,A,15,34,2.12,17,17,1.06,18,2,Leaky
+Arsene Wenger,Set Piece Champions,Rogers,MID,Starting XI,CHE,8.0,76,18,IPS,A,19,35,2.19,18,18,1.12,15,2,Leaky
+Arsene Wenger,Set Piece Champions,Rogers,MID,Starting XI,CHE,8.0,76,19,NEW,H,8,21,1.31,9,25,1.56,7,3,Average
+Arsene Wenger,Set Piece Champions,Rogers,MID,Starting XI,CHE,8.0,76,20,CRY,A,18,38,2.38,20,22,1.38,12,2,Leaky
+Arsene Wenger,Set Piece Champions,Rogers,MID,Starting XI,CHE,8.0,76,21,SUN,H,16,25,1.56,15,14,0.88,20,2,Leaky
+Arsene Wenger,Set Piece Champions,Ødegaard,MID,Starting XI,ARS,6.8,77,17,CRY,A,18,38,2.38,20,22,1.38,12,2,Leaky
+Arsene Wenger,Set Piece Champions,Ødegaard,MID,Starting XI,ARS,6.8,77,18,FUL,A,17,23,1.44,14,15,0.94,19,2,Average
+Arsene Wenger,Set Piece Champions,Ødegaard,MID,Starting XI,ARS,6.8,77,19,IPS,H,19,35,2.19,18,18,1.12,15,2,Leaky
+Arsene Wenger,Set Piece Champions,Ødegaard,MID,Starting XI,ARS,6.8,77,20,BRE,H,6,17,1.06,6,29,1.81,4,3,Solid
+Arsene Wenger,Set Piece Champions,Ødegaard,MID,Starting XI,ARS,6.8,77,21,HUL,A,9,16,1.0,5,22,1.38,10,3,Solid
+Arsene Wenger,Set Piece Champions,Haaland,FWD,Starting XI,MCI,15.9,114,17,NEW,A,8,21,1.31,9,25,1.56,7,3,Average
+Arsene Wenger,Set Piece Champions,Haaland,FWD,Starting XI,MCI,15.9,114,18,EVE,A,14,23,1.44,13,18,1.12,14,3,Average
+Arsene Wenger,Set Piece Champions,Haaland,FWD,Starting XI,MCI,15.9,114,19,TOT,H,12,17,1.06,7,17,1.06,16,3,Average
+Arsene Wenger,Set Piece Champions,Haaland,FWD,Starting XI,MCI,15.9,114,20,LEE,A,5,12,0.75,2,22,1.38,9,4,Solid
+Arsene Wenger,Set Piece Champions,Haaland,FWD,Starting XI,MCI,15.9,114,21,NFO,H,13,21,1.31,10,17,1.06,17,2,Average
+Arsene Wenger,Set Piece Champions,N.Jackson,FWD,Starting XI,AVL,7.0,83,17,LEE,H,5,12,0.75,2,22,1.38,9,3,Solid
+Arsene Wenger,Set Piece Champions,N.Jackson,FWD,Starting XI,AVL,7.0,83,18,LIV,H,4,16,1.0,4,23,1.44,8,4,Solid
+Arsene Wenger,Set Piece Champions,N.Jackson,FWD,Starting XI,AVL,7.0,83,19,BOU,A,11,22,1.38,11,22,1.38,11,3,Average
+Arsene Wenger,Set Piece Champions,N.Jackson,FWD,Starting XI,AVL,7.0,83,20,EVE,A,14,23,1.44,13,18,1.12,14,3,Average
+Arsene Wenger,Set Piece Champions,N.Jackson,FWD,Starting XI,AVL,7.0,83,21,MUN,H,20,35,2.19,19,21,1.31,13,2,Leaky
+Arsene Wenger,Set Piece Champions,Kinsky,GKP,Bench,TOT,4.5,61,17,BOU,H,11,22,1.38,11,22,1.38,11,3,Average
+Arsene Wenger,Set Piece Champions,Kinsky,GKP,Bench,TOT,4.5,61,18,BHA,H,3,11,0.69,1,32,2.0,2,4,Solid
+Arsene Wenger,Set Piece Champions,Kinsky,GKP,Bench,TOT,4.5,61,19,MCI,A,2,21,1.31,8,32,2.0,1,5,Average
+Arsene Wenger,Set Piece Champions,Kinsky,GKP,Bench,TOT,4.5,61,20,FUL,A,17,23,1.44,14,15,0.94,19,2,Average
+Arsene Wenger,Set Piece Champions,Kinsky,GKP,Bench,TOT,4.5,61,21,LEE,H,5,12,0.75,2,22,1.38,9,3,Solid
+Arsene Wenger,Set Piece Champions,Calafiori,DEF,Bench,ARS,5.5,65,17,CRY,A,18,38,2.38,20,22,1.38,12,2,Leaky
+Arsene Wenger,Set Piece Champions,Calafiori,DEF,Bench,ARS,5.5,65,18,FUL,A,17,23,1.44,14,15,0.94,19,2,Average
+Arsene Wenger,Set Piece Champions,Calafiori,DEF,Bench,ARS,5.5,65,19,IPS,H,19,35,2.19,18,18,1.12,15,2,Leaky
+Arsene Wenger,Set Piece Champions,Calafiori,DEF,Bench,ARS,5.5,65,20,BRE,H,6,17,1.06,6,29,1.81,4,3,Solid
+Arsene Wenger,Set Piece Champions,Calafiori,DEF,Bench,ARS,5.5,65,21,HUL,A,9,16,1.0,5,22,1.38,10,3,Solid
+Arsene Wenger,Set Piece Champions,Van Hecke,DEF,Bench,TOT,5.2,75,17,BOU,H,11,22,1.38,11,22,1.38,11,3,Average
+Arsene Wenger,Set Piece Champions,Van Hecke,DEF,Bench,TOT,5.2,75,18,BHA,H,3,11,0.69,1,32,2.0,2,4,Solid
+Arsene Wenger,Set Piece Champions,Van Hecke,DEF,Bench,TOT,5.2,75,19,MCI,A,2,21,1.31,8,32,2.0,1,5,Average
+Arsene Wenger,Set Piece Champions,Van Hecke,DEF,Bench,TOT,5.2,75,20,FUL,A,17,23,1.44,14,15,0.94,19,2,Average
+Arsene Wenger,Set Piece Champions,Van Hecke,DEF,Bench,TOT,5.2,75,21,LEE,H,5,12,0.75,2,22,1.38,9,3,Solid
+Arsene Wenger,Set Piece Champions,Kusi-Asare,FWD,Bench,FUL,4.2,0,17,BHA,H,3,11,0.69,1,32,2.0,2,4,Solid
+Arsene Wenger,Set Piece Champions,Kusi-Asare,FWD,Bench,FUL,4.2,0,18,ARS,H,1,14,0.88,3,28,1.75,6,4,Solid
+Arsene Wenger,Set Piece Champions,Kusi-Asare,FWD,Bench,FUL,4.2,0,19,NFO,A,13,21,1.31,10,17,1.06,17,3,Average
+Arsene Wenger,Set Piece Champions,Kusi-Asare,FWD,Bench,FUL,4.2,0,20,TOT,H,12,17,1.06,7,17,1.06,16,3,Average
+Arsene Wenger,Set Piece Champions,Kusi-Asare,FWD,Bench,FUL,4.2,0,21,NEW,A,8,21,1.31,9,25,1.56,7,3,Average
