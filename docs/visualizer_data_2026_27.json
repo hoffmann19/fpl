@@ -1,6 +1,6 @@
 {
   "season": "2026/27",
-  "last_updated": "2026-12-23T18:48:43Z",
+  "last_updated": "2026-12-24T15:00:48Z",
   "current_gw": 16,
   "current_gw_finished": true,
   "current_gw_data_checked": true,
@@ -451,7 +451,7 @@
       "goals_scored": 1,
       "assists": 3,
       "clean_sheets": 6,
-      "selected_by_percent": 38.3,
+      "selected_by_percent": 38.1,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -506,7 +506,7 @@
       "goals_scored": 1,
       "assists": 0,
       "clean_sheets": 0,
-      "selected_by_percent": 0.7,
+      "selected_by_percent": 0.8,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -561,7 +561,7 @@
       "goals_scored": 0,
       "assists": 5,
       "clean_sheets": 5,
-      "selected_by_percent": 3.6,
+      "selected_by_percent": 3.7,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -726,7 +726,7 @@
       "goals_scored": 0,
       "assists": 6,
       "clean_sheets": 7,
-      "selected_by_percent": 11.6,
+      "selected_by_percent": 11.5,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -836,7 +836,7 @@
       "goals_scored": 5,
       "assists": 1,
       "clean_sheets": 7,
-      "selected_by_percent": 19.9,
+      "selected_by_percent": 20.0,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -1386,7 +1386,7 @@
       "goals_scored": 6,
       "assists": 1,
       "clean_sheets": 6,
-      "selected_by_percent": 7.0,
+      "selected_by_percent": 7.1,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -1496,7 +1496,7 @@
       "goals_scored": 1,
       "assists": 0,
       "clean_sheets": 5,
-      "selected_by_percent": 16.5,
+      "selected_by_percent": 16.4,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -1991,7 +1991,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 4,
-      "selected_by_percent": 0.5,
+      "selected_by_percent": 0.6,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -2046,7 +2046,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 2,
-      "selected_by_percent": 0.5,
+      "selected_by_percent": 0.4,
       "status": "i",
       "chance_of_playing": 0,
       "news": "Hamstring injury - Expected back 2 Jan",
@@ -2706,7 +2706,7 @@
       "goals_scored": 8,
       "assists": 2,
       "clean_sheets": 2,
-      "selected_by_percent": 3.5,
+      "selected_by_percent": 3.7,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -2761,7 +2761,7 @@
       "goals_scored": 3,
       "assists": 7,
       "clean_sheets": 3,
-      "selected_by_percent": 8.6,
+      "selected_by_percent": 8.7,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -3036,7 +3036,7 @@
       "goals_scored": 9,
       "assists": 2,
       "clean_sheets": 5,
-      "selected_by_percent": 30.4,
+      "selected_by_percent": 30.2,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -4263,7 +4263,7 @@
       "goals_scored": 6,
       "assists": 1,
       "clean_sheets": 5,
-      "selected_by_percent": 34.6,
+      "selected_by_percent": 34.1,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -4868,7 +4868,7 @@
       "goals_scored": 6,
       "assists": 5,
       "clean_sheets": 8,
-      "selected_by_percent": 29.6,
+      "selected_by_percent": 29.0,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -5245,13 +5245,13 @@
       "position": "GKP",
       "total_points": 63,
       "points_per_game": 3.9,
-      "form": 4.7,
+      "form": 4.4,
       "cost": 5.0,
       "minutes": 1380,
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 6,
-      "selected_by_percent": 6.0,
+      "selected_by_percent": 5.9,
       "status": "s",
       "chance_of_playing": 0,
       "news": "Suspended until 30 Dec",
@@ -5410,7 +5410,7 @@
       "position": "DEF",
       "total_points": 39,
       "points_per_game": 3.9,
-      "form": 4.2,
+      "form": 3.8,
       "cost": 4.9,
       "minutes": 858,
       "goals_scored": 0,
@@ -5465,7 +5465,7 @@
       "position": "MID",
       "total_points": 73,
       "points_per_game": 4.6,
-      "form": 5.7,
+      "form": 3.6,
       "cost": 5.7,
       "minutes": 1217,
       "goals_scored": 5,
@@ -5520,13 +5520,13 @@
       "position": "DEF",
       "total_points": 68,
       "points_per_game": 4.5,
-      "form": 4.3,
+      "form": 4.0,
       "cost": 4.7,
       "minutes": 1350,
       "goals_scored": 2,
       "assists": 0,
       "clean_sheets": 5,
-      "selected_by_percent": 6.6,
+      "selected_by_percent": 6.7,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -5575,7 +5575,7 @@
       "position": "DEF",
       "total_points": 59,
       "points_per_game": 3.7,
-      "form": 4.2,
+      "form": 3.8,
       "cost": 4.5,
       "minutes": 1281,
       "goals_scored": 1,
@@ -5850,13 +5850,13 @@
       "position": "MID",
       "total_points": 57,
       "points_per_game": 3.6,
-      "form": 1.8,
+      "form": 2.0,
       "cost": 5.8,
       "minutes": 1007,
       "goals_scored": 4,
       "assists": 2,
       "clean_sheets": 3,
-      "selected_by_percent": 6.5,
+      "selected_by_percent": 6.4,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -5905,13 +5905,13 @@
       "position": "MID",
       "total_points": 68,
       "points_per_game": 4.2,
-      "form": 7.0,
+      "form": 7.8,
       "cost": 6.4,
       "minutes": 893,
       "goals_scored": 3,
       "assists": 5,
       "clean_sheets": 5,
-      "selected_by_percent": 4.4,
+      "selected_by_percent": 4.7,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -5960,7 +5960,7 @@
       "position": "MID",
       "total_points": 33,
       "points_per_game": 2.4,
-      "form": 2.3,
+      "form": 2.2,
       "cost": 5.2,
       "minutes": 803,
       "goals_scored": 0,
@@ -6015,7 +6015,7 @@
       "position": "MID",
       "total_points": 23,
       "points_per_game": 1.9,
-      "form": 1.5,
+      "form": 1.0,
       "cost": 5.4,
       "minutes": 427,
       "goals_scored": 0,
@@ -6070,7 +6070,7 @@
       "position": "MID",
       "total_points": 59,
       "points_per_game": 3.9,
-      "form": 3.7,
+      "form": 2.4,
       "cost": 5.0,
       "minutes": 1330,
       "goals_scored": 3,
@@ -6180,7 +6180,7 @@
       "position": "MID",
       "total_points": 17,
       "points_per_game": 2.8,
-      "form": 1.8,
+      "form": 1.0,
       "cost": 5.0,
       "minutes": 25,
       "goals_scored": 2,
@@ -6235,7 +6235,7 @@
       "position": "MID",
       "total_points": 25,
       "points_per_game": 1.9,
-      "form": 1.5,
+      "form": 1.2,
       "cost": 4.6,
       "minutes": 572,
       "goals_scored": 1,
@@ -6345,7 +6345,7 @@
       "position": "MID",
       "total_points": 56,
       "points_per_game": 3.7,
-      "form": 4.8,
+      "form": 3.8,
       "cost": 5.9,
       "minutes": 963,
       "goals_scored": 2,
@@ -6400,13 +6400,13 @@
       "position": "FWD",
       "total_points": 46,
       "points_per_game": 3.5,
-      "form": 2.7,
+      "form": 3.2,
       "cost": 7.9,
       "minutes": 1084,
       "goals_scored": 3,
       "assists": 4,
       "clean_sheets": 4,
-      "selected_by_percent": 9.7,
+      "selected_by_percent": 10.1,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -6510,7 +6510,7 @@
       "position": "FWD",
       "total_points": 20,
       "points_per_game": 2.2,
-      "form": 2.3,
+      "form": 2.4,
       "cost": 5.3,
       "minutes": 199,
       "goals_scored": 2,
@@ -6565,7 +6565,7 @@
       "position": "MID",
       "total_points": 47,
       "points_per_game": 2.9,
-      "form": 2.5,
+      "form": 2.8,
       "cost": 5.2,
       "minutes": 993,
       "goals_scored": 0,
@@ -6822,7 +6822,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 10,
-      "selected_by_percent": 28.6,
+      "selected_by_percent": 28.7,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -7042,7 +7042,7 @@
       "goals_scored": 2,
       "assists": 6,
       "clean_sheets": 10,
-      "selected_by_percent": 55.1,
+      "selected_by_percent": 55.2,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -7697,12 +7697,12 @@
       "total_points": 89,
       "points_per_game": 5.6,
       "form": 7.0,
-      "cost": 5.0,
+      "cost": 5.1,
       "minutes": 1344,
       "goals_scored": 4,
       "assists": 5,
       "clean_sheets": 11,
-      "selected_by_percent": 5.9,
+      "selected_by_percent": 6.1,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -7807,7 +7807,7 @@
       "total_points": 57,
       "points_per_game": 3.8,
       "form": 1.6,
-      "cost": 5.3,
+      "cost": 5.2,
       "minutes": 1030,
       "goals_scored": 3,
       "assists": 1,
@@ -8362,7 +8362,7 @@
       "goals_scored": 1,
       "assists": 2,
       "clean_sheets": 10,
-      "selected_by_percent": 14.8,
+      "selected_by_percent": 14.9,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -8894,7 +8894,7 @@
       "goals_scored": 6,
       "assists": 2,
       "clean_sheets": 3,
-      "selected_by_percent": 42.2,
+      "selected_by_percent": 42.3,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -9774,7 +9774,7 @@
       "goals_scored": 3,
       "assists": 6,
       "clean_sheets": 3,
-      "selected_by_percent": 5.4,
+      "selected_by_percent": 5.5,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -10159,7 +10159,7 @@
       "goals_scored": 5,
       "assists": 3,
       "clean_sheets": 1,
-      "selected_by_percent": 24.8,
+      "selected_by_percent": 25.3,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -11326,7 +11326,7 @@
       "total_points": 0,
       "points_per_game": 0.0,
       "form": 0.0,
-      "cost": 4.0,
+      "cost": 3.9,
       "minutes": 0,
       "goals_scored": 0,
       "assists": 0,
@@ -11606,7 +11606,7 @@
       "goals_scored": 4,
       "assists": 3,
       "clean_sheets": 3,
-      "selected_by_percent": 4.1,
+      "selected_by_percent": 4.0,
       "status": "d",
       "chance_of_playing": 75,
       "news": "Shoulder injury - 75% chance of playing",
@@ -13402,7 +13402,7 @@
       "total_points": 49,
       "points_per_game": 3.1,
       "form": 3.8,
-      "cost": 5.3,
+      "cost": 5.2,
       "minutes": 1420,
       "goals_scored": 1,
       "assists": 1,
@@ -14122,7 +14122,7 @@
       "goals_scored": 5,
       "assists": 0,
       "clean_sheets": 2,
-      "selected_by_percent": 3.2,
+      "selected_by_percent": 3.1,
       "status": "i",
       "chance_of_playing": 0,
       "news": "Hamstring injury - Unknown return date",
@@ -14785,7 +14785,7 @@
       "position": "MID",
       "total_points": 1,
       "points_per_game": 0.5,
-      "form": 0.2,
+      "form": 0.0,
       "cost": 4.8,
       "minutes": 10,
       "goals_scored": 0,
@@ -14840,7 +14840,7 @@
       "position": "MID",
       "total_points": 19,
       "points_per_game": 1.3,
-      "form": 0.7,
+      "form": 0.6,
       "cost": 5.7,
       "minutes": 444,
       "goals_scored": 0,
@@ -14895,7 +14895,7 @@
       "position": "GKP",
       "total_points": 48,
       "points_per_game": 3.0,
-      "form": 1.5,
+      "form": 1.6,
       "cost": 5.5,
       "minutes": 1440,
       "goals_scored": 0,
@@ -15060,7 +15060,7 @@
       "position": "DEF",
       "total_points": 58,
       "points_per_game": 4.5,
-      "form": 0.3,
+      "form": 1.2,
       "cost": 6.1,
       "minutes": 1119,
       "goals_scored": 1,
@@ -15115,7 +15115,7 @@
       "position": "DEF",
       "total_points": 64,
       "points_per_game": 4.3,
-      "form": 3.5,
+      "form": 3.8,
       "cost": 5.5,
       "minutes": 1339,
       "goals_scored": 0,
@@ -15225,7 +15225,7 @@
       "position": "DEF",
       "total_points": 30,
       "points_per_game": 3.0,
-      "form": 2.8,
+      "form": 3.0,
       "cost": 4.8,
       "minutes": 531,
       "goals_scored": 1,
@@ -15280,7 +15280,7 @@
       "position": "DEF",
       "total_points": 50,
       "points_per_game": 3.3,
-      "form": 1.3,
+      "form": 1.4,
       "cost": 4.5,
       "minutes": 1326,
       "goals_scored": 0,
@@ -15445,7 +15445,7 @@
       "position": "MID",
       "total_points": 73,
       "points_per_game": 4.6,
-      "form": 3.8,
+      "form": 4.2,
       "cost": 6.7,
       "minutes": 1411,
       "goals_scored": 4,
@@ -15500,7 +15500,7 @@
       "position": "MID",
       "total_points": 20,
       "points_per_game": 1.7,
-      "form": 1.7,
+      "form": 1.8,
       "cost": 6.5,
       "minutes": 724,
       "goals_scored": 0,
@@ -15665,7 +15665,7 @@
       "position": "MID",
       "total_points": 6,
       "points_per_game": 0.8,
-      "form": 0.3,
+      "form": 0.4,
       "cost": 4.7,
       "minutes": 50,
       "goals_scored": 0,
@@ -15775,7 +15775,7 @@
       "position": "MID",
       "total_points": 19,
       "points_per_game": 2.4,
-      "form": 2.3,
+      "form": 2.8,
       "cost": 5.3,
       "minutes": 411,
       "goals_scored": 1,
@@ -15885,7 +15885,7 @@
       "position": "MID",
       "total_points": 26,
       "points_per_game": 1.7,
-      "form": 2.0,
+      "form": 2.2,
       "cost": 5.2,
       "minutes": 534,
       "goals_scored": 0,
@@ -15995,13 +15995,13 @@
       "position": "FWD",
       "total_points": 76,
       "points_per_game": 4.8,
-      "form": 3.5,
+      "form": 3.8,
       "cost": 5.7,
       "minutes": 1332,
       "goals_scored": 7,
       "assists": 2,
       "clean_sheets": 4,
-      "selected_by_percent": 11.4,
+      "selected_by_percent": 11.5,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -16050,7 +16050,7 @@
       "position": "DEF",
       "total_points": 28,
       "points_per_game": 4.7,
-      "form": 0.3,
+      "form": 0.4,
       "cost": 4.3,
       "minutes": 374,
       "goals_scored": 1,
@@ -16740,9 +16740,9 @@
       "assists": 0,
       "clean_sheets": 0,
       "selected_by_percent": 0.1,
-      "status": "d",
-      "chance_of_playing": 75,
-      "news": "Hip injury - 75% chance of playing",
+      "status": "a",
+      "chance_of_playing": 100,
+      "news": "",
       "gw_points": {
         "1": 0,
         "2": 1,
@@ -16849,7 +16849,7 @@
       "goals_scored": 1,
       "assists": 1,
       "clean_sheets": 7,
-      "selected_by_percent": 0.3,
+      "selected_by_percent": 0.2,
       "status": "i",
       "chance_of_playing": 0,
       "news": "Groin injury - Expected back 16 Jan",
@@ -17563,9 +17563,9 @@
       "assists": 0,
       "clean_sheets": 1,
       "selected_by_percent": 0.0,
-      "status": "d",
-      "chance_of_playing": 75,
-      "news": "Muscular injury - 75% chance of playing",
+      "status": "a",
+      "chance_of_playing": 100,
+      "news": "",
       "gw_points": {
         "3": 1,
         "4": 1,
@@ -18547,7 +18547,7 @@
       "goals_scored": 4,
       "assists": 4,
       "clean_sheets": 5,
-      "selected_by_percent": 6.6,
+      "selected_by_percent": 6.5,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -19042,7 +19042,7 @@
       "goals_scored": 7,
       "assists": 4,
       "clean_sheets": 5,
-      "selected_by_percent": 2.4,
+      "selected_by_percent": 2.3,
       "status": "i",
       "chance_of_playing": 0,
       "news": "Thigh injury - Unknown return date",
@@ -20505,10 +20505,10 @@
       "goals_scored": 3,
       "assists": 2,
       "clean_sheets": 0,
-      "selected_by_percent": 5.0,
-      "status": "d",
-      "chance_of_playing": 75,
-      "news": "Illness - 75% chance of playing",
+      "selected_by_percent": 4.9,
+      "status": "a",
+      "chance_of_playing": 100,
+      "news": "",
       "gw_points": {
         "1": 2,
         "2": 6,
@@ -21221,9 +21221,9 @@
       "assists": 0,
       "clean_sheets": 0,
       "selected_by_percent": 0.1,
-      "status": "d",
-      "chance_of_playing": 75,
-      "news": "Illness - 75% chance of playing",
+      "status": "a",
+      "chance_of_playing": 100,
+      "news": "",
       "gw_points": {
         "1": 0,
         "2": 0,
@@ -22534,7 +22534,7 @@
       "goals_scored": 0,
       "assists": 2,
       "clean_sheets": 7,
-      "selected_by_percent": 15.4,
+      "selected_by_percent": 15.5,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -23139,7 +23139,7 @@
       "goals_scored": 9,
       "assists": 2,
       "clean_sheets": 8,
-      "selected_by_percent": 29.0,
+      "selected_by_percent": 29.2,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -24115,7 +24115,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 5,
-      "selected_by_percent": 11.9,
+      "selected_by_percent": 11.8,
       "status": "d",
       "chance_of_playing": 25,
       "news": "Knee injury - 25% chance of playing",
@@ -24445,7 +24445,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 6,
-      "selected_by_percent": 8.7,
+      "selected_by_percent": 8.9,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -24720,7 +24720,7 @@
       "goals_scored": 3,
       "assists": 3,
       "clean_sheets": 5,
-      "selected_by_percent": 5.4,
+      "selected_by_percent": 5.5,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -24775,7 +24775,7 @@
       "goals_scored": 3,
       "assists": 1,
       "clean_sheets": 6,
-      "selected_by_percent": 16.6,
+      "selected_by_percent": 16.5,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -25380,7 +25380,7 @@
       "goals_scored": 7,
       "assists": 1,
       "clean_sheets": 7,
-      "selected_by_percent": 22.8,
+      "selected_by_percent": 22.6,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -25655,7 +25655,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 7,
-      "selected_by_percent": 4.9,
+      "selected_by_percent": 4.8,
       "status": "s",
       "chance_of_playing": 0,
       "news": "Suspended until 30 Dec",
@@ -28608,7 +28608,7 @@
       "goals_scored": 7,
       "assists": 4,
       "clean_sheets": 0,
-      "selected_by_percent": 20.4,
+      "selected_by_percent": 20.6,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -29871,9 +29871,9 @@
       "assists": 0,
       "clean_sheets": 1,
       "selected_by_percent": 0.6,
-      "status": "d",
-      "chance_of_playing": 75,
-      "news": "Back injury - 75% chance of playing",
+      "status": "a",
+      "chance_of_playing": 100,
+      "news": "",
       "gw_points": {
         "1": 3,
         "2": 5,
@@ -30145,7 +30145,7 @@
       "goals_scored": 8,
       "assists": 4,
       "clean_sheets": 4,
-      "selected_by_percent": 24.7,
+      "selected_by_percent": 24.8,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -32220,7 +32220,7 @@
       "goals_scored": 3,
       "assists": 4,
       "clean_sheets": 2,
-      "selected_by_percent": 15.0,
+      "selected_by_percent": 14.9,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -32715,7 +32715,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 0,
-      "selected_by_percent": 0.7,
+      "selected_by_percent": 0.6,
       "status": "i",
       "chance_of_playing": 0,
       "news": "Hamstring injury - Expected back 5 Jan",
@@ -33074,7 +33074,7 @@
       "goals_scored": 2,
       "assists": 0,
       "clean_sheets": 6,
-      "selected_by_percent": 20.0,
+      "selected_by_percent": 19.9,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -33459,7 +33459,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 6,
-      "selected_by_percent": 16.5,
+      "selected_by_percent": 16.4,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -33514,7 +33514,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 0,
-      "selected_by_percent": 12.9,
+      "selected_by_percent": 13.0,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -34004,7 +34004,7 @@
       "total_points": 8,
       "points_per_game": 4.0,
       "form": 0.0,
-      "cost": 3.9,
+      "cost": 3.8,
       "minutes": 22,
       "goals_scored": 1,
       "assists": 0,
@@ -35641,7 +35641,7 @@
       "goals_scored": 1,
       "assists": 4,
       "clean_sheets": 5,
-      "selected_by_percent": 2.5,
+      "selected_by_percent": 2.7,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -38624,7 +38624,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "O'Reilly",
@@ -38750,7 +38750,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -38820,7 +38820,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           }
         ],
         "Charlie Chafin": [
@@ -38976,7 +38976,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Donnarumma",
@@ -39118,7 +39118,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.8
           },
           {
             "name": "B.Fernandes",
@@ -39500,7 +39500,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Senesi",
@@ -39598,7 +39598,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "\u0160e\u0161ko",
@@ -41945,7 +41945,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.8
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -43105,7 +43105,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "O'Reilly",
@@ -43161,7 +43161,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Cherki",
@@ -43217,7 +43217,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -43443,7 +43443,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -43599,7 +43599,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.8
           },
           {
             "name": "B.Fernandes",
@@ -43981,7 +43981,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Dasilva",
@@ -44065,7 +44065,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "\u0160e\u0161ko",
@@ -47353,7 +47353,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.8
           },
           {
             "name": "Calvert-Lewin",
@@ -48201,7 +48201,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.8
           },
           {
             "name": "Haaland",
@@ -48527,7 +48527,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Tarkowski",
@@ -48541,7 +48541,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Collins",
@@ -48653,7 +48653,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -48865,7 +48865,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -49021,7 +49021,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.8
           },
           {
             "name": "B.Fernandes",
@@ -49403,7 +49403,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -49501,7 +49501,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -53247,7 +53247,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.8
           },
           {
             "name": "Barry",
@@ -53261,7 +53261,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Thomas",
@@ -53699,7 +53699,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           }
         ],
         "Mason North": [
@@ -54025,7 +54025,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.8
           },
           {
             "name": "Haaland",
@@ -54351,7 +54351,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Gvardiol",
@@ -54393,7 +54393,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Cherki",
@@ -54477,7 +54477,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -54689,7 +54689,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -54789,7 +54789,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Maguire",
@@ -54845,7 +54845,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.8
           },
           {
             "name": "B.Fernandes",
@@ -55043,7 +55043,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "B.Fernandes",
@@ -55227,7 +55227,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -55325,7 +55325,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -58453,7 +58453,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.8
           },
           {
             "name": "Barry",
@@ -58467,7 +58467,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -58905,7 +58905,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Verbruggen",
@@ -59287,7 +59287,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.8
           },
           {
             "name": "Haaland",
@@ -59485,7 +59485,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Tavernier",
@@ -59613,7 +59613,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "O'Reilly",
@@ -59641,7 +59641,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Virgil",
@@ -59965,7 +59965,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Donnarumma",
@@ -60079,7 +60079,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Thomas",
@@ -60121,7 +60121,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.8
           },
           {
             "name": "B.Fernandes",
@@ -60333,7 +60333,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Tzolis",
@@ -60489,7 +60489,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -60587,7 +60587,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Havertz",
@@ -63362,7 +63362,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Konsa",
@@ -63786,7 +63786,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Gvardiol",
@@ -64224,7 +64224,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Diop",
@@ -64338,7 +64338,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Tavernier",
@@ -64466,7 +64466,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Gvardiol",
@@ -64508,7 +64508,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Cherki",
@@ -64748,7 +64748,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Mbeumo",
@@ -64860,7 +64860,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Kusi-Asare",
@@ -64904,7 +64904,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Maguire",
@@ -64960,7 +64960,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.8
           },
           {
             "name": "B.Fernandes",
@@ -65186,7 +65186,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Barnes",
@@ -65270,7 +65270,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Giles",
@@ -65342,7 +65342,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -65440,7 +65440,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -69018,7 +69018,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Thomas",
@@ -69654,7 +69654,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Diop",
@@ -69866,7 +69866,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Diop",
@@ -70150,7 +70150,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Manzambi",
@@ -70178,7 +70178,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Semenyo",
@@ -70220,7 +70220,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -70262,7 +70262,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Mitchell",
@@ -70304,7 +70304,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           }
         ],
         "Charlie Chafin": [
@@ -70488,7 +70488,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Henderson",
@@ -70546,7 +70546,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Maguire",
@@ -70602,7 +70602,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.8
           },
           {
             "name": "B.Fernandes",
@@ -70842,7 +70842,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -70926,7 +70926,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Thomas",
@@ -71152,7 +71152,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           }
         ]
       },
@@ -74053,7 +74053,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           }
         ],
         "Sam Bertish": [
@@ -74507,7 +74507,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Calafiori",
@@ -74887,7 +74887,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Diop",
@@ -75129,7 +75129,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Tarkowski",
@@ -75143,7 +75143,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Virgil",
@@ -75199,7 +75199,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -75241,7 +75241,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Barry",
@@ -75255,7 +75255,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -75481,7 +75481,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -75595,7 +75595,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Thomas",
@@ -75637,7 +75637,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.8
           },
           {
             "name": "Rogers",
@@ -75849,7 +75849,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Manzambi",
@@ -75961,7 +75961,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           }
         ],
         "Michael Hoffmann": [
@@ -76103,7 +76103,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Havertz",
@@ -76173,7 +76173,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           }
         ]
       },
@@ -78549,7 +78549,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Tavernier",
@@ -78675,7 +78675,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Konsa",
@@ -79185,7 +79185,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Palmer",
@@ -79255,7 +79255,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calvert-Lewin",
@@ -79537,7 +79537,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Diop",
@@ -79779,7 +79779,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Gvardiol",
@@ -79821,7 +79821,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Robertson",
@@ -79863,7 +79863,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Rogers",
@@ -79961,7 +79961,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Schade",
@@ -79975,7 +79975,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           }
         ],
         "Charlie Chafin": [
@@ -80103,7 +80103,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -80217,7 +80217,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "De Cuyper",
@@ -80273,7 +80273,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.8
           },
           {
             "name": "Rogers",
@@ -80471,7 +80471,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Cherki",
@@ -80583,7 +80583,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Giles",
@@ -80767,7 +80767,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Verbruggen",
@@ -80823,7 +80823,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           }
         ]
       },
@@ -83728,7 +83728,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Thomas",
@@ -84308,7 +84308,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calvert-Lewin",
@@ -84378,7 +84378,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Diop",
@@ -84590,7 +84590,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Diop",
@@ -84832,7 +84832,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Gvardiol",
@@ -84874,7 +84874,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Robertson",
@@ -84916,7 +84916,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Rogers",
@@ -85014,7 +85014,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Schade",
@@ -85028,7 +85028,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           }
         ],
         "Charlie Chafin": [
@@ -85184,7 +85184,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -85312,7 +85312,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Mbeumo",
@@ -85340,7 +85340,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -85524,7 +85524,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Cherki",
@@ -85636,7 +85636,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Giles",
@@ -85820,7 +85820,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Verbruggen",
@@ -85876,7 +85876,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           }
         ]
       },
@@ -88342,7 +88342,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Mbeumo",
@@ -88838,7 +88838,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Calafiori",
@@ -88936,7 +88936,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -89190,7 +89190,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Bogle",
@@ -89446,7 +89446,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Calafiori",
@@ -89474,7 +89474,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Robertson",
@@ -89516,7 +89516,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Rogers",
@@ -89586,7 +89586,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Trafford",
@@ -89798,7 +89798,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -89884,7 +89884,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "De Cuyper",
@@ -89954,7 +89954,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -90138,7 +90138,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Cherki",
@@ -90250,7 +90250,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Giles",
@@ -90490,7 +90490,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           }
         ]
       },
@@ -92822,7 +92822,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -93304,7 +93304,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -93444,7 +93444,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -93656,7 +93656,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Bogle",
@@ -93982,7 +93982,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Rogers",
@@ -94052,7 +94052,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Kelleher",
@@ -94066,7 +94066,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Manzambi",
@@ -94264,7 +94264,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -94350,7 +94350,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "De Cuyper",
@@ -94420,7 +94420,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -94956,7 +94956,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           }
         ]
       },
@@ -97175,7 +97175,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -97699,7 +97699,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -97811,7 +97811,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -98065,7 +98065,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Bogle",
@@ -98321,7 +98321,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Van Hecke",
@@ -98433,7 +98433,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -98489,7 +98489,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Calafiori",
@@ -98673,7 +98673,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -98829,7 +98829,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -98927,7 +98927,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -99027,7 +99027,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Janelt",
@@ -99041,7 +99041,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Manzambi",
@@ -99365,7 +99365,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           }
         ]
       },
@@ -101163,7 +101163,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -101205,7 +101205,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -101785,7 +101785,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calvert-Lewin",
@@ -101855,7 +101855,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Wirtz",
@@ -102053,7 +102053,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Bogle",
@@ -102449,7 +102449,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Kelleher",
@@ -102463,7 +102463,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Tavernier",
@@ -102661,7 +102661,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -102817,7 +102817,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -102915,7 +102915,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -103001,7 +103001,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Barnes",
@@ -103127,7 +103127,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Giles",
@@ -103353,7 +103353,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           }
         ]
       },
@@ -105256,7 +105256,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -105312,7 +105312,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -105638,7 +105638,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -105892,7 +105892,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Haaland",
@@ -105934,7 +105934,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Ajer",
@@ -105948,7 +105948,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Diop",
@@ -106146,7 +106146,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Konsa",
@@ -106288,7 +106288,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -106330,7 +106330,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Raya",
@@ -106402,7 +106402,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -106514,7 +106514,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -106754,7 +106754,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -107108,7 +107108,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Manzambi",
@@ -107206,7 +107206,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Van Hecke",
@@ -107446,7 +107446,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           }
         ]
       },
@@ -110056,7 +110056,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -110098,7 +110098,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -110438,7 +110438,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -110580,7 +110580,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -110678,7 +110678,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -110692,7 +110692,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -110946,7 +110946,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -111102,7 +111102,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -111158,7 +111158,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -111202,7 +111202,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -111314,7 +111314,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -111554,7 +111554,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -111696,7 +111696,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -111808,7 +111808,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -112006,7 +112006,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -112064,7 +112064,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -114494,7 +114494,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -114536,7 +114536,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -114876,7 +114876,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -115018,7 +115018,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -115116,7 +115116,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -115130,7 +115130,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -115384,7 +115384,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -115540,7 +115540,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -115596,7 +115596,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -115640,7 +115640,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -115752,7 +115752,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -115992,7 +115992,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -116134,7 +116134,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -116246,7 +116246,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -116444,7 +116444,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -116502,7 +116502,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -117085,7 +117085,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -117127,7 +117127,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -117467,7 +117467,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -117609,7 +117609,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -117707,7 +117707,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -117721,7 +117721,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -117975,7 +117975,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -118131,7 +118131,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -118187,7 +118187,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -118231,7 +118231,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -118343,7 +118343,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -118583,7 +118583,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -118725,7 +118725,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -118837,7 +118837,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -119035,7 +119035,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -119093,7 +119093,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -119676,7 +119676,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -119718,7 +119718,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -120058,7 +120058,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -120200,7 +120200,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -120298,7 +120298,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -120312,7 +120312,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -120566,7 +120566,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -120722,7 +120722,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -120778,7 +120778,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -120822,7 +120822,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -120934,7 +120934,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -121174,7 +121174,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -121316,7 +121316,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -121428,7 +121428,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -121626,7 +121626,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -121684,7 +121684,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -122267,7 +122267,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -122309,7 +122309,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -122649,7 +122649,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -122791,7 +122791,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -122889,7 +122889,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -122903,7 +122903,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -123157,7 +123157,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -123313,7 +123313,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -123369,7 +123369,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -123413,7 +123413,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -123525,7 +123525,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -123765,7 +123765,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -123907,7 +123907,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -124019,7 +124019,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -124217,7 +124217,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -124275,7 +124275,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -124858,7 +124858,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -124900,7 +124900,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -125240,7 +125240,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -125382,7 +125382,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -125480,7 +125480,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -125494,7 +125494,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -125748,7 +125748,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -125904,7 +125904,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -125960,7 +125960,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -126004,7 +126004,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -126116,7 +126116,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -126356,7 +126356,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -126498,7 +126498,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -126610,7 +126610,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -126808,7 +126808,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -126866,7 +126866,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -127449,7 +127449,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -127491,7 +127491,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -127831,7 +127831,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -127973,7 +127973,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -128071,7 +128071,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -128085,7 +128085,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -128339,7 +128339,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -128495,7 +128495,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -128551,7 +128551,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -128595,7 +128595,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -128707,7 +128707,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -128947,7 +128947,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -129089,7 +129089,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -129201,7 +129201,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -129399,7 +129399,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -129457,7 +129457,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -130040,7 +130040,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -130082,7 +130082,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -130422,7 +130422,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -130564,7 +130564,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -130662,7 +130662,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -130676,7 +130676,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -130930,7 +130930,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -131086,7 +131086,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -131142,7 +131142,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -131186,7 +131186,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -131298,7 +131298,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -131538,7 +131538,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -131680,7 +131680,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -131792,7 +131792,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -131990,7 +131990,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -132048,7 +132048,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -132631,7 +132631,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -132673,7 +132673,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -133013,7 +133013,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -133155,7 +133155,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -133253,7 +133253,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -133267,7 +133267,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -133521,7 +133521,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -133677,7 +133677,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -133733,7 +133733,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -133777,7 +133777,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -133889,7 +133889,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -134129,7 +134129,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -134271,7 +134271,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -134383,7 +134383,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -134581,7 +134581,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -134639,7 +134639,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -135222,7 +135222,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -135264,7 +135264,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -135604,7 +135604,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -135746,7 +135746,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -135844,7 +135844,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -135858,7 +135858,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -136112,7 +136112,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -136268,7 +136268,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -136324,7 +136324,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -136368,7 +136368,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -136480,7 +136480,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -136720,7 +136720,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -136862,7 +136862,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -136974,7 +136974,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -137172,7 +137172,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -137230,7 +137230,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -137813,7 +137813,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -137855,7 +137855,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -138195,7 +138195,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -138337,7 +138337,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -138435,7 +138435,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -138449,7 +138449,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -138703,7 +138703,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -138859,7 +138859,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -138915,7 +138915,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -138959,7 +138959,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -139071,7 +139071,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -139311,7 +139311,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -139453,7 +139453,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -139565,7 +139565,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -139763,7 +139763,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -139821,7 +139821,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -140404,7 +140404,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -140446,7 +140446,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -140786,7 +140786,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -140928,7 +140928,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -141026,7 +141026,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -141040,7 +141040,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -141294,7 +141294,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -141450,7 +141450,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -141506,7 +141506,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -141550,7 +141550,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -141662,7 +141662,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -141902,7 +141902,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -142044,7 +142044,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -142156,7 +142156,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -142354,7 +142354,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -142412,7 +142412,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -142995,7 +142995,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -143037,7 +143037,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -143377,7 +143377,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -143519,7 +143519,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -143617,7 +143617,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -143631,7 +143631,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -143885,7 +143885,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -144041,7 +144041,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -144097,7 +144097,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -144141,7 +144141,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -144253,7 +144253,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -144493,7 +144493,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -144635,7 +144635,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -144747,7 +144747,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -144945,7 +144945,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -145003,7 +145003,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -145586,7 +145586,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -145628,7 +145628,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -145968,7 +145968,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -146110,7 +146110,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -146208,7 +146208,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -146222,7 +146222,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -146476,7 +146476,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -146632,7 +146632,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -146688,7 +146688,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -146732,7 +146732,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -146844,7 +146844,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -147084,7 +147084,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -147226,7 +147226,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -147338,7 +147338,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -147536,7 +147536,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -147594,7 +147594,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -148177,7 +148177,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -148219,7 +148219,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -148559,7 +148559,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -148701,7 +148701,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -148799,7 +148799,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -148813,7 +148813,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -149067,7 +149067,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -149223,7 +149223,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -149279,7 +149279,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -149323,7 +149323,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -149435,7 +149435,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -149675,7 +149675,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -149817,7 +149817,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -149929,7 +149929,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -150127,7 +150127,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -150185,7 +150185,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -150768,7 +150768,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -150810,7 +150810,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -151150,7 +151150,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -151292,7 +151292,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -151390,7 +151390,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -151404,7 +151404,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -151658,7 +151658,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -151814,7 +151814,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -151870,7 +151870,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -151914,7 +151914,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -152026,7 +152026,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -152266,7 +152266,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -152408,7 +152408,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -152520,7 +152520,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -152718,7 +152718,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -152776,7 +152776,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -153359,7 +153359,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -153401,7 +153401,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -153741,7 +153741,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -153883,7 +153883,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -153981,7 +153981,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -153995,7 +153995,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -154249,7 +154249,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -154405,7 +154405,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -154461,7 +154461,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -154505,7 +154505,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -154617,7 +154617,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -154857,7 +154857,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -154999,7 +154999,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -155111,7 +155111,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -155309,7 +155309,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -155367,7 +155367,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -155950,7 +155950,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -155992,7 +155992,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -156332,7 +156332,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -156474,7 +156474,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -156572,7 +156572,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -156586,7 +156586,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -156840,7 +156840,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -156996,7 +156996,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -157052,7 +157052,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -157096,7 +157096,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -157208,7 +157208,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -157448,7 +157448,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -157590,7 +157590,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -157702,7 +157702,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -157900,7 +157900,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -157958,7 +157958,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -158541,7 +158541,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -158583,7 +158583,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -158923,7 +158923,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -159065,7 +159065,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -159163,7 +159163,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -159177,7 +159177,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -159431,7 +159431,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -159587,7 +159587,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -159643,7 +159643,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -159687,7 +159687,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -159799,7 +159799,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -160039,7 +160039,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -160181,7 +160181,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -160293,7 +160293,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -160491,7 +160491,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -160549,7 +160549,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -161132,7 +161132,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -161174,7 +161174,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -161514,7 +161514,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -161656,7 +161656,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -161754,7 +161754,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -161768,7 +161768,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -162022,7 +162022,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -162178,7 +162178,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -162234,7 +162234,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -162278,7 +162278,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -162390,7 +162390,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -162630,7 +162630,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -162772,7 +162772,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -162884,7 +162884,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -163082,7 +163082,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -163140,7 +163140,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -163723,7 +163723,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -163765,7 +163765,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -164105,7 +164105,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -164247,7 +164247,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -164345,7 +164345,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -164359,7 +164359,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -164613,7 +164613,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -164769,7 +164769,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -164825,7 +164825,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -164869,7 +164869,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -164981,7 +164981,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -165221,7 +165221,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -165363,7 +165363,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -165475,7 +165475,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -165673,7 +165673,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -165731,7 +165731,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -166314,7 +166314,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -166356,7 +166356,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -166696,7 +166696,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -166838,7 +166838,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -166936,7 +166936,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -166950,7 +166950,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -167204,7 +167204,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -167360,7 +167360,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -167416,7 +167416,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -167460,7 +167460,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -167572,7 +167572,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -167812,7 +167812,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -167954,7 +167954,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -168066,7 +168066,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -168264,7 +168264,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -168322,7 +168322,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
@@ -168905,7 +168905,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -168947,7 +168947,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Van Hecke",
@@ -169287,7 +169287,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 7.0
+            "form": 7.8
           },
           {
             "name": "Gro\u00df",
@@ -169429,7 +169429,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.3
+            "form": 4.0
           },
           {
             "name": "Muharemovi\u0107",
@@ -169527,7 +169527,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.7
+            "form": 3.2
           },
           {
             "name": "Barry",
@@ -169541,7 +169541,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Haaland",
@@ -169795,7 +169795,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -169951,7 +169951,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 5.7
+            "form": 3.6
           },
           {
             "name": "Haaland",
@@ -170007,7 +170007,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -170051,7 +170051,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 4.7
+            "form": 4.4
           },
           {
             "name": "Robertson",
@@ -170163,7 +170163,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Evanilson",
@@ -170403,7 +170403,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Leno",
@@ -170545,7 +170545,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.8
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -170657,7 +170657,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Kusi-Asare",
@@ -170855,7 +170855,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.7
+            "form": 2.4
           },
           {
             "name": "Thomas",
@@ -170913,7 +170913,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.3
+            "form": 1.2
           },
           {
             "name": "Hall",
