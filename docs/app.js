@@ -23,6 +23,8 @@ let lineupsScope = 'all';          // 'all' or 'xi'
 let lineupsSortMode = 'gw_net';    // 'gw_net', 'rank', 'bench_pts', 'alpha'
 let lineupsSearchQuery = '';
 let lineupsSelectedOnly = false;
+let lineupsPanelCollapsed = true;  // Whole Gameweek Lineups panel collapsed by default
+let expandedLineupManagers = new Set(); // Individual manager cards expanded in Cards view
 let matchupsLayout = 'pitch';      // 'pitch' or 'tiers'
 let matchupsHorizon = 1;           // 1, 3, or 5
 let matchupsScope = 'all';         // 'all' or 'xi'
@@ -66,6 +68,8 @@ let elSelectionBar, elSelectedMgrName, elSelectedTeamName, elBtnClearSelection;
 let elTotalsTableBody, elTotalsTableHeadRow, elInputTotalsSearch, elBtnResetTotalsSort;
 let elTransfersCardsContainer, elTransfersTotalMoves, elTransfersTotalHits, elTransfersBestMove, elTransfersSubtitle;
 let elBtnToggleAllTx, elLblToggleAllTx, elIconToggleAllTx;
+let elPanelLineups, elLineupsHeaderToggle, elBtnToggleLineupsPanel, elLblToggleLineupsPanel;
+let elLineupsExpandAllWrap, elBtnToggleAllLineups, elLblToggleAllLineups, elIconToggleAllLineups;
 let elLineupsGwBadge, elLineupsPanelSubtitle, elLineupsJumpCurrentWrap, elBtnLineupsCurrentGw, elLblLineupsCurrentGw;
 let elLineupsLayoutGroup, elLineupsScopeGroup, elSelectLineupsSort, elInputLineupsSearch;
 let elBtnLineupsSelectedOnly, elLblLineupsSelectedBtn, elLineupsCardsGrid, elLineupsPitchList;
@@ -119,6 +123,15 @@ function cacheDomElements() {
   elBtnToggleAllTx = document.getElementById('btn-toggle-all-transfers');
   elLblToggleAllTx = document.getElementById('lbl-toggle-all-tx');
   elIconToggleAllTx = document.getElementById('icon-toggle-all-tx');
+
+  elPanelLineups = document.getElementById('panel-lineups');
+  elLineupsHeaderToggle = document.getElementById('lineups-header-toggle');
+  elBtnToggleLineupsPanel = document.getElementById('btn-toggle-lineups-panel');
+  elLblToggleLineupsPanel = document.getElementById('lbl-toggle-lineups-panel');
+  elLineupsExpandAllWrap = document.getElementById('lineups-expand-all-wrap');
+  elBtnToggleAllLineups = document.getElementById('btn-toggle-all-lineups');
+  elLblToggleAllLineups = document.getElementById('lbl-toggle-all-lineups');
+  elIconToggleAllLineups = document.getElementById('icon-toggle-all-lineups');
 
   elLineupsGwBadge = document.getElementById('lineups-gw-badge');
   elLineupsPanelSubtitle = document.getElementById('lineups-panel-subtitle');
@@ -268,6 +281,45 @@ function bindEventListeners() {
       accordions.forEach(acc => {
         acc.classList.toggle('expanded', allTransfersExpanded);
       });
+    });
+  }
+
+  // Gameweek Lineups Panel Collapse / Expand Toggle
+  function toggleLineupsPanel() {
+    lineupsPanelCollapsed = !lineupsPanelCollapsed;
+    renderGameweekLineups();
+  }
+
+  if (elBtnToggleLineupsPanel) {
+    elBtnToggleLineupsPanel.addEventListener('click', toggleLineupsPanel);
+  }
+
+  if (elLineupsHeaderToggle) {
+    elLineupsHeaderToggle.addEventListener('click', toggleLineupsPanel);
+    elLineupsHeaderToggle.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleLineupsPanel();
+      }
+    });
+  }
+
+  if (elBtnToggleAllLineups) {
+    elBtnToggleAllLineups.addEventListener('click', () => {
+      const cards = elLineupsCardsGrid ? Array.from(elLineupsCardsGrid.querySelectorAll('.lu-manager-card')) : [];
+      if (cards.length === 0) return;
+      const allOpen = cards.every(c => c.classList.contains('is-expanded'));
+      if (allOpen) {
+        expandedLineupManagers.clear();
+        cards.forEach(c => c.classList.remove('is-expanded'));
+      } else {
+        cards.forEach(c => {
+          const mgr = c.dataset.manager;
+          if (mgr) expandedLineupManagers.add(mgr);
+          c.classList.add('is-expanded');
+        });
+      }
+      updateAllLineupsToggleBtn();
     });
   }
 
@@ -1753,6 +1805,31 @@ function renderTransfers() {
   }
 }
 
+function updateLineupsPanelCollapseUI(managerCount) {
+  if (elPanelLineups) {
+    elPanelLineups.classList.toggle('is-collapsed', lineupsPanelCollapsed);
+  }
+  const expandedStr = lineupsPanelCollapsed ? 'false' : 'true';
+  if (elBtnToggleLineupsPanel) elBtnToggleLineupsPanel.setAttribute('aria-expanded', expandedStr);
+  if (elLineupsHeaderToggle) elLineupsHeaderToggle.setAttribute('aria-expanded', expandedStr);
+  if (elLblToggleLineupsPanel) {
+    if (lineupsPanelCollapsed) {
+      const countSuffix = typeof managerCount === 'number' && managerCount > 0 ? ` (${managerCount})` : '';
+      elLblToggleLineupsPanel.textContent = `Show Lineups${countSuffix}`;
+    } else {
+      elLblToggleLineupsPanel.textContent = 'Hide Lineups';
+    }
+  }
+}
+
+function updateAllLineupsToggleBtn() {
+  if (!elLblToggleAllLineups || !elIconToggleAllLineups) return;
+  const cards = elLineupsCardsGrid ? Array.from(elLineupsCardsGrid.querySelectorAll('.lu-manager-card')) : [];
+  const allOpen = cards.length > 0 && cards.every(c => c.classList.contains('is-expanded'));
+  elLblToggleAllLineups.textContent = allOpen ? 'Collapse All' : 'Expand All Teams';
+  elIconToggleAllLineups.className = allOpen ? 'fa-solid fa-angles-up' : 'fa-solid fa-angles-down';
+}
+
 /**
  * --------------------------------------------------------------------------
  * PANEL 2B: GAMEWEEK LINEUPS (EVERY MANAGER'S STARTING XI & BENCH)
@@ -1767,6 +1844,7 @@ function renderGameweekLineups() {
   const isPitchLayout = lineupsLayout === 'pitch';
   if (elLineupsCardsGrid) elLineupsCardsGrid.classList.toggle('hidden', isPitchLayout);
   if (elLineupsPitchList) elLineupsPitchList.classList.toggle('hidden', !isPitchLayout);
+  if (elLineupsExpandAllWrap) elLineupsExpandAllWrap.classList.toggle('hidden', isPitchLayout);
 
   const isCurrentGw = currentGW === latestGW;
   const isUnplayedGw = currentGW > latestGW;
@@ -1828,14 +1906,22 @@ function renderGameweekLineups() {
   });
 
   const managerKeys = Object.keys(gwData.lineups);
+  updateLineupsPanelCollapseUI(managerKeys.length);
   const gwDateLabel = formatGwWithDate(currentGW);
   const scopeLabel = lineupsScope === 'xi' ? 'Starting XI' : 'Starting XI & Bench';
   if (elLineupsPanelSubtitle) {
-    if (isUnplayedGw) {
+    if (lineupsPanelCollapsed) {
+      elLineupsPanelSubtitle.textContent = `${gwDateLabel} · ${managerKeys.length} teams · Click to expand lineups`;
+    } else if (isUnplayedGw) {
       elLineupsPanelSubtitle.textContent = `${gwDateLabel} · Projected squads from GW ${latestGW} · ${scopeLabel}`;
     } else {
-      elLineupsPanelSubtitle.textContent = `${gwDateLabel} · ${managerKeys.length} managers · ${scopeLabel} with GW points · Click a manager to cross-filter`;
+      elLineupsPanelSubtitle.textContent = `${gwDateLabel} · ${managerKeys.length} managers · Click any team card to expand XI & Bench`;
     }
+  }
+
+  // Skip building 11 full lineup cards/pitches while the panel is collapsed
+  if (lineupsPanelCollapsed) {
+    return;
   }
 
   function getLineupPtsClass(pts) {
@@ -2093,7 +2179,10 @@ function renderGameweekLineups() {
       const card = document.createElement('article');
       const isSelected = selectedManager === row.manager;
       const isGwLeader = maxGwNet !== null && maxGwNet > 0 && row.gwNetPoints === maxGwNet;
-      card.className = `lu-manager-card${isSelected ? ' selected-row' : ''}${isGwLeader ? ' is-gw-leader' : ''}`;
+      const hasPlayerMatch = Boolean(lineupsSearchQuery) && [...row.orderedStarters, ...row.bench].some(isPlayerSearchHit);
+      const isExpanded = expandedLineupManagers.has(row.manager) || isSelected || hasPlayerMatch || (lineupsSelectedOnly && filteredRows.length === 1);
+      card.dataset.manager = row.manager;
+      card.className = `lu-manager-card${isSelected ? ' selected-row' : ''}${isGwLeader ? ' is-gw-leader' : ''}${isExpanded ? ' is-expanded' : ''}`;
 
       const chipHtml = formatChipBadgeHtml(row.chipRaw);
       const scoreText = isUnplayedGw ? '—' : `${row.gwNetPoints}`;
@@ -2117,7 +2206,7 @@ function renderGameweekLineups() {
         : '';
 
       card.innerHTML = `
-        <div class="lu-card-header" title="Click to highlight ${escapeHtmlAttr(row.manager)} across dashboard">
+        <div class="lu-card-header" title="Click to expand or collapse ${escapeHtmlAttr(row.manager)}'s lineup">
           <div class="lu-card-mgr-left">
             <div class="lu-card-mgr-top">
               <span class="mgr-color-dot" style="background-color: ${row.color};"></span>
@@ -2134,9 +2223,13 @@ function renderGameweekLineups() {
               ${!isUnplayedGw ? '<span class="lu-score-unit">pts</span>' : ''}
               ${hitsHtml}
             </div>
+            <button type="button" class="lu-card-filter-btn" title="Cross-filter dashboard on ${escapeHtmlAttr(row.manager)}">
+              <i class="fa-solid fa-crosshairs"></i>
+            </button>
+            <i class="fa-solid fa-chevron-down lu-card-chevron" aria-hidden="true"></i>
           </div>
         </div>
-        <div class="lu-card-meta">
+        <div class="lu-card-meta" title="Click to expand or collapse lineup">
           <span class="sm-pitch-formation">${row.formation}</span>
           <span class="lu-meta-item">XI: <strong>${isUnplayedGw ? '—' : row.starterPts}</strong></span>
           <span class="lu-meta-dot">·</span>
@@ -2151,15 +2244,34 @@ function renderGameweekLineups() {
         </div>
       `;
 
-      const headerEl = card.querySelector('.lu-card-header');
-      if (headerEl) {
-        headerEl.addEventListener('click', () => {
+      const toggleCardExpand = () => {
+        const nowOpen = card.classList.toggle('is-expanded');
+        if (nowOpen) expandedLineupManagers.add(row.manager);
+        else expandedLineupManagers.delete(row.manager);
+        updateAllLineupsToggleBtn();
+      };
+
+      const filterBtn = card.querySelector('.lu-card-filter-btn');
+      if (filterBtn) {
+        filterBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
           selectManager(row.manager);
         });
       }
 
+      const headerEl = card.querySelector('.lu-card-header');
+      if (headerEl) {
+        headerEl.addEventListener('click', toggleCardExpand);
+      }
+
+      const metaEl = card.querySelector('.lu-card-meta');
+      if (metaEl) {
+        metaEl.addEventListener('click', toggleCardExpand);
+      }
+
       elLineupsCardsGrid.appendChild(card);
     });
+    updateAllLineupsToggleBtn();
   }
 
   // ---- RENDER MODE B: HORIZONTAL PITCH VIEW (WITH GW POINTS) ----

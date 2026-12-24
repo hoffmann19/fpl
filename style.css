@@ -2548,7 +2548,75 @@ html, body {
    ========================================================================== */
 
 .panel-lineups {
-  min-height: 220px;
+  min-height: 0;
+}
+
+.panel-lineups.is-collapsed .lineups-panel-header {
+  border-bottom: none;
+}
+
+.panel-lineups.is-collapsed .lineups-panel-body,
+.panel-lineups.is-collapsed .lineups-collapsible-content {
+  display: none;
+}
+
+.lineups-header-toggle {
+  cursor: pointer;
+  user-select: none;
+}
+
+.lineups-header-toggle:hover .panel-title {
+  color: var(--accent-mint);
+}
+
+.lineups-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-panel-collapse {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(0, 255, 135, 0.1);
+  border: 1px solid rgba(0, 255, 135, 0.36);
+  color: var(--accent-mint);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn-panel-collapse:hover {
+  background: rgba(0, 255, 135, 0.2);
+  border-color: var(--accent-mint);
+  color: #ffffff;
+}
+
+.btn-panel-collapse i {
+  font-size: 0.7rem;
+  transition: transform 0.2s ease;
+}
+
+.panel-lineups:not(.is-collapsed) .btn-panel-collapse {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.32);
+  color: var(--text-secondary);
+}
+
+.panel-lineups:not(.is-collapsed) .btn-panel-collapse:hover {
+  background: rgba(148, 163, 184, 0.22);
+  color: #ffffff;
+}
+
+.panel-lineups:not(.is-collapsed) .btn-panel-collapse i {
+  transform: rotate(180deg);
 }
 
 .panel-lineups .search-input {
@@ -2621,6 +2689,7 @@ html, body {
 .lineups-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  align-items: start;
   gap: 12px;
   padding: 12px;
 }
@@ -2738,6 +2807,57 @@ html, body {
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
+}
+
+.lu-card-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lu-card-filter-btn:hover,
+.lu-manager-card.selected-row .lu-card-filter-btn {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: var(--accent-blue);
+}
+
+.lu-card-chevron {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  margin-left: 2px;
+  transition: transform 0.18s ease, color 0.15s ease;
+}
+
+.lu-manager-card:hover .lu-card-chevron {
+  color: var(--text-primary);
+}
+
+.lu-manager-card.is-expanded .lu-card-chevron {
+  transform: rotate(180deg);
+  color: var(--accent-mint);
+}
+
+.lu-manager-card:not(.is-expanded) .lu-card-body {
+  display: none;
+}
+
+.lu-manager-card:not(.is-expanded) .lu-card-meta {
+  border-bottom: none;
+  cursor: pointer;
+}
+
+.lu-manager-card.is-expanded .lu-card-meta {
+  cursor: pointer;
 }
 
 .lu-gw-score-pill {
