@@ -1,6 +1,6 @@
 {
   "season": "2026/27",
-  "last_updated": "2026-12-30T03:43:24Z",
+  "last_updated": "2026-12-30T07:01:03Z",
   "current_gw": 18,
   "current_gw_finished": false,
   "current_gw_data_checked": false,
@@ -66,7 +66,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 7,
-      "selected_by_percent": 42.6,
+      "selected_by_percent": 42.7,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -5220,7 +5220,7 @@
       "goals_scored": 6,
       "assists": 5,
       "clean_sheets": 8,
-      "selected_by_percent": 20.5,
+      "selected_by_percent": 20.4,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -9198,9 +9198,9 @@
       "full_name": "Jaouen Hadjam",
       "team": "BHA",
       "position": "DEF",
-      "total_points": 18,
-      "points_per_game": 2.2,
-      "form": 1.5,
+      "total_points": 16,
+      "points_per_game": 2.0,
+      "form": 1.2,
       "cost": 4.5,
       "minutes": 205,
       "goals_scored": 1,
@@ -9227,7 +9227,7 @@
         "15": 1,
         "16": 0,
         "17": 1,
-        "18": 6
+        "18": 4
       },
       "gw_minutes": {
         "2": 0,
@@ -32321,7 +32321,7 @@
       "goals_scored": 1,
       "assists": 2,
       "clean_sheets": 4,
-      "selected_by_percent": 18.8,
+      "selected_by_percent": 18.7,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -36996,9 +36996,9 @@
       "full_name": "Mathys Tel",
       "team": "TOT",
       "position": "MID",
-      "total_points": 32,
-      "points_per_game": 2.7,
-      "form": 1.3,
+      "total_points": 33,
+      "points_per_game": 2.8,
+      "form": 1.5,
       "cost": 5.6,
       "minutes": 653,
       "goals_scored": 1,
@@ -37026,7 +37026,7 @@
         "15": 1,
         "16": 1,
         "17": 1,
-        "18": 5
+        "18": 6
       },
       "gw_minutes": {
         "1": 90,
