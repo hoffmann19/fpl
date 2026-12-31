@@ -1,6 +1,6 @@
 {
   "season": "2026/27",
-  "last_updated": "2026-12-31T03:52:03Z",
+  "last_updated": "2026-12-31T07:06:12Z",
   "current_gw": 18,
   "current_gw_finished": false,
   "current_gw_data_checked": false,
@@ -479,7 +479,7 @@
       "goals_scored": 1,
       "assists": 3,
       "clean_sheets": 6,
-      "selected_by_percent": 33.0,
+      "selected_by_percent": 32.9,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -943,9 +943,9 @@
       "full_name": "Noni Madueke",
       "team": "ARS",
       "position": "MID",
-      "total_points": 49,
-      "points_per_game": 3.3,
-      "form": 2.8,
+      "total_points": 48,
+      "points_per_game": 3.2,
+      "form": 2.7,
       "cost": 6.2,
       "minutes": 998,
       "goals_scored": 2,
@@ -973,7 +973,7 @@
         "15": 2,
         "16": 2,
         "17": 1,
-        "18": 7
+        "18": 6
       },
       "gw_minutes": {
         "1": 22,
@@ -1482,7 +1482,7 @@
       "goals_scored": 7,
       "assists": 2,
       "clean_sheets": 6,
-      "selected_by_percent": 8.9,
+      "selected_by_percent": 9.0,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -2957,7 +2957,7 @@
       "goals_scored": 3,
       "assists": 9,
       "clean_sheets": 4,
-      "selected_by_percent": 12.5,
+      "selected_by_percent": 12.6,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -3252,7 +3252,7 @@
       "goals_scored": 10,
       "assists": 2,
       "clean_sheets": 6,
-      "selected_by_percent": 29.7,
+      "selected_by_percent": 29.6,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -4099,7 +4099,7 @@
       "goals_scored": 1,
       "assists": 2,
       "clean_sheets": 5,
-      "selected_by_percent": 12.9,
+      "selected_by_percent": 12.7,
       "status": "d",
       "chance_of_playing": 75,
       "news": "Head injury - 75% chance of playing",
@@ -4571,7 +4571,7 @@
       "goals_scored": 6,
       "assists": 1,
       "clean_sheets": 5,
-      "selected_by_percent": 25.9,
+      "selected_by_percent": 25.7,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -5220,7 +5220,7 @@
       "goals_scored": 6,
       "assists": 5,
       "clean_sheets": 9,
-      "selected_by_percent": 19.1,
+      "selected_by_percent": 19.0,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -5867,7 +5867,7 @@
       "goals_scored": 5,
       "assists": 1,
       "clean_sheets": 7,
-      "selected_by_percent": 4.9,
+      "selected_by_percent": 4.8,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -5926,7 +5926,7 @@
       "goals_scored": 2,
       "assists": 0,
       "clean_sheets": 6,
-      "selected_by_percent": 8.5,
+      "selected_by_percent": 8.6,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -8793,7 +8793,7 @@
       "goals_scored": 6,
       "assists": 5,
       "clean_sheets": 8,
-      "selected_by_percent": 5.6,
+      "selected_by_percent": 5.7,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -10427,7 +10427,7 @@
       "goals_scored": 4,
       "assists": 6,
       "clean_sheets": 4,
-      "selected_by_percent": 16.6,
+      "selected_by_percent": 16.5,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -10486,7 +10486,7 @@
       "goals_scored": 3,
       "assists": 6,
       "clean_sheets": 4,
-      "selected_by_percent": 5.8,
+      "selected_by_percent": 5.7,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -10899,7 +10899,7 @@
       "goals_scored": 9,
       "assists": 3,
       "clean_sheets": 2,
-      "selected_by_percent": 37.2,
+      "selected_by_percent": 37.4,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -12034,7 +12034,7 @@
       "goals_scored": 0,
       "assists": 2,
       "clean_sheets": 1,
-      "selected_by_percent": 6.0,
+      "selected_by_percent": 6.1,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -17684,9 +17684,9 @@
       "full_name": "Antonee Robinson",
       "team": "FUL",
       "position": "DEF",
-      "total_points": 40,
-      "points_per_game": 2.5,
-      "form": 1.0,
+      "total_points": 42,
+      "points_per_game": 2.6,
+      "form": 1.3,
       "cost": 4.3,
       "minutes": 1247,
       "goals_scored": 0,
@@ -17714,7 +17714,7 @@
         "15": 1,
         "16": -3,
         "17": 0,
-        "18": 0
+        "18": 2
       },
       "gw_minutes": {
         "1": 81,
@@ -22117,7 +22117,7 @@
       "goals_scored": 3,
       "assists": 2,
       "clean_sheets": 1,
-      "selected_by_percent": 4.7,
+      "selected_by_percent": 4.6,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -24294,7 +24294,7 @@
       "goals_scored": 0,
       "assists": 2,
       "clean_sheets": 8,
-      "selected_by_percent": 17.1,
+      "selected_by_percent": 17.2,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -26136,7 +26136,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 5,
-      "selected_by_percent": 1.5,
+      "selected_by_percent": 1.6,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -26608,7 +26608,7 @@
       "goals_scored": 4,
       "assists": 10,
       "clean_sheets": 6,
-      "selected_by_percent": 36.0,
+      "selected_by_percent": 36.1,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -26667,7 +26667,7 @@
       "goals_scored": 3,
       "assists": 3,
       "clean_sheets": 5,
-      "selected_by_percent": 5.3,
+      "selected_by_percent": 5.2,
       "status": "d",
       "chance_of_playing": 75,
       "news": "Unspecified injury - 75% chance of playing",
@@ -26844,7 +26844,7 @@
       "goals_scored": 1,
       "assists": 0,
       "clean_sheets": 0,
-      "selected_by_percent": 0.0,
+      "selected_by_percent": 0.1,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -28819,7 +28819,7 @@
       "goals_scored": 5,
       "assists": 2,
       "clean_sheets": 4,
-      "selected_by_percent": 16.5,
+      "selected_by_percent": 16.4,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -29350,7 +29350,7 @@
       "goals_scored": 16,
       "assists": 1,
       "clean_sheets": 5,
-      "selected_by_percent": 79.2,
+      "selected_by_percent": 79.1,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -30390,9 +30390,9 @@
       "full_name": "Harry Maguire",
       "team": "MUN",
       "position": "DEF",
-      "total_points": 38,
-      "points_per_game": 2.2,
-      "form": 3.3,
+      "total_points": 40,
+      "points_per_game": 2.4,
+      "form": 3.7,
       "cost": 4.5,
       "minutes": 1449,
       "goals_scored": 0,
@@ -30420,7 +30420,7 @@
         "15": 1,
         "16": 4,
         "17": 5,
-        "18": 8
+        "18": 10
       },
       "gw_minutes": {
         "1": 90,
@@ -30626,9 +30626,9 @@
       "full_name": "Noussair Mazraoui",
       "team": "MUN",
       "position": "DEF",
-      "total_points": 26,
-      "points_per_game": 2.6,
-      "form": 2.8,
+      "total_points": 24,
+      "points_per_game": 2.4,
+      "form": 2.5,
       "cost": 4.3,
       "minutes": 526,
       "goals_scored": 0,
@@ -30656,7 +30656,7 @@
         "15": 0,
         "16": 0,
         "17": 8,
-        "18": 8
+        "18": 6
       },
       "gw_minutes": {
         "1": 79,
@@ -30685,9 +30685,9 @@
       "full_name": "Luke Shaw",
       "team": "MUN",
       "position": "DEF",
-      "total_points": 33,
-      "points_per_game": 2.8,
-      "form": 3.5,
+      "total_points": 35,
+      "points_per_game": 2.9,
+      "form": 3.8,
       "cost": 4.2,
       "minutes": 965,
       "goals_scored": 1,
@@ -30715,7 +30715,7 @@
         "15": 1,
         "16": 1,
         "17": 6,
-        "18": 5
+        "18": 7
       },
       "gw_minutes": {
         "1": 90,
@@ -30862,9 +30862,9 @@
       "full_name": "Bruno Borges Fernandes",
       "team": "MUN",
       "position": "MID",
-      "total_points": 102,
-      "points_per_game": 6.0,
-      "form": 8.5,
+      "total_points": 100,
+      "points_per_game": 5.9,
+      "form": 8.2,
       "cost": 11.8,
       "minutes": 1530,
       "goals_scored": 8,
@@ -30892,7 +30892,7 @@
         "15": 3,
         "16": 15,
         "17": 6,
-        "18": 10
+        "18": 8
       },
       "gw_minutes": {
         "1": 90,
@@ -30929,7 +30929,7 @@
       "goals_scored": 5,
       "assists": 3,
       "clean_sheets": 2,
-      "selected_by_percent": 10.5,
+      "selected_by_percent": 10.4,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -31047,7 +31047,7 @@
       "goals_scored": 2,
       "assists": 3,
       "clean_sheets": 3,
-      "selected_by_percent": 3.0,
+      "selected_by_percent": 3.1,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -35672,7 +35672,7 @@
       "goals_scored": 2,
       "assists": 0,
       "clean_sheets": 7,
-      "selected_by_percent": 19.1,
+      "selected_by_percent": 19.0,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -36911,7 +36911,7 @@
       "goals_scored": 1,
       "assists": 4,
       "clean_sheets": 6,
-      "selected_by_percent": 1.0,
+      "selected_by_percent": 0.9,
       "status": "d",
       "chance_of_playing": 75,
       "news": "Knee injury - 75% chance of playing",
@@ -38454,7 +38454,7 @@
       "goals_scored": 1,
       "assists": 4,
       "clean_sheets": 6,
-      "selected_by_percent": 3.7,
+      "selected_by_percent": 3.8,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -38749,7 +38749,7 @@
       "goals_scored": 1,
       "assists": 2,
       "clean_sheets": 5,
-      "selected_by_percent": 3.4,
+      "selected_by_percent": 3.5,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -40585,7 +40585,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "B.Fernandes",
@@ -40599,7 +40599,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Foden",
@@ -40797,7 +40797,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "\u00d8degaard",
@@ -40995,7 +40995,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Mosquera",
@@ -41023,7 +41023,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Szoboszlai",
@@ -41249,7 +41249,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Rogers",
@@ -41447,7 +41447,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Saka",
@@ -41843,7 +41843,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.3
+            "form": 3.7
           },
           {
             "name": "Gabriel",
@@ -41899,7 +41899,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Tzolis",
@@ -42097,7 +42097,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Semenyo",
@@ -42507,7 +42507,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Rice",
@@ -45066,7 +45066,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "B.Fernandes",
@@ -45080,7 +45080,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Foden",
@@ -45278,7 +45278,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "\u00d8degaard",
@@ -45476,7 +45476,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Mosquera",
@@ -45518,7 +45518,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Szoboszlai",
@@ -45744,7 +45744,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Ndiaye",
@@ -45928,7 +45928,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Saka",
@@ -46324,7 +46324,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.3
+            "form": 3.7
           },
           {
             "name": "Gabriel",
@@ -46380,7 +46380,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Tzolis",
@@ -46592,7 +46592,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Semenyo",
@@ -46988,7 +46988,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Rice",
@@ -49674,13 +49674,13 @@
               "out_pos": "MID",
               "out_cost": 12.0,
               "out_points": 2,
-              "out_season_points": 102,
-              "out_points_since": 77,
-              "out_ppg": 4.8,
-              "out_ppg_since": 4.8,
-              "out_season_ppg": 6.0,
+              "out_season_points": 100,
+              "out_points_since": 75,
+              "out_ppg": 4.7,
+              "out_ppg_since": 4.7,
+              "out_season_ppg": 5.9,
               "net_points": 9,
-              "net_points_since": -36,
+              "net_points_since": -34,
               "transfer_gw": 3,
               "time": "2026-09-01T17:20:03.643678Z"
             },
@@ -50488,7 +50488,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "B.Fernandes",
@@ -50502,7 +50502,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Foden",
@@ -50686,7 +50686,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "Calafiori",
@@ -50912,7 +50912,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           },
           {
             "name": "B.Fernandes",
@@ -50926,7 +50926,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Szoboszlai",
@@ -51166,7 +51166,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "M.Sangar\u00e9",
@@ -51732,7 +51732,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.3
+            "form": 3.7
           },
           {
             "name": "Gabriel",
@@ -51802,7 +51802,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Tzolis",
@@ -52014,7 +52014,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Semenyo",
@@ -52410,7 +52410,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Rice",
@@ -54808,13 +54808,13 @@
               "out_pos": "MID",
               "out_cost": 12.0,
               "out_points": 2,
-              "out_season_points": 102,
-              "out_points_since": 75,
-              "out_ppg": 5.0,
-              "out_ppg_since": 5.0,
-              "out_season_ppg": 6.0,
+              "out_season_points": 100,
+              "out_points_since": 73,
+              "out_ppg": 4.9,
+              "out_ppg_since": 4.9,
+              "out_season_ppg": 5.9,
               "net_points": 0,
-              "net_points_since": -26,
+              "net_points_since": -24,
               "transfer_gw": 4,
               "time": "2026-09-12T10:44:32.467127Z"
             },
@@ -54954,11 +54954,11 @@
               "in_pos": "MID",
               "in_cost": 12.0,
               "in_points": 2,
-              "in_season_points": 102,
-              "in_points_since": 75,
-              "in_ppg": 5.0,
-              "in_ppg_since": 5.0,
-              "in_season_ppg": 6.0,
+              "in_season_points": 100,
+              "in_points_since": 73,
+              "in_ppg": 4.9,
+              "in_ppg_since": 4.9,
+              "in_season_ppg": 5.9,
               "out_name": "Wirtz",
               "out_club": "LIV",
               "out_pos": "MID",
@@ -54970,7 +54970,7 @@
               "out_ppg_since": 6.4,
               "out_season_ppg": 5.8,
               "net_points": -1,
-              "net_points_since": -21,
+              "net_points_since": -23,
               "transfer_gw": 4,
               "time": "2026-09-12T01:45:01.294059Z"
             },
@@ -54990,13 +54990,13 @@
               "out_pos": "DEF",
               "out_cost": 4.4,
               "out_points": 0,
-              "out_season_points": 33,
-              "out_points_since": 26,
-              "out_ppg": 1.7,
-              "out_ppg_since": 1.7,
-              "out_season_ppg": 2.8,
+              "out_season_points": 35,
+              "out_points_since": 28,
+              "out_ppg": 1.9,
+              "out_ppg_since": 1.9,
+              "out_season_ppg": 2.9,
               "net_points": 2,
-              "net_points_since": 22,
+              "net_points_since": 20,
               "transfer_gw": 4,
               "time": "2026-09-12T01:45:01.293843Z"
             },
@@ -55310,11 +55310,11 @@
               "in_pos": "MID",
               "in_cost": 0.0,
               "in_points": 2,
-              "in_season_points": 102,
-              "in_points_since": 75,
-              "in_ppg": 5.0,
-              "in_ppg_since": 5.0,
-              "in_season_ppg": 6.0,
+              "in_season_points": 100,
+              "in_points_since": 73,
+              "in_ppg": 4.9,
+              "in_ppg_since": 4.9,
+              "in_season_ppg": 5.9,
               "out_name": "Gakpo",
               "out_club": "LIV",
               "out_pos": "MID",
@@ -55326,7 +55326,7 @@
               "out_ppg_since": 2.0,
               "out_season_ppg": 5.8,
               "net_points": 2,
-              "net_points_since": 45,
+              "net_points_since": 43,
               "transfer_gw": 4,
               "time": null
             },
@@ -55588,13 +55588,13 @@
               "out_pos": "MID",
               "out_cost": 12.0,
               "out_points": 2,
-              "out_season_points": 102,
-              "out_points_since": 75,
-              "out_ppg": 5.0,
-              "out_ppg_since": 5.0,
-              "out_season_ppg": 6.0,
+              "out_season_points": 100,
+              "out_points_since": 73,
+              "out_ppg": 4.9,
+              "out_ppg_since": 4.9,
+              "out_season_ppg": 5.9,
               "net_points": 3,
-              "net_points_since": -21,
+              "net_points_since": -19,
               "transfer_gw": 4,
               "time": "2026-09-11T03:51:01.506092Z"
             },
@@ -55614,13 +55614,13 @@
               "out_pos": "DEF",
               "out_cost": 4.4,
               "out_points": 0,
-              "out_season_points": 33,
-              "out_points_since": 26,
-              "out_ppg": 1.7,
-              "out_ppg_since": 1.7,
-              "out_season_ppg": 2.8,
+              "out_season_points": 35,
+              "out_points_since": 28,
+              "out_ppg": 1.9,
+              "out_ppg_since": 1.9,
+              "out_season_ppg": 2.9,
               "net_points": 6,
-              "net_points_since": 33,
+              "net_points_since": 31,
               "transfer_gw": 4,
               "time": "2026-09-11T03:51:01.505810Z"
             },
@@ -55720,13 +55720,13 @@
               "out_pos": "MID",
               "out_cost": 12.0,
               "out_points": 2,
-              "out_season_points": 102,
-              "out_points_since": 75,
-              "out_ppg": 5.0,
-              "out_ppg_since": 5.0,
-              "out_season_ppg": 6.0,
+              "out_season_points": 100,
+              "out_points_since": 73,
+              "out_ppg": 4.9,
+              "out_ppg_since": 4.9,
+              "out_season_ppg": 5.9,
               "net_points": 3,
-              "net_points_since": -21,
+              "net_points_since": -19,
               "transfer_gw": 4,
               "time": "2026-09-11T23:17:42.787398Z"
             }
@@ -56466,7 +56466,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           }
         ],
         "Arsene Wenger": [
@@ -56990,7 +56990,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "M.Sangar\u00e9",
@@ -57174,7 +57174,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Saka",
@@ -57570,7 +57570,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.3
+            "form": 3.7
           },
           {
             "name": "Calafiori",
@@ -57626,7 +57626,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Tzolis",
@@ -57824,7 +57824,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Rogers",
@@ -58234,7 +58234,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Rice",
@@ -60855,13 +60855,13 @@
               "out_pos": "MID",
               "out_cost": 12.0,
               "out_points": 2,
-              "out_season_points": 102,
-              "out_points_since": 73,
-              "out_ppg": 5.2,
-              "out_ppg_since": 5.2,
-              "out_season_ppg": 6.0,
+              "out_season_points": 100,
+              "out_points_since": 71,
+              "out_ppg": 5.1,
+              "out_ppg_since": 5.1,
+              "out_season_ppg": 5.9,
               "net_points": 0,
-              "net_points_since": -3,
+              "net_points_since": -1,
               "transfer_gw": 5,
               "time": "2026-09-17T22:37:13.477286Z"
             },
@@ -60964,13 +60964,13 @@
               "out_pos": "DEF",
               "out_cost": 4.4,
               "out_points": 2,
-              "out_season_points": 33,
-              "out_points_since": 26,
-              "out_ppg": 1.9,
-              "out_ppg_since": 1.9,
-              "out_season_ppg": 2.8,
+              "out_season_points": 35,
+              "out_points_since": 28,
+              "out_ppg": 2.0,
+              "out_ppg_since": 2.0,
+              "out_season_ppg": 2.9,
               "net_points": 2,
-              "net_points_since": 12,
+              "net_points_since": 10,
               "transfer_gw": 5,
               "time": "2026-09-18T14:06:29.269544Z"
             },
@@ -62026,7 +62026,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Szoboszlai",
@@ -62152,7 +62152,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           }
         ],
         "Ted Gansmann": [
@@ -62252,7 +62252,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "M.Sangar\u00e9",
@@ -62818,7 +62818,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.3
+            "form": 3.7
           },
           {
             "name": "Calafiori",
@@ -62902,7 +62902,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Tzolis",
@@ -63072,7 +63072,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Rogers",
@@ -63510,7 +63510,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Rice",
@@ -65963,13 +65963,13 @@
               "out_pos": "MID",
               "out_cost": 11.9,
               "out_points": 1,
-              "out_season_points": 102,
-              "out_points_since": 71,
-              "out_ppg": 5.5,
-              "out_ppg_since": 5.5,
-              "out_season_ppg": 6.0,
+              "out_season_points": 100,
+              "out_points_since": 69,
+              "out_ppg": 5.3,
+              "out_ppg_since": 5.3,
+              "out_season_ppg": 5.9,
               "net_points": 1,
-              "net_points_since": -66,
+              "net_points_since": -64,
               "transfer_gw": 6,
               "time": "2026-10-10T00:55:16.208690Z"
             },
@@ -66879,7 +66879,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "King",
@@ -67005,7 +67005,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.5
+            "form": 3.8
           }
         ],
         "Ted Gansmann": [
@@ -67091,7 +67091,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Rogers",
@@ -67685,7 +67685,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.3
+            "form": 3.7
           },
           {
             "name": "Calafiori",
@@ -67741,7 +67741,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Gro\u00df",
@@ -68349,7 +68349,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Rice",
@@ -70917,13 +70917,13 @@
               "out_pos": "DEF",
               "out_cost": 4.3,
               "out_points": 0,
-              "out_season_points": 33,
-              "out_points_since": 21,
-              "out_ppg": 1.8,
-              "out_ppg_since": 1.8,
-              "out_season_ppg": 2.8,
+              "out_season_points": 35,
+              "out_points_since": 23,
+              "out_ppg": 1.9,
+              "out_ppg_since": 1.9,
+              "out_season_ppg": 2.9,
               "net_points": 5,
-              "net_points_since": 42,
+              "net_points_since": 40,
               "transfer_gw": 7,
               "time": "2026-10-17T04:28:03.407539Z"
             },
@@ -70995,13 +70995,13 @@
               "out_pos": "MID",
               "out_cost": 11.8,
               "out_points": 1,
-              "out_season_points": 102,
-              "out_points_since": 70,
-              "out_ppg": 5.8,
-              "out_ppg_since": 5.8,
-              "out_season_ppg": 6.0,
+              "out_season_points": 100,
+              "out_points_since": 68,
+              "out_ppg": 5.7,
+              "out_ppg_since": 5.7,
+              "out_season_ppg": 5.9,
               "net_points": 1,
-              "net_points_since": -31,
+              "net_points_since": -29,
               "transfer_gw": 7,
               "time": "2026-10-17T04:28:03.407224Z"
             },
@@ -72747,7 +72747,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Gro\u00df",
@@ -73327,7 +73327,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.3
+            "form": 3.7
           },
           {
             "name": "Calafiori",
@@ -73383,7 +73383,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Gro\u00df",
@@ -73991,7 +73991,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Rice",
@@ -76226,13 +76226,13 @@
               "out_pos": "MID",
               "out_cost": 11.8,
               "out_points": 0,
-              "out_season_points": 102,
-              "out_points_since": 69,
-              "out_ppg": 6.3,
-              "out_ppg_since": 6.3,
-              "out_season_ppg": 6.0,
+              "out_season_points": 100,
+              "out_points_since": 67,
+              "out_ppg": 6.1,
+              "out_ppg_since": 6.1,
+              "out_season_ppg": 5.9,
               "net_points": 0,
-              "net_points_since": -50,
+              "net_points_since": -48,
               "transfer_gw": 8,
               "time": "2026-10-20T18:01:38.277296Z"
             },
@@ -76466,13 +76466,13 @@
               "out_pos": "DEF",
               "out_cost": 4.8,
               "out_points": 0,
-              "out_season_points": 38,
-              "out_points_since": 22,
-              "out_ppg": 2.0,
-              "out_ppg_since": 2.0,
-              "out_season_ppg": 2.2,
+              "out_season_points": 40,
+              "out_points_since": 24,
+              "out_ppg": 2.2,
+              "out_ppg_since": 2.2,
+              "out_season_ppg": 2.4,
               "net_points": 1,
-              "net_points_since": 36,
+              "net_points_since": 34,
               "transfer_gw": 8,
               "time": "2026-10-22T04:03:42.800440Z"
             },
@@ -76492,13 +76492,13 @@
               "out_pos": "MID",
               "out_cost": 11.8,
               "out_points": 0,
-              "out_season_points": 102,
-              "out_points_since": 69,
-              "out_ppg": 6.3,
-              "out_ppg_since": 6.3,
-              "out_season_ppg": 6.0,
+              "out_season_points": 100,
+              "out_points_since": 67,
+              "out_ppg": 6.1,
+              "out_ppg_since": 6.1,
+              "out_season_ppg": 5.9,
               "net_points": 1,
-              "net_points_since": -12,
+              "net_points_since": -10,
               "transfer_gw": 8,
               "time": "2026-10-22T04:03:42.796646Z"
             }
@@ -76728,13 +76728,13 @@
               "out_pos": "MID",
               "out_cost": 11.8,
               "out_points": 0,
-              "out_season_points": 102,
-              "out_points_since": 69,
-              "out_ppg": 6.3,
-              "out_ppg_since": 6.3,
-              "out_season_ppg": 6.0,
+              "out_season_points": 100,
+              "out_points_since": 67,
+              "out_ppg": 6.1,
+              "out_ppg_since": 6.1,
+              "out_season_ppg": 5.9,
               "net_points": -1,
-              "net_points_since": -32,
+              "net_points_since": -30,
               "transfer_gw": 8,
               "time": "2026-10-22T12:27:23.121300Z"
             }
@@ -107414,11 +107414,11 @@
               "in_pos": "MID",
               "in_cost": 11.6,
               "in_points": 3,
-              "in_season_points": 102,
-              "in_points_since": 34,
-              "in_ppg": 8.5,
-              "in_ppg_since": 8.5,
-              "in_season_ppg": 6.0,
+              "in_season_points": 100,
+              "in_points_since": 32,
+              "in_ppg": 8.0,
+              "in_ppg_since": 8.0,
+              "in_season_ppg": 5.9,
               "out_name": "Palmer",
               "out_club": "CHE",
               "out_pos": "MID",
@@ -107430,7 +107430,7 @@
               "out_ppg_since": 4.2,
               "out_season_ppg": 4.2,
               "net_points": -4,
-              "net_points_since": 17,
+              "net_points_since": 15,
               "transfer_gw": 15,
               "time": "2026-12-05T17:44:01.598121Z"
             }
@@ -108179,7 +108179,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Manzambi",
@@ -112965,7 +112965,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -117600,7 +117600,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -121981,7 +121981,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [
@@ -122538,12 +122538,12 @@
               "in_club": "MUN",
               "in_pos": "MID",
               "in_cost": 11.7,
-              "in_points": 10,
-              "in_season_points": 102,
-              "in_points_since": 10,
-              "in_ppg": 10.0,
-              "in_ppg_since": 10.0,
-              "in_season_ppg": 6.0,
+              "in_points": 8,
+              "in_season_points": 100,
+              "in_points_since": 8,
+              "in_ppg": 8.0,
+              "in_ppg_since": 8.0,
+              "in_season_ppg": 5.9,
               "out_name": "\u00d8degaard",
               "out_club": "ARS",
               "out_pos": "MID",
@@ -122554,8 +122554,8 @@
               "out_ppg": 4.0,
               "out_ppg_since": 4.0,
               "out_season_ppg": 4.8,
-              "net_points": 6,
-              "net_points_since": 6,
+              "net_points": 4,
+              "net_points_since": 4,
               "transfer_gw": 18,
               "time": "2026-12-28T19:57:44.053629Z"
             },
@@ -122860,12 +122860,12 @@
               "in_club": "MUN",
               "in_pos": "MID",
               "in_cost": 11.7,
-              "in_points": 10,
-              "in_season_points": 102,
-              "in_points_since": 10,
-              "in_ppg": 10.0,
-              "in_ppg_since": 10.0,
-              "in_season_ppg": 6.0,
+              "in_points": 8,
+              "in_season_points": 100,
+              "in_points_since": 8,
+              "in_ppg": 8.0,
+              "in_ppg_since": 8.0,
+              "in_season_ppg": 5.9,
               "out_name": "Mbeumo",
               "out_club": "MUN",
               "out_pos": "MID",
@@ -122876,8 +122876,8 @@
               "out_ppg": 5.0,
               "out_ppg_since": 5.0,
               "out_season_ppg": 3.9,
-              "net_points": 5,
-              "net_points_since": 5,
+              "net_points": 3,
+              "net_points_since": 3,
               "transfer_gw": 18,
               "time": "2026-12-29T15:57:34.073967Z"
             }
@@ -123057,13 +123057,13 @@
             "opponent": "SUN (H)",
             "opponent_name": "Sunderland",
             "position": "MID",
-            "points": 10,
+            "points": 8,
             "captain": false,
             "vice_captain": true,
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -124343,13 +124343,13 @@
             "opponent": "SUN (H)",
             "opponent_name": "Sunderland",
             "position": "MID",
-            "points": 20,
+            "points": 16,
             "captain": true,
             "vice_captain": false,
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -124583,13 +124583,13 @@
             "opponent": "SUN (H)",
             "opponent_name": "Sunderland",
             "position": "MID",
-            "points": 10,
+            "points": 8,
             "captain": false,
             "vice_captain": false,
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -127211,7 +127211,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -127388,7 +127388,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -128674,7 +128674,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -128914,7 +128914,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -129802,7 +129802,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -129979,7 +129979,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -131265,7 +131265,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -131505,7 +131505,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -132393,7 +132393,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -132570,7 +132570,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -133856,7 +133856,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -134096,7 +134096,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -134984,7 +134984,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -135161,7 +135161,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -136447,7 +136447,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -136687,7 +136687,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -137575,7 +137575,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -137752,7 +137752,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -139038,7 +139038,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -139278,7 +139278,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -140166,7 +140166,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -140343,7 +140343,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -141629,7 +141629,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -141869,7 +141869,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -142757,7 +142757,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -142934,7 +142934,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -144220,7 +144220,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -144460,7 +144460,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -145348,7 +145348,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -145525,7 +145525,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -146811,7 +146811,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -147051,7 +147051,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -147939,7 +147939,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -148116,7 +148116,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -149402,7 +149402,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -149642,7 +149642,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -150530,7 +150530,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -150707,7 +150707,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -151993,7 +151993,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -152233,7 +152233,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -153121,7 +153121,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -153298,7 +153298,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -154584,7 +154584,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -154824,7 +154824,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -155712,7 +155712,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -155889,7 +155889,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -157175,7 +157175,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -157415,7 +157415,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -158303,7 +158303,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -158480,7 +158480,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -159766,7 +159766,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -160006,7 +160006,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -160894,7 +160894,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -161071,7 +161071,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -162357,7 +162357,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -162597,7 +162597,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -163485,7 +163485,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -163662,7 +163662,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -164948,7 +164948,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -165188,7 +165188,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -166076,7 +166076,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -166253,7 +166253,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -167539,7 +167539,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -167779,7 +167779,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -168667,7 +168667,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -168844,7 +168844,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -170130,7 +170130,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -170370,7 +170370,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -171258,7 +171258,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -171435,7 +171435,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -172721,7 +172721,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -172961,7 +172961,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -173849,7 +173849,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -174026,7 +174026,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -175312,7 +175312,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -175552,7 +175552,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
@@ -176440,7 +176440,7 @@
           "team_value": 102.4,
           "bank": 3.8,
           "captain": "B.Fernandes",
-          "captain_points": 20,
+          "captain_points": 16,
           "players_left": 0,
           "value_left": 0.0,
           "transfers_in": [],
@@ -176617,7 +176617,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Wirtz",
@@ -177903,7 +177903,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "O.Dango",
@@ -178143,7 +178143,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 8.5
+            "form": 8.2
           },
           {
             "name": "Haaland",
