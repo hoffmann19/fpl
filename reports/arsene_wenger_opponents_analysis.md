@@ -1,7 +1,7 @@
 # Squad Next 5 Opponents & Defensive Records Report
 **Manager**: Arsene Wenger (Set Piece Champions)  
 **Gameweeks Analyzed**: GW 19 – GW 23 (Jan 1 – Jan 30) (Current: GW 18)  
-**Generated**: December 2026  
+**Generated**: January 2027  
 
 ---
 ## 1. Suggested Starting Lineup & Captaincy (Gameweek 19 (Jan 1))

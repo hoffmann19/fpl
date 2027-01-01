@@ -1,6 +1,6 @@
 {
   "season": "2026/27",
-  "last_updated": "2026-12-31T15:38:16Z",
+  "last_updated": "2027-01-01T01:49:39Z",
   "current_gw": 18,
   "current_gw_finished": true,
   "current_gw_data_checked": true,
@@ -66,7 +66,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 7,
-      "selected_by_percent": 42.7,
+      "selected_by_percent": 42.8,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -243,7 +243,7 @@
       "goals_scored": 2,
       "assists": 1,
       "clean_sheets": 7,
-      "selected_by_percent": 31.5,
+      "selected_by_percent": 31.6,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -361,7 +361,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 0,
-      "selected_by_percent": 2.3,
+      "selected_by_percent": 2.4,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -479,7 +479,7 @@
       "goals_scored": 1,
       "assists": 3,
       "clean_sheets": 6,
-      "selected_by_percent": 32.3,
+      "selected_by_percent": 31.9,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -597,7 +597,7 @@
       "goals_scored": 0,
       "assists": 5,
       "clean_sheets": 5,
-      "selected_by_percent": 4.1,
+      "selected_by_percent": 4.2,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -833,7 +833,7 @@
       "goals_scored": 2,
       "assists": 1,
       "clean_sheets": 1,
-      "selected_by_percent": 1.0,
+      "selected_by_percent": 1.1,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -892,7 +892,7 @@
       "goals_scored": 5,
       "assists": 2,
       "clean_sheets": 7,
-      "selected_by_percent": 22.7,
+      "selected_by_percent": 22.8,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -1482,7 +1482,7 @@
       "goals_scored": 7,
       "assists": 2,
       "clean_sheets": 6,
-      "selected_by_percent": 9.2,
+      "selected_by_percent": 9.3,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -1595,12 +1595,12 @@
       "total_points": 64,
       "points_per_game": 4.6,
       "form": 0.8,
-      "cost": 4.5,
+      "cost": 4.4,
       "minutes": 1092,
       "goals_scored": 1,
       "assists": 0,
       "clean_sheets": 5,
-      "selected_by_percent": 14.0,
+      "selected_by_percent": 13.8,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -1718,7 +1718,7 @@
       "goals_scored": 2,
       "assists": 4,
       "clean_sheets": 5,
-      "selected_by_percent": 4.2,
+      "selected_by_percent": 4.3,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -2957,7 +2957,7 @@
       "goals_scored": 3,
       "assists": 9,
       "clean_sheets": 4,
-      "selected_by_percent": 12.7,
+      "selected_by_percent": 12.8,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -3252,7 +3252,7 @@
       "goals_scored": 10,
       "assists": 2,
       "clean_sheets": 6,
-      "selected_by_percent": 29.3,
+      "selected_by_percent": 29.0,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -4099,7 +4099,7 @@
       "goals_scored": 1,
       "assists": 2,
       "clean_sheets": 5,
-      "selected_by_percent": 12.1,
+      "selected_by_percent": 11.6,
       "status": "d",
       "chance_of_playing": 75,
       "news": "Head injury - 75% chance of playing",
@@ -4512,7 +4512,7 @@
       "goals_scored": 1,
       "assists": 0,
       "clean_sheets": 6,
-      "selected_by_percent": 1.6,
+      "selected_by_percent": 1.5,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -4571,7 +4571,7 @@
       "goals_scored": 6,
       "assists": 1,
       "clean_sheets": 5,
-      "selected_by_percent": 24.6,
+      "selected_by_percent": 23.8,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -4808,9 +4808,9 @@
       "assists": 0,
       "clean_sheets": 0,
       "selected_by_percent": 0.0,
-      "status": "a",
-      "chance_of_playing": 100,
-      "news": "",
+      "status": "i",
+      "chance_of_playing": 0,
+      "news": "Concussion - Expected back 5 Jan",
       "gw_points": {
         "1": 1,
         "2": 0,
@@ -5220,7 +5220,7 @@
       "goals_scored": 6,
       "assists": 5,
       "clean_sheets": 9,
-      "selected_by_percent": 18.2,
+      "selected_by_percent": 17.6,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -5867,7 +5867,7 @@
       "goals_scored": 5,
       "assists": 1,
       "clean_sheets": 7,
-      "selected_by_percent": 4.8,
+      "selected_by_percent": 4.7,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -5985,7 +5985,7 @@
       "goals_scored": 1,
       "assists": 1,
       "clean_sheets": 7,
-      "selected_by_percent": 8.0,
+      "selected_by_percent": 7.9,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -6339,7 +6339,7 @@
       "goals_scored": 3,
       "assists": 5,
       "clean_sheets": 5,
-      "selected_by_percent": 5.9,
+      "selected_by_percent": 5.7,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -6870,7 +6870,7 @@
       "goals_scored": 4,
       "assists": 6,
       "clean_sheets": 5,
-      "selected_by_percent": 13.3,
+      "selected_by_percent": 13.5,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -7267,7 +7267,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 1,
-      "selected_by_percent": 0.2,
+      "selected_by_percent": 0.3,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -7318,7 +7318,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 11,
-      "selected_by_percent": 29.2,
+      "selected_by_percent": 29.1,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -7377,7 +7377,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 0,
-      "selected_by_percent": 3.0,
+      "selected_by_percent": 3.1,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -7554,7 +7554,7 @@
       "goals_scored": 2,
       "assists": 7,
       "clean_sheets": 11,
-      "selected_by_percent": 56.9,
+      "selected_by_percent": 56.8,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -8085,7 +8085,7 @@
       "goals_scored": 6,
       "assists": 7,
       "clean_sheets": 11,
-      "selected_by_percent": 49.4,
+      "selected_by_percent": 49.2,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -8793,7 +8793,7 @@
       "goals_scored": 6,
       "assists": 5,
       "clean_sheets": 8,
-      "selected_by_percent": 5.7,
+      "selected_by_percent": 5.8,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -9537,12 +9537,12 @@
       "total_points": 97,
       "points_per_game": 5.4,
       "form": 6.3,
-      "cost": 8.1,
+      "cost": 8.2,
       "minutes": 1600,
       "goals_scored": 7,
       "assists": 5,
       "clean_sheets": 4,
-      "selected_by_percent": 44.5,
+      "selected_by_percent": 44.7,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -9955,7 +9955,7 @@
       "goals_scored": 0,
       "assists": 2,
       "clean_sheets": 2,
-      "selected_by_percent": 0.9,
+      "selected_by_percent": 1.0,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -10427,7 +10427,7 @@
       "goals_scored": 4,
       "assists": 6,
       "clean_sheets": 4,
-      "selected_by_percent": 16.3,
+      "selected_by_percent": 16.1,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -10486,7 +10486,7 @@
       "goals_scored": 3,
       "assists": 6,
       "clean_sheets": 4,
-      "selected_by_percent": 5.6,
+      "selected_by_percent": 5.5,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -10663,7 +10663,7 @@
       "goals_scored": 3,
       "assists": 1,
       "clean_sheets": 5,
-      "selected_by_percent": 1.7,
+      "selected_by_percent": 1.8,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -10899,7 +10899,7 @@
       "goals_scored": 9,
       "assists": 3,
       "clean_sheets": 2,
-      "selected_by_percent": 38.3,
+      "selected_by_percent": 39.0,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -11615,7 +11615,7 @@
       "position": "DEF",
       "total_points": 45,
       "points_per_game": 2.6,
-      "form": 2.2,
+      "form": 1.4,
       "cost": 4.5,
       "minutes": 1452,
       "goals_scored": 0,
@@ -11674,7 +11674,7 @@
       "position": "MID",
       "total_points": 16,
       "points_per_game": 1.3,
-      "form": 0.2,
+      "form": 0.0,
       "cost": 4.7,
       "minutes": 583,
       "goals_scored": 0,
@@ -11733,7 +11733,7 @@
       "position": "GKP",
       "total_points": 45,
       "points_per_game": 2.5,
-      "form": 2.5,
+      "form": 1.8,
       "cost": 4.4,
       "minutes": 1620,
       "goals_scored": 0,
@@ -11910,7 +11910,7 @@
       "position": "DEF",
       "total_points": 54,
       "points_per_game": 3.4,
-      "form": 3.0,
+      "form": 2.0,
       "cost": 3.9,
       "minutes": 1396,
       "goals_scored": 0,
@@ -12028,13 +12028,13 @@
       "position": "DEF",
       "total_points": 40,
       "points_per_game": 2.4,
-      "form": 3.0,
+      "form": 2.0,
       "cost": 3.8,
       "minutes": 1502,
       "goals_scored": 0,
       "assists": 2,
       "clean_sheets": 1,
-      "selected_by_percent": 6.1,
+      "selected_by_percent": 6.2,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -12087,8 +12087,8 @@
       "position": "DEF",
       "total_points": 33,
       "points_per_game": 2.4,
-      "form": 0.5,
-      "cost": 4.0,
+      "form": 0.6,
+      "cost": 3.9,
       "minutes": 1109,
       "goals_scored": 1,
       "assists": 1,
@@ -12441,7 +12441,7 @@
       "position": "DEF",
       "total_points": 7,
       "points_per_game": 1.2,
-      "form": 0.5,
+      "form": 0.6,
       "cost": 3.8,
       "minutes": 497,
       "goals_scored": 0,
@@ -12500,7 +12500,7 @@
       "position": "MID",
       "total_points": 82,
       "points_per_game": 4.8,
-      "form": 5.2,
+      "form": 4.2,
       "cost": 5.0,
       "minutes": 1295,
       "goals_scored": 5,
@@ -12559,7 +12559,7 @@
       "position": "MID",
       "total_points": 28,
       "points_per_game": 1.9,
-      "form": 1.2,
+      "form": 0.8,
       "cost": 4.7,
       "minutes": 1038,
       "goals_scored": 0,
@@ -12677,7 +12677,7 @@
       "position": "MID",
       "total_points": 20,
       "points_per_game": 1.7,
-      "form": 1.7,
+      "form": 1.8,
       "cost": 5.2,
       "minutes": 416,
       "goals_scored": 1,
@@ -12795,7 +12795,7 @@
       "position": "MID",
       "total_points": 36,
       "points_per_game": 2.6,
-      "form": 3.5,
+      "form": 3.6,
       "cost": 5.2,
       "minutes": 710,
       "goals_scored": 0,
@@ -13149,7 +13149,7 @@
       "position": "FWD",
       "total_points": 53,
       "points_per_game": 2.9,
-      "form": 4.2,
+      "form": 2.4,
       "cost": 5.0,
       "minutes": 984,
       "goals_scored": 2,
@@ -13503,7 +13503,7 @@
       "position": "MID",
       "total_points": 22,
       "points_per_game": 1.6,
-      "form": 2.2,
+      "form": 2.4,
       "cost": 5.2,
       "minutes": 459,
       "goals_scored": 0,
@@ -13678,7 +13678,7 @@
       "position": "MID",
       "total_points": 23,
       "points_per_game": 2.3,
-      "form": 1.7,
+      "form": 1.4,
       "cost": 5.5,
       "minutes": 525,
       "goals_scored": 1,
@@ -13731,7 +13731,7 @@
       "position": "DEF",
       "total_points": 39,
       "points_per_game": 3.0,
-      "form": 2.3,
+      "form": 1.0,
       "cost": 4.0,
       "minutes": 1027,
       "goals_scored": 1,
@@ -14557,7 +14557,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 0,
-      "selected_by_percent": 4.8,
+      "selected_by_percent": 4.9,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -15206,7 +15206,7 @@
       "goals_scored": 5,
       "assists": 0,
       "clean_sheets": 2,
-      "selected_by_percent": 1.6,
+      "selected_by_percent": 1.5,
       "status": "i",
       "chance_of_playing": 0,
       "news": "Hamstring injury - Unknown return date",
@@ -15673,7 +15673,7 @@
       "total_points": 3,
       "points_per_game": 1.0,
       "form": 0.0,
-      "cost": 4.5,
+      "cost": 4.4,
       "minutes": 160,
       "goals_scored": 0,
       "assists": 0,
@@ -15734,9 +15734,9 @@
       "assists": 0,
       "clean_sheets": 1,
       "selected_by_percent": 0.2,
-      "status": "d",
-      "chance_of_playing": 50,
-      "news": "Calf injury - 50% chance of playing",
+      "status": "i",
+      "chance_of_playing": 0,
+      "news": "Calf injury - Expected back 24 Jan",
       "gw_points": {
         "3": 7,
         "4": 1,
@@ -15789,9 +15789,9 @@
       "assists": 2,
       "clean_sheets": 1,
       "selected_by_percent": 0.0,
-      "status": "i",
-      "chance_of_playing": 0,
-      "news": "Ankle injury - Expected back 2 Jan",
+      "status": "d",
+      "chance_of_playing": 50,
+      "news": "Ankle injury - 50% chance of playing",
       "gw_points": {
         "3": 2,
         "4": 4,
@@ -16662,7 +16662,7 @@
       "goals_scored": 4,
       "assists": 2,
       "clean_sheets": 5,
-      "selected_by_percent": 5.2,
+      "selected_by_percent": 5.1,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -17252,7 +17252,7 @@
       "goals_scored": 7,
       "assists": 2,
       "clean_sheets": 4,
-      "selected_by_percent": 9.0,
+      "selected_by_percent": 8.8,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -17456,7 +17456,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 3,
-      "selected_by_percent": 3.6,
+      "selected_by_percent": 3.5,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -17982,12 +17982,12 @@
       "total_points": 55,
       "points_per_game": 3.1,
       "form": 2.0,
-      "cost": 5.4,
+      "cost": 5.3,
       "minutes": 1359,
       "goals_scored": 1,
       "assists": 1,
       "clean_sheets": 6,
-      "selected_by_percent": 0.9,
+      "selected_by_percent": 0.8,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -18395,7 +18395,7 @@
       "total_points": 14,
       "points_per_game": 1.4,
       "form": 0.5,
-      "cost": 4.3,
+      "cost": 4.2,
       "minutes": 402,
       "goals_scored": 1,
       "assists": 0,
@@ -19459,7 +19459,7 @@
       "goals_scored": 1,
       "assists": 0,
       "clean_sheets": 5,
-      "selected_by_percent": 5.4,
+      "selected_by_percent": 5.5,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -21698,7 +21698,7 @@
       "position": "DEF",
       "total_points": 37,
       "points_per_game": 2.1,
-      "form": 2.5,
+      "form": 2.4,
       "cost": 3.8,
       "minutes": 1575,
       "goals_scored": 0,
@@ -21757,7 +21757,7 @@
       "position": "MID",
       "total_points": 31,
       "points_per_game": 2.4,
-      "form": 1.5,
+      "form": 1.4,
       "cost": 4.9,
       "minutes": 1037,
       "goals_scored": 0,
@@ -21816,7 +21816,7 @@
       "position": "GKP",
       "total_points": 32,
       "points_per_game": 2.3,
-      "form": 2.3,
+      "form": 2.2,
       "cost": 4.4,
       "minutes": 1260,
       "goals_scored": 0,
@@ -22052,7 +22052,7 @@
       "position": "DEF",
       "total_points": 47,
       "points_per_game": 2.6,
-      "form": 2.2,
+      "form": 2.0,
       "cost": 3.8,
       "minutes": 1620,
       "goals_scored": 1,
@@ -22111,8 +22111,8 @@
       "position": "DEF",
       "total_points": 47,
       "points_per_game": 2.6,
-      "form": 1.5,
-      "cost": 3.9,
+      "form": 1.6,
+      "cost": 3.8,
       "minutes": 1537,
       "goals_scored": 3,
       "assists": 2,
@@ -22170,7 +22170,7 @@
       "position": "DEF",
       "total_points": 9,
       "points_per_game": 0.9,
-      "form": 0.7,
+      "form": 0.8,
       "cost": 3.8,
       "minutes": 727,
       "goals_scored": 0,
@@ -22347,7 +22347,7 @@
       "position": "MID",
       "total_points": 8,
       "points_per_game": 1.6,
-      "form": 0.3,
+      "form": 0.4,
       "cost": 4.7,
       "minutes": 171,
       "goals_scored": 0,
@@ -22406,7 +22406,7 @@
       "position": "MID",
       "total_points": 16,
       "points_per_game": 1.8,
-      "form": 1.7,
+      "form": 1.8,
       "cost": 4.9,
       "minutes": 378,
       "goals_scored": 0,
@@ -22583,7 +22583,7 @@
       "position": "MID",
       "total_points": 40,
       "points_per_game": 2.4,
-      "form": 1.8,
+      "form": 2.2,
       "cost": 5.1,
       "minutes": 642,
       "goals_scored": 2,
@@ -22701,7 +22701,7 @@
       "position": "MID",
       "total_points": 30,
       "points_per_game": 1.8,
-      "form": 1.7,
+      "form": 1.8,
       "cost": 5.3,
       "minutes": 1073,
       "goals_scored": 0,
@@ -22760,7 +22760,7 @@
       "position": "FWD",
       "total_points": 46,
       "points_per_game": 2.9,
-      "form": 1.0,
+      "form": 0.8,
       "cost": 5.2,
       "minutes": 964,
       "goals_scored": 3,
@@ -22878,7 +22878,7 @@
       "position": "MID",
       "total_points": 13,
       "points_per_game": 1.3,
-      "form": 0.5,
+      "form": 0.4,
       "cost": 5.3,
       "minutes": 399,
       "goals_scored": 0,
@@ -22996,7 +22996,7 @@
       "position": "FWD",
       "total_points": 16,
       "points_per_game": 1.3,
-      "form": 0.7,
+      "form": 0.6,
       "cost": 4.9,
       "minutes": 229,
       "goals_scored": 1,
@@ -23350,7 +23350,7 @@
       "position": "MID",
       "total_points": 27,
       "points_per_game": 1.8,
-      "form": 0.8,
+      "form": 1.0,
       "cost": 5.1,
       "minutes": 731,
       "goals_scored": 1,
@@ -23468,7 +23468,7 @@
       "position": "MID",
       "total_points": 42,
       "points_per_game": 2.8,
-      "form": 3.3,
+      "form": 3.8,
       "cost": 4.8,
       "minutes": 798,
       "goals_scored": 2,
@@ -23527,7 +23527,7 @@
       "position": "MID",
       "total_points": 56,
       "points_per_game": 3.1,
-      "form": 1.7,
+      "form": 1.6,
       "cost": 5.5,
       "minutes": 1402,
       "goals_scored": 2,
@@ -23586,7 +23586,7 @@
       "position": "DEF",
       "total_points": 48,
       "points_per_game": 2.7,
-      "form": 3.0,
+      "form": 2.8,
       "cost": 4.0,
       "minutes": 1257,
       "goals_scored": 1,
@@ -23704,7 +23704,7 @@
       "position": "MID",
       "total_points": 34,
       "points_per_game": 2.8,
-      "form": 0.3,
+      "form": 0.0,
       "cost": 4.9,
       "minutes": 868,
       "goals_scored": 0,
@@ -24053,12 +24053,12 @@
       "total_points": 91,
       "points_per_game": 5.4,
       "form": 4.0,
-      "cost": 4.9,
+      "cost": 5.0,
       "minutes": 1435,
       "goals_scored": 2,
       "assists": 1,
       "clean_sheets": 10,
-      "selected_by_percent": 13.1,
+      "selected_by_percent": 13.2,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -24176,7 +24176,7 @@
       "goals_scored": 2,
       "assists": 0,
       "clean_sheets": 8,
-      "selected_by_percent": 3.6,
+      "selected_by_percent": 3.7,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -24289,12 +24289,12 @@
       "total_points": 92,
       "points_per_game": 5.1,
       "form": 4.3,
-      "cost": 5.5,
+      "cost": 5.6,
       "minutes": 1620,
       "goals_scored": 0,
       "assists": 2,
       "clean_sheets": 8,
-      "selected_by_percent": 17.4,
+      "selected_by_percent": 17.6,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -24589,7 +24589,7 @@
       "goals_scored": 2,
       "assists": 3,
       "clean_sheets": 6,
-      "selected_by_percent": 0.3,
+      "selected_by_percent": 0.4,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -24943,7 +24943,7 @@
       "goals_scored": 10,
       "assists": 2,
       "clean_sheets": 9,
-      "selected_by_percent": 32.2,
+      "selected_by_percent": 32.4,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -25179,7 +25179,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 8,
-      "selected_by_percent": 12.0,
+      "selected_by_percent": 12.1,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -25233,12 +25233,12 @@
       "total_points": 75,
       "points_per_game": 4.7,
       "form": 6.2,
-      "cost": 4.5,
+      "cost": 4.6,
       "minutes": 1376,
       "goals_scored": 1,
       "assists": 1,
       "clean_sheets": 6,
-      "selected_by_percent": 1.8,
+      "selected_by_percent": 2.0,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -25467,7 +25467,7 @@
       "total_points": 0,
       "points_per_game": 0.0,
       "form": 0.0,
-      "cost": 4.0,
+      "cost": 3.9,
       "minutes": 0,
       "goals_scored": 0,
       "assists": 0,
@@ -26013,12 +26013,12 @@
       "total_points": 56,
       "points_per_game": 4.0,
       "form": 0.5,
-      "cost": 6.4,
+      "cost": 6.3,
       "minutes": 1260,
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 5,
-      "selected_by_percent": 10.5,
+      "selected_by_percent": 10.4,
       "status": "d",
       "chance_of_playing": 50,
       "news": "Knee injury - 50% chance of playing",
@@ -26367,12 +26367,12 @@
       "total_points": 73,
       "points_per_game": 4.1,
       "form": 3.2,
-      "cost": 5.3,
+      "cost": 5.4,
       "minutes": 1582,
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 6,
-      "selected_by_percent": 10.8,
+      "selected_by_percent": 11.3,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -26603,12 +26603,12 @@
       "total_points": 105,
       "points_per_game": 5.8,
       "form": 6.3,
-      "cost": 8.0,
+      "cost": 8.1,
       "minutes": 1430,
       "goals_scored": 4,
       "assists": 10,
       "clean_sheets": 6,
-      "selected_by_percent": 36.9,
+      "selected_by_percent": 37.6,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -26667,7 +26667,7 @@
       "goals_scored": 3,
       "assists": 3,
       "clean_sheets": 5,
-      "selected_by_percent": 5.2,
+      "selected_by_percent": 5.1,
       "status": "d",
       "chance_of_playing": 75,
       "news": "Unspecified injury - 75% chance of playing",
@@ -26726,7 +26726,7 @@
       "goals_scored": 3,
       "assists": 4,
       "clean_sheets": 6,
-      "selected_by_percent": 17.1,
+      "selected_by_percent": 17.4,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -26962,7 +26962,7 @@
       "goals_scored": 3,
       "assists": 1,
       "clean_sheets": 4,
-      "selected_by_percent": 1.3,
+      "selected_by_percent": 1.4,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -27370,7 +27370,7 @@
       "total_points": 80,
       "points_per_game": 4.7,
       "form": 2.0,
-      "cost": 9.1,
+      "cost": 9.0,
       "minutes": 1403,
       "goals_scored": 7,
       "assists": 1,
@@ -27875,7 +27875,7 @@
       "goals_scored": 3,
       "assists": 1,
       "clean_sheets": 6,
-      "selected_by_percent": 3.8,
+      "selected_by_percent": 3.7,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -27934,7 +27934,7 @@
       "goals_scored": 1,
       "assists": 5,
       "clean_sheets": 4,
-      "selected_by_percent": 3.9,
+      "selected_by_percent": 3.8,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -27993,7 +27993,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 4,
-      "selected_by_percent": 5.8,
+      "selected_by_percent": 5.7,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -28347,7 +28347,7 @@
       "goals_scored": 1,
       "assists": 8,
       "clean_sheets": 3,
-      "selected_by_percent": 17.6,
+      "selected_by_percent": 17.5,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -28701,7 +28701,7 @@
       "goals_scored": 2,
       "assists": 3,
       "clean_sheets": 5,
-      "selected_by_percent": 5.1,
+      "selected_by_percent": 5.0,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -29350,7 +29350,7 @@
       "goals_scored": 16,
       "assists": 1,
       "clean_sheets": 5,
-      "selected_by_percent": 79.0,
+      "selected_by_percent": 78.9,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -30870,7 +30870,7 @@
       "goals_scored": 8,
       "assists": 5,
       "clean_sheets": 2,
-      "selected_by_percent": 22.1,
+      "selected_by_percent": 22.0,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -30929,7 +30929,7 @@
       "goals_scored": 5,
       "assists": 3,
       "clean_sheets": 2,
-      "selected_by_percent": 10.4,
+      "selected_by_percent": 10.3,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -30983,7 +30983,7 @@
       "total_points": 63,
       "points_per_game": 4.2,
       "form": 2.7,
-      "cost": 7.7,
+      "cost": 7.6,
       "minutes": 883,
       "goals_scored": 3,
       "assists": 4,
@@ -31047,7 +31047,7 @@
       "goals_scored": 2,
       "assists": 3,
       "clean_sheets": 3,
-      "selected_by_percent": 3.3,
+      "selected_by_percent": 3.5,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -32110,7 +32110,7 @@
       "goals_scored": 1,
       "assists": 2,
       "clean_sheets": 3,
-      "selected_by_percent": 1.9,
+      "selected_by_percent": 1.8,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -32346,7 +32346,7 @@
       "goals_scored": 1,
       "assists": 2,
       "clean_sheets": 4,
-      "selected_by_percent": 18.4,
+      "selected_by_percent": 18.3,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -32523,7 +32523,7 @@
       "goals_scored": 10,
       "assists": 4,
       "clean_sheets": 4,
-      "selected_by_percent": 30.1,
+      "selected_by_percent": 30.2,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -33349,7 +33349,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 4,
-      "selected_by_percent": 1.2,
+      "selected_by_percent": 1.1,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -33403,7 +33403,7 @@
       "total_points": 31,
       "points_per_game": 2.4,
       "form": 0.2,
-      "cost": 4.3,
+      "cost": 4.2,
       "minutes": 811,
       "goals_scored": 0,
       "assists": 2,
@@ -33869,7 +33869,7 @@
       "goals_scored": 6,
       "assists": 2,
       "clean_sheets": 2,
-      "selected_by_percent": 2.6,
+      "selected_by_percent": 2.7,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -34754,7 +34754,7 @@
       "goals_scored": 4,
       "assists": 4,
       "clean_sheets": 2,
-      "selected_by_percent": 12.7,
+      "selected_by_percent": 12.9,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -35672,7 +35672,7 @@
       "goals_scored": 2,
       "assists": 0,
       "clean_sheets": 7,
-      "selected_by_percent": 18.9,
+      "selected_by_percent": 18.7,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -36085,7 +36085,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 7,
-      "selected_by_percent": 16.1,
+      "selected_by_percent": 16.0,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -36144,7 +36144,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 0,
-      "selected_by_percent": 12.2,
+      "selected_by_percent": 12.1,
       "status": "i",
       "chance_of_playing": 0,
       "news": "Knee injury - Expected back 3 Jan",
@@ -36203,7 +36203,7 @@
       "goals_scored": 0,
       "assists": 0,
       "clean_sheets": 1,
-      "selected_by_percent": 2.6,
+      "selected_by_percent": 2.5,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -37437,7 +37437,7 @@
       "total_points": 10,
       "points_per_game": 1.0,
       "form": 0.8,
-      "cost": 6.5,
+      "cost": 6.4,
       "minutes": 83,
       "goals_scored": 0,
       "assists": 0,
@@ -38395,7 +38395,7 @@
       "goals_scored": 1,
       "assists": 1,
       "clean_sheets": 5,
-      "selected_by_percent": 1.7,
+      "selected_by_percent": 1.8,
       "status": "a",
       "chance_of_playing": 100,
       "news": "",
@@ -38454,7 +38454,7 @@
       "goals_scored": 1,
       "assists": 4,
       "clean_sheets": 6,
-      "selected_by_percent": 3.9,
+      "selected_by_percent": 4.1,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -38749,7 +38749,7 @@
       "goals_scored": 1,
       "assists": 2,
       "clean_sheets": 5,
-      "selected_by_percent": 3.5,
+      "selected_by_percent": 3.6,
       "status": "a",
       "chance_of_playing": null,
       "news": "",
@@ -40513,7 +40513,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Thomas",
@@ -40527,7 +40527,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Sam Bertish": [
@@ -40739,7 +40739,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Arsene Wenger": [
@@ -40951,7 +40951,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Mason North": [
@@ -41163,7 +41163,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -41193,7 +41193,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Gu\u00e9hi",
@@ -41221,7 +41221,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "Szoboszlai",
@@ -41433,7 +41433,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "B.Fernandes",
@@ -41559,7 +41559,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.2
+            "form": 2.0
           },
           {
             "name": "Nedeljkovic",
@@ -41983,7 +41983,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Thomas",
@@ -41997,7 +41997,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -42619,7 +42619,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Smith Rowe",
@@ -45008,7 +45008,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Sam Bertish": [
@@ -45038,7 +45038,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -45432,7 +45432,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Mason North": [
@@ -45630,7 +45630,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "Igor Jesus",
@@ -45702,7 +45702,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -45842,7 +45842,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "Hughes",
@@ -45900,7 +45900,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.2
+            "form": 2.0
           },
           {
             "name": "Amenda",
@@ -45914,7 +45914,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "B.Fernandes",
@@ -46464,7 +46464,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Thomas",
@@ -46478,7 +46478,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -46860,7 +46860,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.0
+            "form": 0.8
           },
           {
             "name": "Pope",
@@ -46974,7 +46974,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "B.Fernandes",
@@ -50430,7 +50430,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Sam Bertish": [
@@ -50642,7 +50642,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Arsene Wenger": [
@@ -50672,7 +50672,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Shaw",
@@ -51066,7 +51066,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -51250,7 +51250,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Diop",
@@ -51264,7 +51264,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "Hughes",
@@ -51760,7 +51760,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Mbeumo",
@@ -51900,7 +51900,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -52338,7 +52338,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.0
+            "form": 0.8
           }
         ],
         "Michael Hoffmann": [
@@ -52522,7 +52522,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Smith Rowe",
@@ -56254,7 +56254,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Sam Bertish": [
@@ -56326,7 +56326,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Palmer",
@@ -56664,7 +56664,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Barry",
@@ -56862,7 +56862,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "Ajayi",
@@ -57074,7 +57074,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Diop",
@@ -57088,7 +57088,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "Hughes",
@@ -57146,7 +57146,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.2
+            "form": 2.0
           },
           {
             "name": "Amenda",
@@ -57160,7 +57160,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "B.Fernandes",
@@ -57710,7 +57710,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Thomas",
@@ -57724,7 +57724,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -58134,7 +58134,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.0
+            "form": 0.8
           },
           {
             "name": "O'Reilly",
@@ -58346,7 +58346,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Smith Rowe",
@@ -61502,7 +61502,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "De Cuyper",
@@ -61728,7 +61728,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Arsene Wenger": [
@@ -61926,7 +61926,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Gro\u00df",
@@ -62138,7 +62138,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "Shaw",
@@ -62336,7 +62336,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Diop",
@@ -62350,7 +62350,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "Hughes",
@@ -62520,7 +62520,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.0
+            "form": 0.8
           },
           {
             "name": "Dubravka",
@@ -62576,7 +62576,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.2
+            "form": 2.0
           }
         ],
         "Charlie Chafin": [
@@ -62860,7 +62860,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Mbeumo",
@@ -62972,7 +62972,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -63368,7 +63368,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.0
+            "form": 0.8
           },
           {
             "name": "Pope",
@@ -63496,7 +63496,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "B.Fernandes",
@@ -66369,7 +66369,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Sam Bertish": [
@@ -66567,7 +66567,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Isak",
@@ -66793,7 +66793,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Mason North": [
@@ -66991,7 +66991,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "Shaw",
@@ -67147,7 +67147,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.0
+            "form": 0.8
           },
           {
             "name": "Kostoulas",
@@ -67217,7 +67217,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -67401,7 +67401,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.0
+            "form": 0.8
           },
           {
             "name": "Giles",
@@ -67429,7 +67429,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.2
+            "form": 2.0
           }
         ],
         "Charlie Chafin": [
@@ -67825,7 +67825,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Thomas",
@@ -67839,7 +67839,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -68065,7 +68065,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "JJ Jasper": [
@@ -68221,7 +68221,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.0
+            "form": 0.8
           },
           {
             "name": "Pope",
@@ -68461,7 +68461,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Smith Rowe",
@@ -72011,7 +72011,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Sam Bertish": [
@@ -72209,7 +72209,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Slater",
@@ -72435,7 +72435,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Mason North": [
@@ -72647,7 +72647,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -72803,7 +72803,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.0
+            "form": 0.8
           },
           {
             "name": "Dubravka",
@@ -72859,7 +72859,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -73071,7 +73071,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.2
+            "form": 2.0
           }
         ],
         "Charlie Chafin": [
@@ -73101,7 +73101,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Calafiori",
@@ -73283,7 +73283,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Jason Sellers": [
@@ -73467,7 +73467,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Thomas",
@@ -73481,7 +73481,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -73707,7 +73707,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "JJ Jasper": [
@@ -73963,7 +73963,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Hall",
@@ -76906,7 +76906,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Palmer",
@@ -77230,7 +77230,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Slater",
@@ -77316,7 +77316,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Cherki",
@@ -77668,7 +77668,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -77824,7 +77824,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 1.0
+            "form": 0.8
           },
           {
             "name": "Dubravka",
@@ -77880,7 +77880,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -77952,7 +77952,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.2
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -78122,7 +78122,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Calafiori",
@@ -78290,7 +78290,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Gu\u00e9hi",
@@ -78376,7 +78376,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Mbeumo",
@@ -78488,7 +78488,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -78588,7 +78588,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Mbeumo",
@@ -78998,7 +78998,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Bogle",
@@ -81682,7 +81682,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Sam Bertish": [
@@ -81880,7 +81880,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Slater",
@@ -82092,7 +82092,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -82318,7 +82318,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -82530,7 +82530,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -82560,7 +82560,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.2
+            "form": 2.0
           },
           {
             "name": "Giles",
@@ -82772,7 +82772,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Calafiori",
@@ -82940,7 +82940,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Gu\u00e9hi",
@@ -83138,7 +83138,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Thomas",
@@ -83152,7 +83152,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -83378,7 +83378,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "JJ Jasper": [
@@ -83634,7 +83634,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Hall",
@@ -86721,7 +86721,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Jo\u00e3o Pedro",
@@ -86933,7 +86933,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Slater",
@@ -87145,7 +87145,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -87371,7 +87371,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -87583,7 +87583,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -87613,7 +87613,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.2
+            "form": 2.0
           },
           {
             "name": "De Cuyper",
@@ -87979,7 +87979,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Henderson",
@@ -88007,7 +88007,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Jason Sellers": [
@@ -88205,7 +88205,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -88431,7 +88431,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "JJ Jasper": [
@@ -88687,7 +88687,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Hall",
@@ -91547,7 +91547,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Slater",
@@ -91745,7 +91745,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Hall",
@@ -91985,7 +91985,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -92197,7 +92197,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -92227,7 +92227,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.2
+            "form": 2.0
           },
           {
             "name": "De Cuyper",
@@ -92607,7 +92607,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Thomas",
@@ -92621,7 +92621,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Jason Sellers": [
@@ -92819,7 +92819,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -93045,7 +93045,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "JJ Jasper": [
@@ -93441,7 +93441,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -96013,7 +96013,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Slater",
@@ -96225,7 +96225,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -96451,7 +96451,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -96663,7 +96663,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -96847,7 +96847,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.2
+            "form": 2.0
           },
           {
             "name": "Walle Egeli",
@@ -96947,7 +96947,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Wirtz",
@@ -97087,7 +97087,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           }
         ],
         "Jason Sellers": [
@@ -97285,7 +97285,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -97795,7 +97795,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Palmer",
@@ -100422,7 +100422,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Slater",
@@ -100634,7 +100634,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -100860,7 +100860,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -100890,7 +100890,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "De Cuyper",
@@ -101116,7 +101116,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.2
+            "form": 2.0
           },
           {
             "name": "Van Hecke",
@@ -101482,7 +101482,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Dasilva",
@@ -101496,7 +101496,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           }
         ],
         "Jason Sellers": [
@@ -101526,7 +101526,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "De Cuyper",
@@ -101766,7 +101766,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Mbeumo",
@@ -102316,7 +102316,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -104410,7 +104410,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Slater",
@@ -104496,7 +104496,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Barcola",
@@ -104820,7 +104820,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "Ajer",
@@ -105060,7 +105060,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -105118,7 +105118,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.2
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -105330,7 +105330,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Rice",
@@ -105484,7 +105484,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           }
         ],
         "Jason Sellers": [
@@ -105514,7 +105514,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "De Cuyper",
@@ -105740,7 +105740,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Konsa",
@@ -106304,7 +106304,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -108503,7 +108503,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Slater",
@@ -108561,7 +108561,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Calafiori",
@@ -108941,7 +108941,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -109153,7 +109153,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -109211,7 +109211,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.2
+            "form": 2.0
           },
           {
             "name": "Rogers",
@@ -109409,7 +109409,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "De Cuyper",
@@ -109577,7 +109577,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           }
         ],
         "Jason Sellers": [
@@ -109833,7 +109833,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Giles",
@@ -110243,7 +110243,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Hall",
@@ -113303,7 +113303,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Gomez",
@@ -113375,7 +113375,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -113741,7 +113741,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -113953,7 +113953,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -114165,7 +114165,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.2
+            "form": 2.0
           }
         ],
         "Charlie Chafin": [
@@ -114349,7 +114349,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Henderson",
@@ -114377,7 +114377,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           }
         ],
         "Jason Sellers": [
@@ -114407,7 +114407,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "De Cuyper",
@@ -114787,7 +114787,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Giles",
@@ -115197,7 +115197,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -117938,7 +117938,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           }
         ],
         "Arsene Wenger": [
@@ -118122,7 +118122,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Van Hecke",
@@ -118362,7 +118362,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -118574,7 +118574,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -118970,7 +118970,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Henderson",
@@ -118998,7 +118998,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           }
         ],
         "Jason Sellers": [
@@ -119196,7 +119196,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -119268,7 +119268,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Wirtz",
@@ -119664,7 +119664,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Hall",
@@ -123459,7 +123459,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -123825,7 +123825,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -124037,7 +124037,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -124433,7 +124433,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -124447,7 +124447,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -124659,7 +124659,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -124871,7 +124871,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -125281,7 +125281,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -127784,7 +127784,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -128150,7 +128150,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -128362,7 +128362,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -128758,7 +128758,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -128772,7 +128772,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -128984,7 +128984,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -129196,7 +129196,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -129606,7 +129606,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -130375,7 +130375,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -130741,7 +130741,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -130953,7 +130953,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -131349,7 +131349,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -131363,7 +131363,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -131575,7 +131575,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -131787,7 +131787,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -132197,7 +132197,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -132966,7 +132966,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -133332,7 +133332,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -133544,7 +133544,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -133940,7 +133940,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -133954,7 +133954,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -134166,7 +134166,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -134378,7 +134378,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -134788,7 +134788,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -135557,7 +135557,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -135923,7 +135923,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -136135,7 +136135,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -136531,7 +136531,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -136545,7 +136545,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -136757,7 +136757,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -136969,7 +136969,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -137379,7 +137379,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -138148,7 +138148,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -138514,7 +138514,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -138726,7 +138726,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -139122,7 +139122,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -139136,7 +139136,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -139348,7 +139348,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -139560,7 +139560,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -139970,7 +139970,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -140739,7 +140739,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -141105,7 +141105,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -141317,7 +141317,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -141713,7 +141713,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -141727,7 +141727,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -141939,7 +141939,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -142151,7 +142151,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -142561,7 +142561,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -143330,7 +143330,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -143696,7 +143696,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -143908,7 +143908,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -144304,7 +144304,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -144318,7 +144318,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -144530,7 +144530,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -144742,7 +144742,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -145152,7 +145152,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -145921,7 +145921,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -146287,7 +146287,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -146499,7 +146499,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -146895,7 +146895,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -146909,7 +146909,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -147121,7 +147121,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -147333,7 +147333,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -147743,7 +147743,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -148512,7 +148512,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -148878,7 +148878,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -149090,7 +149090,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -149486,7 +149486,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -149500,7 +149500,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -149712,7 +149712,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -149924,7 +149924,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -150334,7 +150334,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -151103,7 +151103,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -151469,7 +151469,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -151681,7 +151681,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -152077,7 +152077,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -152091,7 +152091,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -152303,7 +152303,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -152515,7 +152515,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -152925,7 +152925,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -153694,7 +153694,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -154060,7 +154060,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -154272,7 +154272,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -154668,7 +154668,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -154682,7 +154682,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -154894,7 +154894,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -155106,7 +155106,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -155516,7 +155516,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -156285,7 +156285,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -156651,7 +156651,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -156863,7 +156863,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -157259,7 +157259,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -157273,7 +157273,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -157485,7 +157485,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -157697,7 +157697,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -158107,7 +158107,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -158876,7 +158876,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -159242,7 +159242,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -159454,7 +159454,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -159850,7 +159850,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -159864,7 +159864,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -160076,7 +160076,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -160288,7 +160288,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -160698,7 +160698,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -161467,7 +161467,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -161833,7 +161833,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -162045,7 +162045,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -162441,7 +162441,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -162455,7 +162455,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -162667,7 +162667,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -162879,7 +162879,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -163289,7 +163289,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -164058,7 +164058,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -164424,7 +164424,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -164636,7 +164636,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -165032,7 +165032,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -165046,7 +165046,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -165258,7 +165258,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -165470,7 +165470,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -165880,7 +165880,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -166649,7 +166649,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -167015,7 +167015,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -167227,7 +167227,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -167623,7 +167623,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -167637,7 +167637,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -167849,7 +167849,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -168061,7 +168061,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -168471,7 +168471,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -169240,7 +169240,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -169606,7 +169606,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -169818,7 +169818,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -170214,7 +170214,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -170228,7 +170228,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -170440,7 +170440,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -170652,7 +170652,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -171062,7 +171062,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -171831,7 +171831,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -172197,7 +172197,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -172409,7 +172409,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -172805,7 +172805,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -172819,7 +172819,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -173031,7 +173031,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -173243,7 +173243,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -173653,7 +173653,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -174422,7 +174422,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -174788,7 +174788,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -175000,7 +175000,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -175396,7 +175396,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -175410,7 +175410,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -175622,7 +175622,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -175834,7 +175834,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -176244,7 +176244,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
@@ -177013,7 +177013,7 @@
             "starting": true,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "\u00d8degaard",
@@ -177379,7 +177379,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Ted Gansmann": [
@@ -177591,7 +177591,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           }
         ],
         "Jordan Oz": [
@@ -177987,7 +177987,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 2.5
+            "form": 2.4
           },
           {
             "name": "van Ewijk",
@@ -178001,7 +178001,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Kusi-Asare",
@@ -178213,7 +178213,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.7
+            "form": 0.8
           },
           {
             "name": "Kusi-Asare",
@@ -178425,7 +178425,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 3.0
+            "form": 2.0
           },
           {
             "name": "Egan",
@@ -178835,7 +178835,7 @@
             "starting": false,
             "sub_in": false,
             "sub_out": false,
-            "form": 0.5
+            "form": 0.6
           },
           {
             "name": "Rogers",
